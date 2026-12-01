@@ -1,0 +1,100 @@
+{
+  "competencies": [
+    {
+      "id": "comp_market_analysis",
+      "name": "Vymezení relevantního trhu a ekonomická analýza",
+      "shortName": "Relevantní trh & ekonomie",
+      "description": "Schopnost vymezit věcný a zeměpisný trh (SSNIP test, poptávková a nabídková zastupitelnost, sekundární trhy) a interpretovat ekonomické ukazatele (tržní podíly, HHI, AAC/LRAIC, test MEOP)."
+    },
+    {
+      "id": "comp_art101",
+      "name": "Posouzení zakázaných dohod (čl. 101 SFEU)",
+      "shortName": "Zakázané dohody (čl. 101)",
+      "description": "Rozlišení pojmu podniku a jediné ekonomické jednotky, odlišení kartelů z hlediska cíle od paralelního chování, posouzení vertikálních omezení (nařízení (EU) 2022/720) a výjimek podle čl. 101 odst. 3 SFEU."
+    },
+    {
+      "id": "comp_art102",
+      "name": "Posouzení zneužití dominantního postavení (čl. 102 SFEU)",
+      "shortName": "Zneužití dominance (čl. 102)",
+      "description": "Určení dominance a zvláštní odpovědnosti dominantního podniku, rozpoznání predátorských cen (AKZO), vázání produktů (Hilti), věrnostních rabatů a striktních podmínek doktríny základního zařízení (Oscar Bronner)."
+    },
+    {
+      "id": "comp_mergers",
+      "name": "Kontrola spojování podniků (nařízení č. 139/2004)",
+      "shortName": "Kontrola fúzí (nař. 139/2004)",
+      "description": "Ověření prahových hodnot unijní dimenze, aplikace testu SIEC, posouzení souvisejících omezení (ancillary restraints), volba strukturálních nápravných opatření a limity postoupení podle čl. 22 (Illumina/Grail)."
+    },
+    {
+      "id": "comp_state_aid",
+      "name": "Kontrola státních podpor (čl. 107–109 SFEU)",
+      "shortName": "Státní podpory (čl. 107–109)",
+      "description": "Analýza pěti kumulativních znaků státní podpory, aplikace zásady subjektu v tržním hospodářství (MEOP), nařízení de minimis, blokové výjimky GBER a mechanismu navrácení podpory (recovery)."
+    },
+    {
+      "id": "comp_procedure_evidence",
+      "name": "Procesní postup, vyšetřování a hodnocení důkazů",
+      "shortName": "Proces & hodnocení důkazů",
+      "description": "Práce v síti ECN, respektování mezí vyšetřovacích pravomocí při inspekcích (dawn raid, ochrana LPP dle Akzo Nobel), aplikace programu shovívavosti (leniency) a hodnocení důkazní síly."
+    },
+    {
+      "id": "comp_judicial_review",
+      "name": "Právní odůvodnění a odolnost vůči soudnímu přezkumu",
+      "shortName": "Odůvodnění & soudní přezkum",
+      "description": "Strukturování právního stanoviska Komise, přesná citace primárního a sekundárního práva i judikatury SDEU a obrana rozhodnutí při přezkumu před Tribunálem (čl. 261 a 263 SFEU)."
+    },
+    {
+      "id": "comp_proportionality_neutrality",
+      "name": "Zásada proporcionality a ochrana soutěžního procesu",
+      "shortName": "Proporcionalita & soutěžní proces",
+      "description": "Rozlišení legitimní hospodářské soutěže a efektivnosti od protiprávního narušení trhu, volba přiměřených nápravných opatření a respektování právní jistoty."
+    }
+  ],
+  "grades": [
+    {
+      "letter": "A",
+      "label": "Výborně (Excelentní výkon)",
+      "minPercent": 90,
+      "summary": "Vaše rozhodovací činnost vykazuje mimořádnou právní přesnost, suverénní orientaci v judikatuře Soudního dvora EU a schopnost propojit ekonomické důkazy s obhajitelným správním rozhodnutím."
+    },
+    {
+      "letter": "B",
+      "label": "Velmi dobře",
+      "minPercent": 80,
+      "summary": "Prokázal(a) jste velmi dobrou znalost hmotného i procesního soutěžního práva EU; Vaše závěry jsou systematické, podložené prameny a až na drobné dílčí odchylky plně obstojí při soudním přezkumu."
+    },
+    {
+      "letter": "C",
+      "label": "Dobře",
+      "minPercent": 70,
+      "summary": "Zvládl(a) jste klíčové instituty soutěžního práva EU na solidní úrovni, avšak v některých složitějších hmotněprávních či procesních otázkách se objevily nepřesnosti vyžadující dodatečnou korekci."
+    },
+    {
+      "letter": "D",
+      "label": "Uspokojivě",
+      "minPercent": 60,
+      "summary": "Základní principy ochrany hospodářské soutěže jste aplikoval(a) přijatelně, nicméně v argumentaci se vyskytly opakované mezery při práci s ekonomickými testy, prahovými hodnotami nebo judikaturou SDEU."
+    },
+    {
+      "letter": "E",
+      "label": "Vyhovující",
+      "minPercent": 50,
+      "summary": "Výkon splnil minimální práh úspěšnosti, avšak pro spolehlivou aplikaci soutěžního práva EU je nutné prohloubit systematické rozlišování jednotlivých skutkových podstat a procesních pravidel."
+    },
+    {
+      "letter": "F",
+      "label": "Nevyhovující",
+      "minPercent": 0,
+      "summary": "Dosažený výsledek vykazuje zásadní nedostatky v právní kvalifikaci a procesním postupu, které by vedly ke zrušení rozhodnutí Komise před Tribunálem."
+    }
+  ],
+  "recommendationsByCompetency": {
+    "comp_market_analysis": "Doporučujeme zopakovat Sdělení Komise o vymezení relevantního trhu (C/2024/1645), zejména aplikaci testu SSNIP (hypothetický monopolista zvyšující cenu o 5–10 %), rozlišení poptávkové a nabídkové zastupitelnosti (Continental Can, 6/72) a vymezení sekundárních trhů (Hilti, T-30/89).",
+    "comp_art101": "Doporučujeme prohloubit studium rozlišení mezi kartely z hlediska cíle (by object) a dohodami posuzovanými podle účinku (by effect), doktrínu jediné ekonomické jednotky (Akzo Nobel, C-97/08 P), pravidlo jediné schůzky (T-Mobile Netherlands, C-8/08) a blokovou výjimku pro vertikální dohody (nařízení (EU) 2022/720).",
+    "comp_art102": "Doporučujeme zaměřit se na přesná ekonomická a právní kritéria vylučovacích praktik podle čl. 102 SFEU: nákladové testy pro predátorské ceny (AKZO, C-62/86 – cena pod AVC/AAC vs. mezi AVC a ATC/LRAIC), zákaz svépomocné regulace při vázání produktů (Hilti) a přísný test nepostradatelnosti u základního zařízení (Oscar Bronner, C-7/97).",
+    "comp_mergers": "Doporučujeme zopakovat přesné prahové hodnoty obratu v čl. 1 odst. 2 a 3 nařízení (ES) č. 139/2004, hodnocení koncentrace pomocí indexu HHI a role mavericka, pravidla pro související omezení (ancillary restraints – 2 roky u goodwillu, 3 roky u goodwillu i know-how) a závěry rozsudku Illumina a Grail v. Komise (C-611/22 P) k čl. 22.",
+    "comp_state_aid": "Doporučujeme systematicky procvičit pět kumulativních znaků státní podpory podle čl. 107 odst. 1 SFEU, aplikaci testu subjektu v tržním hospodářství (MEOP), strop podpory de minimis (300 000 EUR za 3 roky dle nařízení (EU) 2023/2831), obecné nařízení o blokových výjimkách GBER (nařízení (EU) č. 651/2014) a režim navrácení podpory podle nařízení (EU) 2015/1589.",
+    "comp_procedure_evidence": "Doporučujeme věnovat pozornost rozdělení pravomocí v síti ECN podle nařízení (ES) č. 1/2003, rozsahu ochrany důvěrnosti komunikace s nezávislým externím advokátem oproti zaměstnanému podnikovému právníkovi (Akzo Nobel, C-550/07 P) a podmínkám imunity či snížení pokuty v programu shovívavosti (Oznámení Komise 2006/C 298/11).",
+    "comp_judicial_review": "Doporučujeme procvičit strukturování odůvodnění správního rozhodnutí Komise podle čl. 296 SFEU, rozsah přezkumu legality před Tribunálem (čl. 263 SFEU, plný přezkum ekonomických důkazů dle Tetra Laval, C-12/03 P) a plnou jurisdikci unijních soudů v otázce pokut podle čl. 261 SFEU.",
+    "comp_proportionality_neutrality": "Doporučujeme zaměřit se na základní filosofii unijního soutěžního práva zakotvenou v Protokolu č. 27: soutěžní právo chrání soutěžní proces a blahobyt spotřebitelů, nikoli neefektivní konkurenty. Každé nápravné opatření (remedy) musí být nezbytné a přiměřené zjištěnému narušení soutěže."
+  }
+}
