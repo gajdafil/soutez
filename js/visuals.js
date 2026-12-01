@@ -1,7 +1,7 @@
 /**
  * DG COMP: Strážci vnitřního trhu
- * Vlastní SVG vizualizace: mapa fiktivního evropského hospodářského prostoru,
- * postupně odemykaná institucionální mapa EU a analytické ekonomické grafy (čl. 10, 11.2)
+ * Vizualizace institucionálního rámce EU a přehledná mapa vnitřního trhu
+ * (bez přetékání textů a křížení linek přes popisky subjektů)
  */
 (function (global) {
   'use strict';
@@ -14,273 +14,242 @@
       .replace(/"/g, '&quot;');
   }
 
-  /**
-   * Statická (neinteraktivní) ilustrativní mapa fiktivního evropského hospodářského prostoru (čl. 10)
-   */
-  function renderMarketMapSVG() {
-    return `
-      <svg viewBox="0 0 920 560" role="img" aria-label="Mapa fiktivního hospodářského prostoru EU: Nordmark, Republika Valdorie, Borealia a Aurelia">
-        <defs>
-          <pattern id="seaGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#dbeafe" stroke-width="0.8"/>
-          </pattern>
-          <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#003399"/>
-          </marker>
-          <marker id="arrowGold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#9f7914"/>
-          </marker>
-        </defs>
+  function renderInstitutionsView(institutions, unlockedIds) {
+    const list = Array.isArray(institutions) ? institutions : [];
+    const unlockedSet = new Set(Array.isArray(unlockedIds) ? unlockedIds : []);
 
-        <!-- Pozadí moře a pevniny -->
-        <rect x="0" y="0" width="920" height="560" fill="#eef6ff"/>
-        <rect x="0" y="0" width="920" height="560" fill="url(#seaGrid)"/>
+    if (list.length === 0) {
+      return '<div class="empty-state"><p>Seznam institucí není k dispozici.</p></div>';
+    }
 
-        <!-- Severní moře (vlevo nahoře) -->
-        <text x="68" y="62" font-size="13" font-weight="700" fill="#3b82f6" letter-spacing="1.5">SEVERNÍ PRŮLIV EU</text>
-
-        <!-- 1. ČLENSKÝ STÁT: NORDMARK (Sever) -->
-        <path d="M 210 38 L 490 38 L 510 145 L 225 162 L 185 110 Z" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.2"/>
-        <text x="242" y="68" font-size="16" font-weight="800" fill="#0b1f3a">NORDMARK (členský stát EU)</text>
-        <text x="242" y="86" font-size="11.5" fill="#334155">8,5 mil. obyv. · Přístavy, větrná energetika, veřejná doprava</text>
-        <!-- Sídla v Nordmarku -->
-        <circle cx="265" cy="118" r="5" fill="#003399"/>
-        <text x="275" y="122" font-size="11.5" font-weight="700" fill="#0f172a">NordWind Energy ASA (větrné parky)</text>
-        <circle cx="395" cy="138" r="5" fill="#003399"/>
-        <text x="405" y="142" font-size="11.5" font-weight="700" fill="#0f172a">NordExpress &amp; NordTransit</text>
-
-        <!-- 2. ČLENSKÝ STÁT: REPUBLIKA VALDORIE (Střed – hlavní dějiště) -->
-        <path d="M 185 170 L 515 152 L 545 352 L 210 375 L 155 275 Z" fill="#fef9c3" stroke="#9f7914" stroke-width="2.8"/>
-        <text x="210" y="198" font-size="17" font-weight="800" fill="#0b1f3a">REPUBLIKA VALDORIE (členský stát EU)</text>
-        <text x="210" y="216" font-size="11.5" fill="#334155">11,2 mil. obyv. · ÚOHS Valdorie · Průmysl, ocel, datová centra</text>
-
-        <circle cx="240" cy="245" r="5" fill="#9f7914"/>
-        <text x="250" y="249" font-size="11.5" font-weight="700" fill="#0f172a">Valdoris: VMPIF, ValdoLab &amp; ValdoCloud</text>
-
-        <circle cx="240" cy="276" r="5" fill="#9f7914"/>
-        <text x="250" y="280" font-size="11.5" font-weight="700" fill="#0f172a">TransRail Valdoria &amp; ValdoTrack</text>
-
-        <circle cx="240" cy="307" r="5" fill="#9f7914"/>
-        <text x="250" y="311" font-size="11.5" font-weight="700" fill="#0f172a">HelionGrid Renewables &amp; ValdoSteel (VDB)</text>
-
-        <circle cx="240" cy="338" r="5" fill="#9f7914"/>
-        <text x="250" y="342" font-size="11.5" font-weight="700" fill="#0f172a">ValdoDrive Systems a.s. (elektromotory)</text>
-
-        <!-- 3. ČLENSKÝ STÁT: BOREALIA (Východ) -->
-        <path d="M 522 145 L 860 130 L 875 340 L 552 350 Z" fill="#e0e7ff" stroke="#1e3a8a" stroke-width="2.2"/>
-        <text x="565" y="168" font-size="16" font-weight="800" fill="#0b1f3a">BOREALIA (členský stát EU)</text>
-        <text x="565" y="186" font-size="11.5" fill="#334155">5,4 mil. obyv. · Regionální trh propojený s Valdorii</text>
-
-        <circle cx="585" cy="222" r="5" fill="#003399"/>
-        <text x="595" y="226" font-size="11.5" font-weight="700" fill="#0f172a">BorealMed Lab &amp; BorealHost s.r.o.</text>
-
-        <circle cx="585" cy="256" r="5" fill="#003399"/>
-        <text x="595" y="260" font-size="11.5" font-weight="700" fill="#0f172a">BorealCargo s.r.o. (železniční uzel)</text>
-
-        <circle cx="585" cy="292" r="5" fill="#003399"/>
-        <text x="595" y="296" font-size="11.5" font-weight="700" fill="#0f172a">BorealCell s.r.o. (bateriové články)</text>
-
-        <!-- 4. ČLENSKÝ STÁT: AURELIA (Jih) -->
-        <path d="M 195 385 L 660 365 L 685 525 L 175 525 Z" fill="#e2e8f0" stroke="#1e3a8a" stroke-width="2.2"/>
-        <text x="220" y="414" font-size="16" font-weight="800" fill="#0b1f3a">AURELIA (členský stát EU)</text>
-        <text x="220" y="432" font-size="11.5" fill="#334155">19,0 mil. obyv. · Automobilový, bateriový a zdravotnický průmysl</text>
-
-        <circle cx="242" cy="464" r="5" fill="#003399"/>
-        <text x="252" y="468" font-size="11.5" font-weight="700" fill="#0f172a">MedSupply Europe a.s. &amp; AurelData GmbH</text>
-
-        <circle cx="242" cy="496" r="5" fill="#003399"/>
-        <text x="252" y="500" font-size="11.5" font-weight="700" fill="#0f172a">AurelVolt Mobility SE (dominantní výrobce trakčních baterií)</text>
-
-        <!-- OBCHODNÍ A INFRASTRUKTURNÍ KORIDORY -->
-        <!-- Železniční koridor Nordmark - Valdorie - Borealia -->
-        <path d="M 385 144 L 385 272 L 578 256" fill="none" stroke="#003399" stroke-width="3" stroke-dasharray="7,4" marker-end="url(#arrowBlue)"/>
-        <!-- Vysokonapěťové propojení Sever - Jih -->
-        <path d="M 265 124 L 265 300" fill="none" stroke="#9f7914" stroke-width="2.8" marker-end="url(#arrowGold)"/>
-        <!-- Export oceli a bateriový řetězec Valdorie <-> Aurelia -->
-        <path d="M 430 342 L 430 486" fill="none" stroke="#003399" stroke-width="2.8" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
-
-        <!-- Legenda (vpravo dole) -->
-        <rect x="698" y="372" width="204" height="155" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
-        <text x="710" y="394" font-size="12" font-weight="800" fill="#0b1f3a">LEGENDA KORIDORŮ</text>
-
-        <line x1="710" y1="414" x2="742" y2="414" stroke="#003399" stroke-width="3" stroke-dasharray="6,3"/>
-        <text x="750" y="418" font-size="10.5" fill="#1e293b">Nákladní železniční koridor</text>
-
-        <line x1="710" y1="438" x2="742" y2="438" stroke="#9f7914" stroke-width="2.8"/>
-        <text x="750" y="442" font-size="10.5" fill="#1e293b">Přenosová soustava OZE</text>
-
-        <line x1="710" y1="462" x2="742" y2="462" stroke="#003399" stroke-width="2.8"/>
-        <text x="750" y="466" font-size="10.5" fill="#1e293b">Export oceli &amp; E-mobility</text>
-
-        <rect x="710" y="482" width="14" height="14" fill="#fef9c3" stroke="#9f7914" stroke-width="1.5"/>
-        <text x="732" y="493" font-size="10.5" fill="#1e293b">Hlavní jurisdikce: Valdorie</text>
-
-        <text x="710" y="516" font-size="10" fill="#64748b">Všechny státy jsou členy vnitřního trhu EU.</text>
-      </svg>
-    `;
-  }
-
-  /**
-   * Postupně odemykaná institucionální mapa soutěžního práva EU (čl. 10)
-   */
-  function renderInstitutionsView(institutionsList, unlockedIds) {
-    const unlockedSet = new Set(unlockedIds || []);
-
-    const diagramSVG = `
-      <div class="chart-box" style="margin-bottom: 1.15rem;">
-        <div class="chart-box__title">Schéma oddělení správních a soudních pravomocí v soutěžním právu EU</div>
-        <svg viewBox="0 0 880 185" role="img" aria-label="Institucionální schéma EU">
-          <!-- Správní prosazování (levá a střední část) -->
-          <rect x="16" y="18" width="250" height="62" rx="6" fill="#0b1f3a" stroke="#c59b27" stroke-width="2"/>
-          <text x="141" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Evropská komise (Kolegium)</text>
-          <text x="141" y="64" text-anchor="middle" font-size="11" fill="#fde68a">Formální rozhodnutí, pokuty, fúze, podpory</text>
-
-          <rect x="16" y="106" width="250" height="62" rx="6" fill="#e8eef9" stroke="#003399" stroke-width="1.8"/>
-          <text x="141" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#003399">DG COMP (Vyšetřovací aparát)</text>
-          <text x="141" y="152" text-anchor="middle" font-size="11" fill="#1e293b">Šetření, inspekce, ekonomická analýza</text>
-
-          <line x1="141" y1="106" x2="141" y2="82" stroke="#003399" stroke-width="2"/>
-
-          <!-- ECN a NSA -->
-          <rect x="315" y="18" width="240" height="62" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
-          <text x="435" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Evropská síť (ECN)</text>
-          <text x="435" y="64" text-anchor="middle" font-size="11" fill="#475569">Koordinace a alokace případů (nař. 1/2003)</text>
-
-          <rect x="315" y="106" width="240" height="62" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
-          <text x="435" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Vnitrostátní soutěžní orgány (NSA)</text>
-          <text x="435" y="152" text-anchor="middle" font-size="11" fill="#475569">Paralelní aplikace čl. 101 a 102 SFEU</text>
-
-          <line x1="266" y1="49" x2="315" y2="49" stroke="#475569" stroke-width="1.8" stroke-dasharray="4,3"/>
-          <line x1="435" y1="106" x2="435" y2="80" stroke="#475569" stroke-width="1.8"/>
-
-          <!-- Soudní přezkum (pravá část) -->
-          <rect x="605" y="18" width="258" height="62" rx="6" fill="#fefce8" stroke="#9f7914" stroke-width="2"/>
-          <text x="734" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">Tribunál (1. stupeň přezkumu)</text>
-          <text x="734" y="64" text-anchor="middle" font-size="11" fill="#713f12">Žaloby na neplatnost (čl. 263) &amp; pokuty (čl. 261)</text>
-
-          <rect x="605" y="106" width="258" height="62" rx="6" fill="#fefce8" stroke="#9f7914" stroke-width="2"/>
-          <text x="734" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">Soudní dvůr Evropské unie (SDEU)</text>
-          <text x="734" y="152" text-anchor="middle" font-size="11" fill="#713f12">Kasační opravné prostředky &amp; předběžné otázky</text>
-
-          <line x1="555" y1="49" x2="605" y2="49" stroke="#9f7914" stroke-width="2"/>
-          <line x1="734" y1="80" x2="734" y2="106" stroke="#9f7914" stroke-width="2"/>
-        </svg>
-      </div>
-    `;
-
-    const cardsHTML = (institutionsList || [])
+    const cardsHTML = list
       .map(function (inst) {
-        const isUnlocked = unlockedSet.has(inst.id);
+        const isUnlocked = unlockedSet.size === 0 || unlockedSet.has(inst.id);
         if (!isUnlocked) {
           return `
-            <article class="inst-node inst-node--locked">
-              <div class="inst-node__header">
-                <h3 class="inst-node__title">${escapeHTML(inst.name)}</h3>
-                <span class="badge badge--neutral">Uzamčeno (odemyká se v dalších kapitolách)</span>
-              </div>
-              <p>Podrobnosti o pravomocech a právním základu této instituce se zpřístupní, jakmile se s ní setkáte v průběhu vyšetřování.</p>
+            <article class="pillar-box" style="opacity:0.7;">
+              <span class="badge badge--gold">Odemkne se v pozdější kapitole</span>
+              <h3 style="margin-top:0.45rem;">${escapeHTML(inst.name)}</h3>
+              <p>${escapeHTML(inst.role)}</p>
             </article>
           `;
         }
+
         return `
-          <article class="inst-node">
-            <div class="inst-node__header">
-              <h3 class="inst-node__title">${escapeHTML(inst.name)}</h3>
-              <span class="badge badge--blue">Aktivní v spisu</span>
-            </div>
-            <p><strong>Role v systému EU:</strong> ${escapeHTML(inst.role)}</p>
-            <p><strong>Pravomoci a limity:</strong> ${escapeHTML(inst.powers)}</p>
-            <p><strong>Právní základ:</strong> <code>${escapeHTML(inst.legalBasis)}</code></p>
-            <p><strong>Vztah k ostatním orgánům:</strong> ${escapeHTML(inst.relations)}</p>
+          <article class="pillar-box">
+            <span class="badge badge--blue">Aktivní orgán / instance</span>
+            <h3 style="margin-top:0.45rem;">${escapeHTML(inst.name)}</h3>
+            <p style="margin-bottom:0.55rem;">${escapeHTML(inst.role)}</p>
+            <p style="margin-bottom:0.55rem;"><strong>Pravomoci:</strong> ${escapeHTML(inst.powers)}</p>
+            <p style="margin-bottom:0.55rem;"><strong>Právní základ:</strong> ${escapeHTML(inst.legalBasis)}</p>
+            <p style="margin:0;"><strong>Vztahy v systému:</strong> ${escapeHTML(inst.relations)}</p>
           </article>
         `;
       })
       .join('');
 
-    return diagramSVG + `<div class="institutions-grid">${cardsHTML}</div>`;
+    return `
+      <div style="margin-bottom:1rem;padding:0.85rem 1rem;background:#eef4fc;border-left:4px solid #004494;border-radius:4px;">
+        <strong>Architektura prosazování soutěžního práva EU:</strong> Evropská komise (DG COMP) rozhoduje o porušení čl. 101 a 102 SFEU, fúzích a státních podporách, spolupracuje s národními orgány v síti ECN a její rozhodnutí přezkoumávají Tribunál a Soudní dvůr EU.
+      </div>
+      <div class="home-pillars">${cardsHTML}</div>
+    `;
   }
 
-  /**
-   * Generátor analytických ekonomických SVG grafů v dokumentech archivu (čl. 10)
-   */
-  function renderChartSVG(chartConfig) {
-    if (!chartConfig || typeof chartConfig !== 'object') return '';
+  function renderMarketMapSVG() {
+    return `
+      <div class="market-map-interactive">
+        <div class="market-map-canvas-wrap">
+          <svg
+            viewBox="0 0 980 560"
+            width="100%"
+            height="auto"
+            role="img"
+            aria-label="Schematická mapa členských států vnitřního trhu EU a přeshraničních koridorů v simulaci DG COMP"
+            style="display:block;max-height:460px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;"
+          >
+            <defs>
+              <pattern id="marketGridPattern" width="28" height="28" patternUnits="userSpaceOnUse">
+                <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#e2e8f0" stroke-width="0.7" />
+              </pattern>
 
-    if (chartConfig.type === 'bar_shares') {
-      const items = Array.isArray(chartConfig.items) ? chartConfig.items : [];
-      const rowHeight = 34;
-      const svgHeight = 36 + items.length * rowHeight;
-      const palette = ['#003399', '#c59b27', '#2b6cb0', '#64748b', '#94a3b8'];
+              <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#004494" />
+              </marker>
 
-      const rows = items
-        .map(function (item, idx) {
-          const y = 24 + idx * rowHeight;
-          const pct = Math.max(0, Math.min(100, Number(item.value) || 0));
-          const barWidth = Math.round((pct / 100) * 360);
-          const color = palette[idx % palette.length];
-          return `
-            <text x="12" y="${y + 15}" font-size="12" font-weight="600" fill="#0f172a">${escapeHTML(item.label)}</text>
-            <rect x="230" y="${y + 2}" width="360" height="18" rx="3" fill="#e2e8f0"/>
-            <rect x="230" y="${y + 2}" width="${barWidth}" height="18" rx="3" fill="${color}"/>
-            <text x="602" y="${y + 15}" font-size="12" font-weight="700" fill="#0b1f3a">${pct.toFixed(1)} %</text>
-          `;
-        })
-        .join('');
+              <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b45309" />
+              </marker>
 
-      return `
-        <div class="chart-box">
-          <div class="chart-box__title">${escapeHTML(chartConfig.title || 'Struktura tržních podílů')}</div>
-          <svg viewBox="0 0 670 ${svgHeight}" role="img" aria-label="${escapeHTML(chartConfig.title || 'Graf tržních podílů')}">
-            ${rows}
+              <marker id="arrowNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#002366" />
+              </marker>
+            </defs>
+
+            <!-- Podkladová síť a mořská oblast Severního průlivu -->
+            <rect width="980" height="560" fill="url(#marketGridPattern)" />
+            <rect x="18" y="16" width="215" height="44" rx="6" fill="#eff6ff" stroke="#bfdbfe" />
+            <text x="125" y="35" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af" letter-spacing="0.06em">SEVERNÍ PRŮLIV</text>
+            <text x="125" y="50" text-anchor="middle" font-size="10" fill="#3b82f6">Námořní a energetický uzel EU</text>
+
+            <!-- 1. NORDMARK (nahoře uprostřed) -->
+            <g class="map-zone" data-map-info="nordmark">
+              <polygon
+                points="285,22 545,22 572,158 258,158"
+                fill="#eef4fc"
+                stroke="#004494"
+                stroke-width="2"
+              />
+              <text x="415" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#002366">NORDMARK (členský stát EU)</text>
+              <text x="415" y="62" text-anchor="middle" font-size="10.5" fill="#475569">8,5 mil. obyv. · Přístavy, větrná energetika, logistika</text>
+
+              <circle cx="282" cy="88" r="4.5" fill="#004494" />
+              <text x="293" y="92" font-size="11" font-weight="600" fill="#0f172a">NordWind Energy ASA (větrné elektrárny)</text>
+
+              <circle cx="282" cy="112" r="4.5" fill="#004494" />
+              <text x="293" y="116" font-size="11" font-weight="600" fill="#0f172a">NordExpress Logistics AB &amp; NordChem</text>
+
+              <circle cx="282" cy="136" r="4.5" fill="#004494" />
+              <text x="293" y="140" font-size="11" font-weight="600" fill="#0f172a">Distribuce ValdoTrack (severní region)</text>
+            </g>
+
+            <!-- 2. REPUBLIKA VALDORIE (vlevo uprostřed – hlavní jurisdikce) -->
+            <g class="map-zone" data-map-info="valdorie">
+              <polygon
+                points="32,188 552,188 574,412 32,412"
+                fill="#fffbeb"
+                stroke="#b45309"
+                stroke-width="2.5"
+              />
+              <text x="54" y="213" font-size="13.5" font-weight="700" fill="#78350f">REPUBLIKA VALDORIE (členský stát EU · hlavní spis)</text>
+              <text x="54" y="230" font-size="10.5" fill="#78350f">11,2 mil. obyv. · ÚOHS Valdorie · Ocelářství, cloud, zdravotnictví</text>
+
+              <circle cx="58" cy="256" r="4.5" fill="#b45309" />
+              <text x="70" y="260" font-size="11" font-weight="600" fill="#0f172a">VMPIF (veřejné pojištění) · ValdoLab &amp; ValdoCloud SE</text>
+
+              <circle cx="58" cy="284" r="4.5" fill="#b45309" />
+              <text x="70" y="288" font-size="11" font-weight="600" fill="#0f172a">TransRail Valdoria a.s. · ValdoTrack a.s.</text>
+
+              <circle cx="58" cy="312" r="4.5" fill="#b45309" />
+              <text x="70" y="316" font-size="11" font-weight="600" fill="#0f172a">HelionGrid Renewables · ValdoSteel a.s. · VDB</text>
+
+              <circle cx="58" cy="340" r="4.5" fill="#b45309" />
+              <text x="70" y="344" font-size="11" font-weight="600" fill="#0f172a">ValdoDrive Systems a.s. (elektromotory) · ValdoCathode</text>
+
+              <circle cx="58" cy="368" r="4.5" fill="#b45309" />
+              <text x="70" y="372" font-size="11" font-weight="600" fill="#0f172a">Optický uzel Valdoris (páteřní trasy)</text>
+            </g>
+
+            <!-- 3. BOREALIA (vpravo nahoře / uprostřed) -->
+            <g class="map-zone" data-map-info="borealia">
+              <polygon
+                points="606,188 958,188 958,368 606,368"
+                fill="#eef4fc"
+                stroke="#004494"
+                stroke-width="2"
+              />
+              <text x="626" y="213" font-size="13" font-weight="700" fill="#002366">BOREALIA (členský stát EU)</text>
+              <text x="626" y="230" font-size="10.5" fill="#475569">5,4 mil. obyv. · Přeshraniční tendry, železnice, baterie</text>
+
+              <circle cx="630" cy="258" r="4.5" fill="#004494" />
+              <text x="642" y="262" font-size="11" font-weight="600" fill="#0f172a">BorealMed Lab s.r.o. &amp; BorealHost s.r.o.</text>
+
+              <circle cx="630" cy="288" r="4.5" fill="#004494" />
+              <text x="642" y="292" font-size="11" font-weight="600" fill="#0f172a">BorealCargo s.r.o. (železniční uzel)</text>
+
+              <circle cx="630" cy="318" r="4.5" fill="#004494" />
+              <text x="642" y="322" font-size="11" font-weight="600" fill="#0f172a">BorealCell s.r.o. (startup · obrat 14 mil. EUR)</text>
+            </g>
+
+            <!-- 4. AURELIA (dole vlevo) -->
+            <g class="map-zone" data-map-info="aurelia">
+              <polygon
+                points="32,438 688,438 688,542 32,542"
+                fill="#f1f5f9"
+                stroke="#002366"
+                stroke-width="2"
+              />
+              <text x="54" y="463" font-size="13" font-weight="700" fill="#002366">AURELIA (členský stát EU)</text>
+              <text x="54" y="480" font-size="10.5" fill="#475569">19,0 mil. obyv. · Automobilový, bateriový a zdravotnický průmysl</text>
+
+              <circle cx="58" cy="504" r="4.5" fill="#002366" />
+              <text x="70" y="508" font-size="11" font-weight="600" fill="#0f172a">MedSupply Europe a.s. · AurelData GmbH · AurelMinerals</text>
+
+              <circle cx="58" cy="526" r="4.5" fill="#002366" />
+              <text x="70" y="530" font-size="11" font-weight="600" fill="#0f172a">AurelVolt Mobility SE (71 % na trhu trakčních baterií)</text>
+            </g>
+
+            <!-- Čisté koridorové spojnice vedené mimo textová pole -->
+            <!-- Koridor 1 (čárkovaná modrá): Železniční koridor Nordmark -> Valdorie -> Borealia (veden vpravo uvnitř Valdoří a přes hranici) -->
+            <polyline
+              points="528,158 528,288 602,288"
+              fill="none"
+              stroke="#004494"
+              stroke-width="2.2"
+              stroke-dasharray="6,4"
+              marker-end="url(#arrowBlue)"
+            />
+
+            <!-- Koridor 2 (plná jantarová): Přenosová soustava OZE Nordmark -> Valdorie (veden v pravém okraji polygonu) -->
+            <line
+              x1="485"
+              y1="158"
+              x2="485"
+              y2="312"
+              stroke="#b45309"
+              stroke-width="2.4"
+              marker-end="url(#arrowAmber)"
+            />
+
+            <!-- Koridor 3 (plná tmavě modrá): Obchodní a dodavatelské vazby Valdorie <-> Aurelia -->
+            <line
+              x1="435"
+              y1="412"
+              x2="435"
+              y2="436"
+              stroke="#002366"
+              stroke-width="2.4"
+              marker-start="url(#arrowNavy)"
+              marker-end="url(#arrowNavy)"
+            />
+
+            <!-- LEGENDA KORIDORŮ (vpravo dole, přehledně oddělená) -->
+            <g class="map-zone" data-map-info="legend">
+              <rect x="712" y="388" width="246" height="154" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+              <text x="728" y="410" font-size="11.5" font-weight="700" fill="#002366" letter-spacing="0.04em">LEGENDA KORIDORŮ</text>
+
+              <line x1="728" y1="430" x2="764" y2="430" stroke="#004494" stroke-width="2.2" stroke-dasharray="5,3" />
+              <text x="774" y="434" font-size="10.5" fill="#0f172a">Železniční koridor &amp; trasy</text>
+
+              <line x1="728" y1="452" x2="764" y2="452" stroke="#b45309" stroke-width="2.4" />
+              <text x="774" y="456" font-size="10.5" fill="#0f172a">Energetika &amp; fúze OZE</text>
+
+              <line x1="728" y1="474" x2="764" y2="474" stroke="#002366" stroke-width="2.4" />
+              <text x="774" y="478" font-size="10.5" fill="#0f172a">Export oceli &amp; E-mobilita</text>
+
+              <rect x="728" y="492" width="14" height="14" rx="2" fill="#fffbeb" stroke="#b45309" stroke-width="1.8" />
+              <text x="750" y="503" font-size="10" fill="#334155">Hlavní spisová jurisdikce</text>
+
+              <text x="728" y="527" font-size="9.5" fill="#64748b">Všechny státy jsou součástí vnitřního trhu EU.</text>
+            </g>
           </svg>
-          ${chartConfig.caption ? `<p class="chart-box__caption">${escapeHTML(chartConfig.caption)}</p>` : ''}
         </div>
-      `;
-    }
 
-    if (chartConfig.type === 'cost_benchmarks') {
-      const items = Array.isArray(chartConfig.items) ? chartConfig.items : [];
-      const maxVal = Math.max.apply(
-        null,
-        items.map(function (i) {
-          return Number(i.value) || 0;
-        }).concat([100])
-      );
-      const rowHeight = 36;
-      const svgHeight = 36 + items.length * rowHeight;
-
-      const rows = items
-        .map(function (item, idx) {
-          const y = 24 + idx * rowHeight;
-          const val = Number(item.value) || 0;
-          const barWidth = Math.round((val / maxVal) * 330);
-          const color = item.highlight === 'danger' ? '#b91c1c' : item.highlight === 'gold' ? '#b45309' : '#003399';
-          return `
-            <text x="12" y="${y + 15}" font-size="11.5" font-weight="600" fill="#0f172a">${escapeHTML(item.label)}</text>
-            <rect x="255" y="${y + 2}" width="330" height="18" rx="3" fill="#e2e8f0"/>
-            <rect x="255" y="${y + 2}" width="${barWidth}" height="18" rx="3" fill="${color}"/>
-            <text x="595" y="${y + 15}" font-size="11.5" font-weight="700" fill="#0b1f3a">${escapeHTML(item.displayValue || val + ' EUR')}</text>
-          `;
-        })
-        .join('');
-
-      return `
-        <div class="chart-box">
-          <div class="chart-box__title">${escapeHTML(chartConfig.title || 'Nákladové a cenové srovnání (EUR / jednotka)')}</div>
-          <svg viewBox="0 0 680 ${svgHeight}" role="img" aria-label="${escapeHTML(chartConfig.title || 'Nákladový graf')}">
-            ${rows}
-          </svg>
-          ${chartConfig.caption ? `<p class="chart-box__caption">${escapeHTML(chartConfig.caption)}</p>` : ''}
+        <div class="market-map-details" style="margin-top:0.85rem;padding:0.85rem 1rem;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;font-size:0.92rem;">
+          <strong>Přehled přeshraničních vazeb:</strong>
+          <ul style="margin:0.4rem 0 0;padding-left:1.2rem;">
+            <li><strong>Kapitoly 1–2 (Kartely, ECN a vertikální omezení):</strong> přeshraniční tendry a nákladní koridor mezi Nordmarkem, Valdorii, Borealií a Aurelií; dotčena pravomoc Komise i sítí ECN.</li>
+            <li><strong>Kapitola 3 (Zneužití dominance):</strong> trhy cloudové infrastruktury (IaaS), databázových modulů a optických tras mezi Valdorisem a Borealií.</li>
+            <li><strong>Kapitola 4 (Kontrola spojování podniků):</strong> akvizice HelionGrid Renewables společností NordWind Energy ASA (obraty nad prahy čl. 1 odst. 2 nařízení č. 139/2004).</li>
+            <li><strong>Kapitoly 5–6 (Státní podpory a komplexní případ elektromobility):</strong> exportní toky speciální oceli a ekosystém trakčních baterií napříč Valdorii, Borealií a Aurelií.</li>
+          </ul>
         </div>
-      `;
-    }
-
-    return '';
+      </div>
+    `;
   }
 
   global.DGVisuals = {
-    renderMarketMapSVG,
     renderInstitutionsView,
-    renderChartSVG
+    renderMarketMapSVG
   };
 })(window);
