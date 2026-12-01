@@ -1,0 +1,1143 @@
+{
+  "tasks": [
+    {
+      "id": "task_1_1",
+      "chapter": 1,
+      "code": "Úloha 1.1",
+      "title": "Osobní působnost soutěžního práva EU: Pojem podniku u veřejného pojistitele (VMPIF)",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Soukromý distributor MedSupply Europe a.s. žádá Komisi, aby zahájila řízení podle čl. 101 a 102 SFEU proti Valdorijskému fondu veřejného zdravotního pojištění (VMPIF) z důvodu centrálního nákupu zdravotnického materiálu pro veřejné nemocnice v rámci povinného solidárního systému zdravotního pojištění. Jak správně kvalifikujete postavení VMPIF v této nákupní činnosti?",
+      "competencyWeights": {
+        "comp_art101": 0.6,
+        "comp_proportionality_neutrality": 0.4
+      },
+      "citations": [
+        "Čl. 101 a 102 SFEU",
+        "Rozsudek SDEU ve věci C-205/03 P FENIN v. Komise",
+        "Rozsudek SDEU ve věci C-159/91 Poucet a Pistre",
+        "Rozsudek SDEU ve věci C-41/90 Höfner a Elser"
+      ],
+      "legalExplanation": "Podle funkčního pojetí podniku v judikatuře SDEU (Höfner a Elser, C-41/90) je podnikem každá entita vykonávající hospodářskou činnost spočívající v nabízení zboží nebo služeb na určitém trhu. Podle rozsudku FENIN v. Komise (C-205/03 P) však nelze nákupní činnost oddělit od následného použití nakoupeného zboží: pokud subjekt nakupuje zdravotnický materiál výhradně za účelem poskytování bezplatné zdravotní péče v rámci povinného systému sociálního zabezpečení založeného na zásadě solidarity (Poucet a Pistre, C-159/91), nevykonává hospodářskou činnost a není podnikem ve smyslu čl. 101 a 102 SFEU.",
+      "hints": [
+        "Zaměřte se na funkční definici pojmu podniku v unijním soutěžním právu: rozhodující není veřejnoprávní forma instituce, ale povaha činnosti, pro kterou je zboží nakupováno.",
+        "Prostudujte v archivu dokument JUD-01 (rozsudky Höfner a Elser, Poucet a Pistre a zejména FENIN v. Komise, C-205/03 P).",
+        "Nákupní činnost veřejného fondu zdravotního pojištění se posuzuje podle toho, zda následné poskytování zdravotní péče má hospodářskou, nebo čistě solidární povahu."
+      ],
+      "correctOptionId": "opt_b",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "VMPIF je podnikem ve smyslu čl. 101 SFEU vždy, když uzavírá kupní smlouvy na trhu, neboť každý nákup zboží za úplatu představuje hospodářskou činnost bez ohledu na účel dalšího použití.",
+          "feedback": "Nesprávně. Soudní dvůr EU v rozsudku FENIN v. Komise (C-205/03 P) výslovně odmítl oddělování nákupu od jeho následného účelu: charakter nákupní činnosti se řídí tím, zda je nakupované zboží následně využíváno k hospodářské činnosti."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "VMPIF při nákupu materiálu pro veřejné nemocnice v rámci povinného solidárního systému zdravotního pojištění nevykonává hospodářskou činnost, a proto není podnikem podle čl. 101 a 102 SFEU.",
+          "feedback": "Správně. V souladu s rozsudky Poucet a Pistre a FENIN v. Komise není orgán spravující povinný solidární systém zdravotního pojištění při takovém nákupu podnikem."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "VMPIF není podnikem pouze proto, že byl zřízen zvláštním zákonem Republiky Valdorie a nemá ziskový statut.",
+          "feedback": "Nesprávně. Právní forma, způsob financování ani absence ziskového účelu samy o sobě nevylučují postavení podniku (Höfner a Elser, C-41/90). Rozhodující je neexistence hospodářské činnosti u solidárního systému."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "VMPIF je podnikem podle čl. 106 odst. 2 SFEU a jeho jednání podléhá automatické výjimce pro služby obecného hospodářského zájmu bez nutnosti zkoumat povahu jeho činnosti.",
+          "feedback": "Nesprávně. Ustanovení čl. 106 odst. 2 SFEU se aplikuje až tehdy, pokud je dotčený subjekt nejprve kvalifikován jako podnik vykonávající hospodářskou činnost."
+        }
+      ]
+    },
+    {
+      "id": "task_1_2",
+      "chapter": 1,
+      "code": "Úloha 1.2",
+      "title": "Jediná ekonomická jednotka (Single Economic Entity) vs. horizontální kartel a ovlivnění obchodu",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Posuďte dvě jednání skupiny ValdoLab (společný tržní podíl 24 %, souhrnný obrat v EU 118 mil. EUR): (1) cenový a nabídkový pokyn mateřské společnosti ValdoLab Holding a.s. její 100% ovládané dceřiné společnosti ValdoLab Diagnostics s.r.o. a (2) e-mailovou dohodu ValdoLab s nezávislým konkurentem BorealMed Lab s.r.o. o nepodávání vzájemných nabídek v přeshraničních tendrech mezi Valdorii a Borealií.",
+      "competencyWeights": {
+        "comp_art101": 0.7,
+        "comp_market_analysis": 0.3
+      },
+      "citations": [
+        "Čl. 101 odst. 1 SFEU",
+        "Rozsudek SDEU ve věci C-97/08 P Akzo Nobel a další v. Komise",
+        "Sdělení Komise o dohodách menšího významu (De Minimis, 2014/C 291/01)",
+        "Pokyny k pojmu ovlivnění obchodu podle článků 81 a 82 Smlouvy (2004/C 101/07)"
+      ],
+      "legalExplanation": "100% vlastněná dceřiná společnost ValdoLab Diagnostics netvoří se svou mateřskou společností dva samostatné soutěžitele, nýbrž jedinou ekonomickou jednotku (Akzo Nobel, C-97/08 P), takže vnitroskupinový pokyn nespadá pod čl. 101 odst. 1 SFEU (a zároveň zakládá vyvratitelnou domněnku přičitatelnosti deliktní odpovědnosti mateřské společnosti). Naopak dohoda mezi ValdoLab a nezávislým konkurentem BorealMed Lab o rozdělení trhů a nepodávání nabídek v přeshraničních tendrech představuje omezení hospodářské soutěže z hlediska cíle (by object), které je způsobilé znatelně ovlivnit obchod mezi členskými státy (překračuje prahy 5 % podílu i 40 mil. EUR obratu podle pravidla NAAT) a nelze je vyjmout na základě oznámení De Minimis.",
+      "hints": [
+        "Rozlišujte vztah uvnitř koncernu při 100% majetkové účasti od dohody s nezávislým konkurentem.",
+        "Ověřte v dokumentech JUD-02 (Akzo Nobel), SOFT-01 (Oznámení De Minimis) a SOFT-02 (Pokyny k ovlivnění obchodu – pravidlo NAAT: 5 % podílu a 40 mil. EUR obratu).",
+        "Dohody o rozdělení trhů nebo manipulaci nabídek v tendrech (bid rigging) jsou omezením z hlediska cíle, na něž se bezpečný přístav De Minimis nevztahuje."
+      ],
+      "correctOptionId": "opt_c",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Obě jednání spadají pod čl. 101 odst. 1 SFEU, neboť mateřská a dceřiná společnost jsou dvě samostatné právnické osoby a jejich koordinace omezuje soutěž mezi nimi.",
+          "feedback": "Nesprávně. Podle doktríny jediné ekonomické jednotky (Akzo Nobel, C-97/08 P) tvoří mateřská společnost a její 100% ovládaná dceřiná společnost jediný podnik, takže vnitroskupinové pokyny nepodléhají čl. 101 odst. 1 SFEU."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Dohoda mezi ValdoLab a BorealMed Lab je vyňata ze zákazu čl. 101 odst. 1 SFEU na základě pravidla NAAT a Oznámení Komise De Minimis, neboť jejich společný tržní podíl (24 %) nedosahuje 30 %.",
+          "feedback": "Nesprávně. Pravidlo NAAT vyžaduje podíl do 5 % a obrat v EU do 40 mil. EUR (zde je 24 % a 118 mil. EUR). Kromě toho se bezpečný přístav De Minimis (10 % u horizontálních dohod) nikdy nevztahuje na omezení z hlediska cíle (rozdělení trhů / bid rigging)."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Vnitroskupinový pokyn ValdoLab Holding vůči 100% dceřiné společnosti nespadá pod čl. 101 odst. 1 SFEU (jediná ekonomická jednotka), avšak koordinace nabídek s nezávislým konkurentem BorealMed Lab představuje zakázaný horizontální kartel z hlediska cíle ovlivňující obchod mezi členskými státy.",
+          "feedback": "Správně. Doktrína jediné ekonomické jednotky vylučuje aplikaci čl. 101 SFEU uvnitř skupiny a současně zakládá domněnku přičitatelnosti odpovědnosti mateřské společnosti za protiprávní dohodu uzavřenou s nezávislým konkurentem."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Případ spadá výlučně pod vnitrostátní právo Valdorie, protože veřejné zakázky zadávají národní nemocnice a obchod mezi členskými státy není dotčen.",
+          "feedback": "Nesprávně. Dohoda se přímo týká přeshraničních tendrů mezi Valdorii a Borealií a uzavírá národní trhy před soutěžiteli z jiných členských států, čímž znatelně ovlivňuje obchod mezi členskými státy."
+        }
+      ]
+    },
+    {
+      "id": "task_1_3",
+      "chapter": 1,
+      "code": "Úloha 1.3",
+      "title": "Alokace případu v rámci Evropské sítě pro hospodářskou soutěž (ECN)",
+      "type": "type_c",
+      "maxPoints": 10,
+      "prompt": "Z předběžných zjištění vyplývá, že kartelová koordinace tendrů zasahuje zakázky ve Valdorii, Borealii i Nordmarku a souvisí s širším přeshraničním vyšetřováním na vnitřním trhu. Jaký procesní postup v rámci sítě ECN navrhnete Kolegiu komisařů?",
+      "competencyWeights": {
+        "comp_procedure_evidence": 0.7,
+        "comp_judicial_review": 0.3
+      },
+      "citations": [
+        "Čl. 3, 11 odst. 6 a čl. 12 nařízení Rady (ES) č. 1/2003",
+        "Sdělení Komise o spolupráci v rámci sítě orgánů pro hospodářskou soutěž (2004/C 101/03)"
+      ],
+      "legalExplanation": "Podle bodu 14 Oznámení o spolupráci v síti ECN má Evropská komise zvláště dobré předpoklady k řešení případu tehdy, pokud dohody nebo praktiky ovlivňují hospodářskou soutěž ve více než třech členských státech nebo jsou úzce spjaty s jinými unijními ustanoveními. Zahájení řízení Komisí podle čl. 11 odst. 6 nařízení č. 1/2003 zbavuje vnitrostátní soutěžní orgány pravomoci aplikovat čl. 101 a 102 SFEU v téže věci a zajišťuje jednotný postup v celé Unii.",
+      "hints": [
+        "Posuďte územní rozsah kartelu (Valdorie, Borealia, Nordmark) a výhodu jednotného vyšetřování ve více členských státech.",
+        "Nahlédněte do dokumentů SEC-01 (nařízení č. 1/2003, čl. 11 odst. 6) a SOFT-03 (Sdělení o spolupráci v síti ECN).",
+        "Zvažte, jaký právní účinek má zahájení řízení Komisí podle čl. 11 odst. 6 nařízení č. 1/2003 na pravomoc vnitrostátních soutěžních orgánů."
+      ],
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Zahájit formální řízení Evropskou komisí podle čl. 11 odst. 6 nařízení (ES) č. 1/2003, čímž Komise převezme vedení přeshraničního případu, zbaví vnitrostátní orgány pravomoci aplikovat čl. 101 SFEU v téže věci a využije výměnu důkazů v síti ECN podle čl. 12.",
+          "scoreMultiplier": 1.0,
+          "branchFlag": "ch1_allocation",
+          "branchValue": "commission_lead",
+          "feedback": "Optimální procesní postup. Převzetí případu Komisí zajišťuje koordinované vyšetřování napříč Valdorii, Borealií a Nordmarkem a jednotnou aplikaci čl. 101 SFEU."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Ponechat případ ÚOHS Valdorie s doporučením, aby každý ze tří dotčených členských států vedl samostatné paralelní řízení pouze pro své území.",
+          "scoreMultiplier": 0.6,
+          "branchFlag": "ch1_allocation",
+          "branchValue": "nca_referral",
+          "feedback": "Částečně obhajitelné, ale procesně neefektivní: paralelní řízení tří národních orgánů u téhož přeshraničního kartelu zvyšuje riziko nejednotných rozhodnutí a komplikuje souběžné inspekce."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Vydat rozhodnutí Komise podle čl. 10 nařízení č. 1/2003 o nepoužitelnosti čl. 101 SFEU z důvodu veřejného zájmu ve zdravotnictví a předat věc vnitrostátním soudům.",
+          "scoreMultiplier": 0.0,
+          "branchFlag": "ch1_allocation",
+          "branchValue": "nca_referral",
+          "feedback": "Právně nesprávný postup. Rozhodnutí podle čl. 10 nařízení č. 1/2003 slouží pouze ke konstatování, že se čl. 101 nebo 102 SFEU nepoužije z důvodu veřejného zájmu Společenství u legitimních praktik, nikoli ke schválení kartelu v tendrech."
+        }
+      ]
+    },
+    {
+      "id": "task_2_1",
+      "chapter": 2,
+      "code": "Úloha 2.1",
+      "title": "Paralelní chování na oligopolním trhu vs. jednání ve vzájemné shodě (T-Mobile Netherlands)",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Nákladní dopravci TransRail Valdoria, NordExpress a BorealCargo namítají s odkazem na rozsudek Woodpulp II, že zavedení shodného 14,5% příplatku v rozmezí pěti dnů je pouhým racionálním paralelním přizpůsobením cenám konkurentů na oligopolním trhu, a poukazují na to, že mezi nimi neexistuje žádná písemná smlouva a uskutečnila se jen jediná neformální snídaně obchodních ředitelů. Jak tuto obhajobu právně posoudíte?",
+      "competencyWeights": {
+        "comp_art101": 0.6,
+        "comp_procedure_evidence": 0.4
+      },
+      "citations": [
+        "Čl. 101 odst. 1 SFEU",
+        "Rozsudek SDEU ve spojených věcech C-89/85 a další Woodpulp II",
+        "Rozsudek SDEU ve věci C-8/08 T-Mobile Netherlands a další"
+      ],
+      "legalExplanation": "Ačkoli podle rozsudku Woodpulp II (C-89/85) nelze samotné paralelní chování považovat za důkaz jednání ve vzájemné shodě, pokud lze takové chování věrohodně vysvětlit jinak (např. strukturou oligopolního trhu), zde existuje přímý důkaz o přímém kontaktu konkurentů a výměně budoucích cenových záměrů (tabulky přirážek). Podle rozsudku T-Mobile Netherlands (C-8/08) postačuje k prokázání jednání ve vzájemné shodě i jediná schůzka mezi soutěžiteli, pokud její předmět má protisoutěžní cíl, a zakládá se vyvratitelná domněnka, že zúčastněné podniky při určování svého chování na trhu tyto informace zohlednily.",
+      "hints": [
+        "Porovnejte skutkovou situaci, kdy existuje pouze paralelismus cen bez důkazu o kontaktu, se situací, kdy došlo k výměně budoucích cenových záměrů na schůzce.",
+        "Nahlédněte do dokumentu JUD-04 (rozsudky Woodpulp II a T-Mobile Netherlands, C-8/08) a ekonomické analýzy ECON-01.",
+        "Podle T-Mobile Netherlands postačuje i jediná schůzka a uplatní se vyvratitelná domněnka příčinné souvislosti mezi koordinací a následným tržním chováním."
+      ],
+      "correctOptionId": "opt_a",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Obrana neobstojí: přímá výměna budoucích cenových přirážek i na jediné schůzce zakládá jednání ve vzájemné shodě s protisoutěžním cílem a aktivuje vyvratitelnou domněnku, že dopravci tyto informace při následném stanovení cen zohlednili (T-Mobile Netherlands).",
+          "feedback": "Správně. Výměna budoucích cenových záměrů odstraňuje nejistotu o budoucím chování konkurentů a zakládá jednání ve vzájemné shodě ve smyslu čl. 101 odst. 1 SFEU."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Obrana je důvodná: na oligopolním trhu je nutné prokázat alespoň tři opakované schůzky a písemný zápis o závazku účastníků dodržet dohodnutou cenu, jinak platí domněnka paralelního chování podle Woodpulp II.",
+          "feedback": "Nesprávně. Rozsudek T-Mobile Netherlands (C-8/08) výslovně potvrdil, že forma dohody není rozhodující a že postačuje jediná schůzka, při níž konkurenti odhalí své budoucí cenové plány."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Jednání spadá pod čl. 101 odst. 1 SFEU pouze tehdy, pokud Komise ekonometricky prokáže skutečné poškození spotřebitelů na trhu, neboť výměna informací je vždy posuzována pouze podle účinku (by effect).",
+          "feedback": "Nesprávně. Horizontální výměna budoucích cenových záměrů mezi konkurenty představuje omezení hospodářské soutěže z hlediska cíle (by object), u něhož není nutné prokazovat skutečné protisoutěžní účinky na trhu."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Jednání je automaticky vyňato podle čl. 101 odst. 3 SFEU, protože zavedení ekologického příplatku sleduje legitimní cíl ochrany životního prostředí.",
+          "feedback": "Nesprávně. Cenový kartel maskovaný jako ekologický příplatek nesplňuje kumulativní podmínky čl. 101 odst. 3 SFEU (zejména přiměřený podíl spotřebitelů na výhodách a nezbytnost omezení)."
+        }
+      ]
+    },
+    {
+      "id": "task_2_2",
+      "chapter": 2,
+      "code": "Úloha 2.2",
+      "title": "Vyšetřovací pravomoci při inspekci (Dawn Raid) a ochrana důvěrnosti komunikace (LPP)",
+      "type": "type_b",
+      "maxPoints": 10,
+      "prompt": "Během neohlášené inspekce v obchodních prostorách TransRail Valdoria na základě rozhodnutí Komise podle čl. 20 odst. 4 nařízení (ES) č. 1/2003 nalezne inspekční tým v počítači generálního ředitele interní e-mail zaslaný zaměstnaným podnikovým právníkem (in-house counsel), v němž tento právník varuje vedení, že koordinace přirážek s konkurenty porušuje čl. 101 SFEU. Právní zástupce společnosti požaduje vyloučení e-mailu ze spisu s odkazem na důvěrnost komunikace s advokátem (Legal Professional Privilege – LPP). Jak rozhodnete?",
+      "competencyWeights": {
+        "comp_procedure_evidence": 0.7,
+        "comp_judicial_review": 0.3
+      },
+      "citations": [
+        "Čl. 20 nařízení Rady (ES) č. 1/2003",
+        "Rozsudek SDEU ve věci C-550/07 P Akzo Nobel Chemicals a Akcros Chemicals v. Komise",
+        "Rozsudek SDEU ve věci 155/79 AM & S Europe v. Komise"
+      ],
+      "legalExplanation": "Podle ustálené judikatury Soudního dvora EU (AM & S Europe, 155/79, a zejména Akzo Nobel Chemicals a Akcros Chemicals v. Komise, C-550/07 P) se ochrana důvěrnosti komunikace s advokátem (LPP) v řízeních před Komisí vztahuje výhradně na písemnou komunikaci s nezávislým advokátem zapsaným v advokátní komoře členského státu EU/EHP, který není k klientovi v pracovněprávním vztahu. Zaměstnaný podnikový právník (in-house counsel) nedisponuje stejnou mírou profesní nezávislosti jako externí advokát, a jeho interní stanoviska proto nepožívají ochrany LPP.",
+      "hints": [
+        "Rozlišujte postavení nezávislého externího advokáta zapsaného v advokátní komoře od zaměstnaného podnikového právníka (in-house counsel).",
+        "Ověřte v archivu dokument JUD-05 (rozsudek Akzo Nobel Chemicals a Akcros Chemicals v. Komise, C-550/07 P).",
+        "Zaměstnaný podnikový právník je ekonomicky a organizačně závislý na svém zaměstnavateli, což podle SDEU vylučuje aplikaci unijního principu LPP."
+      ],
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Námitku LPP zamítnout a e-mail zařadit do vyšetřovacího spisu Komise, neboť unijní ochrana důvěrnosti komunikace se podle rozsudku Akzo Nobel (C-550/07 P) vztahuje pouze na nezávislé externí advokáty, nikoli na zaměstnané podnikové právníky.",
+          "scoreMultiplier": 1.0,
+          "branchFlag": "ch2_lpp_decision",
+          "branchValue": "retained_inhouse_email",
+          "unlockDocs": ["EVID-05"],
+          "feedback": "Správné rozhodnutí. E-mail zaměstnaného podnikového právníka nepožívá ochrany LPP v unijním soutěžním řízení a stává se klíčovým přímým důkazem vědomého porušení čl. 101 SFEU."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "E-mail okamžitě vrátit společnosti a vyloučit jej ze spisu, protože veškeré právní rady poskytnuté jakýmkoli právníkem uvnitř podniku jsou chráněny zákazem sebeobvinění podle rozsudku Orkem.",
+          "scoreMultiplier": 0.2,
+          "branchFlag": "ch2_lpp_decision",
+          "branchValue": "excluded_inhouse_email",
+          "feedback": "Právně nesprávné. Rozsudek Orkem (374/87) zakazuje pouze kladení sugestivních otázek nutících podnik k přiznání protiprávnosti, nikoli zajištění již existujících interních dokumentů. Ochrana LPP se na zaměstnané podnikové právníky nevztahuje."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Ponechat e-mail v zapečetěné obálce až do skončení správního řízení a nepoužít jej jako důkaz, aby nebylo ohroženo právo na obhajobu.",
+          "scoreMultiplier": 0.5,
+          "branchFlag": "ch2_lpp_decision",
+          "branchValue": "excluded_inhouse_email",
+          "feedback": "Neoptimální postup. Mechanismus zapečetěné obálky se používá pouze dočasně při sporu o to, zda jde o komunikaci s nezávislým externím advokátem; zde je však nesporné, že autorem byl zaměstnaný podnikový právník."
+        }
+      ]
+    },
+    {
+      "id": "task_2_3",
+      "chapter": 2,
+      "code": "Úloha 2.3",
+      "title": "Vertikální omezení a bloková výjimka podle nařízení (EU) 2022/720",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Výrobce logistických modulů ValdoTrack a.s. (tržní podíl 22 % v EU) uzavírá se svými autorizovanými distributory v Aurelii a Nordmarku (jejichž podíl na nákupním trhu nepřesahuje 15 %) distribuční smlouvy obsahující tato dvě ujednání: (I) distributorům se zakazuje prodávat zboží zákazníkům z jiných členských států prostřednictvím vlastních internetových stránek (zákaz pasivních online prodejů) a (II) distributoři jsou povinni dodržovat pevné minimální přeprodejní ceny stanovené výrobcem. Jak tato ujednání posoudíte podle čl. 101 SFEU a nařízení (EU) 2022/720?",
+      "competencyWeights": {
+        "comp_art101": 0.7,
+        "comp_proportionality_neutrality": 0.3
+      },
+      "citations": [
+        "Čl. 101 odst. 1, 2 a 3 SFEU",
+        "Čl. 3 a čl. 4 písm. a) a e) nařízení Komise (EU) 2022/720",
+        "Rozsudek SDEU ve věci C-439/09 Pierre Fabre Dermo-Cosmétique",
+        "Rozsudek SDEU ve spojených věcech 56/64 a 58/64 Consten a Grundig"
+      ],
+      "legalExplanation": "Ačkoli tržní podíl dodavatele (22 %) i kupujících (do 15 %) nepřesahuje 30% práh stanovený v čl. 3 nařízení (EU) 2022/720, bloková výjimka se nepoužije, pokud dohoda obsahuje tzv. tvrdá omezení (hardcore restrictions) podle čl. 4 nařízení. Stanovení pevných nebo minimálních přeprodejních cen (RPM – čl. 4 písm. a)) i účinné zabránění distributorům využívat internet k pasivnímu prodeji zboží zákazníkům v jiných členských státech (čl. 4 písm. e) ve spojení s rozsudkem Pierre Fabre, C-439/09) jsou tvrdými omezeními z hlediska cíle. Podle rozsudku Consten a Grundig (56/64 a 58/64) postihuje neplatnost podle čl. 101 odst. 2 SFEU ta ustanovení dohody, která jsou v rozporu s čl. 101 odst. 1 SFEU, pokud jsou od zbytku smlouvy oddělitelná.",
+      "hints": [
+        "Ověřte, zda splnění 30% prahu tržního podílu podle čl. 3 nařízení (EU) 2022/720 postačuje k získání blokové výjimky, jsou-li ve smlouvě tvrdá omezení (čl. 4).",
+        "Prostudujte v archivu dokumenty SEC-02 (nařízení (EU) 2022/720) a JUD-06 (Consten a Grundig a Pierre Fabre Dermo-Cosmétique).",
+        "Minimální přeprodejní ceny (RPM) a absolutní zákaz online prodejů patří mezi tvrdá omezení vylučující blokovou výjimku."
+      ],
+      "correctOptionId": "opt_d",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Obě ujednání požívají automatické blokové výjimky podle nařízení (EU) 2022/720, protože tržní podíl dodavatele (22 %) ani distributorů (do 15 %) nepřesahuje 30 %.",
+          "feedback": "Nesprávně. Splnění 30% prahu tržního podílu nepostačuje, pokud vertikální dohoda obsahuje tzv. tvrdá omezení (hardcore restrictions) uvedená v čl. 4 nařízení (EU) 2022/720."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Zákaz online prodejů je v selektivní distribuci vždy přípustný k ochraně image značky podle rozsudku Pierre Fabre, zatímco minimální přeprodejní ceny jsou zakázány.",
+          "feedback": "Nesprávně. Právě v rozsudku Pierre Fabre (C-439/09) Soudní dvůr EU rozhodl, že obecný a absolutní zákaz internetového prodeje v selektivní distribuci není objektivně odůvodněný a představuje omezení z hlediska cíle (na rozdíl od zákazu prodeje přes třetí online tržiště v rozsudku Coty Germany)."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Celá distribuční smlouva je jako celek absolutně neplatná od počátku (ex tunc) podle čl. 101 odst. 2 SFEU bez ohledu na oddělitelnost jednotlivých článků.",
+          "feedback": "Nesprávně. Podle rozsudku Consten a Grundig (56/64 a 58/64) se automatická neplatnost podle čl. 101 odst. 2 SFEU vztahuje pouze na ta ujednání dohody, která porušují čl. 101 odst. 1 SFEU; osud zbytku smlouvy závisí na oddělitelnosti podle vnitrostátního práva."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Obě ujednání představují tzv. tvrdá omezení podle čl. 4 písm. a) a e) nařízení (EU) 2022/720, která vylučují blokovou výjimku a zakládají omezení soutěže z hlediska cíle podle čl. 101 odst. 1 SFEU; neplatnost podle čl. 101 odst. 2 SFEU postihuje tato protisoutěžní ustanovení.",
+          "feedback": "Správně. Stanovení pevných či minimálních přeprodejních cen i omezení pasivního online prodeje jsou tvrdými omezeními vylučujícími blokovou výjimku."
+        }
+      ]
+    },
+    {
+      "id": "task_2_4",
+      "chapter": 2,
+      "code": "Úloha 2.4",
+      "title": "Program shovívavosti (Leniency) a stanovení pokut v kartelovém řízení",
+      "type": "type_c",
+      "maxPoints": 10,
+      "prompt": "Po provedení neohlášených inspekcí podá společnost NordExpress Logistics AB jako první z účastníků kartelu žádost v rámci programu shovívavosti (leniency) a předloží interní tabulky výpočtu přirážek a svědecké výpovědi manažerů, které zásadně usnadňují prokázání celé délky trvání kartelu. Komise již předtím měla dostatek důkazů k zahájení inspekce, nikoli však k prokázání celého 18měsíčního období kartelu. Jaký postup podle Oznámení o shovívavosti (2006) zvolíte?",
+      "competencyWeights": {
+        "comp_procedure_evidence": 0.6,
+        "comp_proportionality_neutrality": 0.4
+      },
+      "citations": [
+        "Čl. 23 odst. 2 a 3 nařízení Rady (ES) č. 1/2003",
+        "Oznámení Komise o ochraně před pokutami a snížení pokut v případech kartelů (2006/C 298/11)",
+        "Pokyny pro výpočet pokut uložených podle čl. 23 odst. 2 písm. a) nařízení č. 1/2003 (2006/C 210/02)"
+      ],
+      "legalExplanation": "Podle bodů 8 až 11 Oznámení Komise o shovívavosti (2006) lze plnou imunitu před pokutou poskytnout prvnímu žadateli buď podle bodu 8 písm. a) (umožní-li Komisi provést cílenou inspekci), nebo podle bodu 8 písm. b) (předloží-li důkazy umožňující konstatovat porušení čl. 101 SFEU v situaci, kdy Komise ještě neměla dostatek důkazů k takovému konstatování a nikdo nezískal podmíněnou imunitu k inspekci). Pokud Komise již provedla úspěšnou inspekci a má dostatek důkazů k zahájení řízení, ale žadatel jako první předloží důkazy se značnou přidanou hodnotou (significant added value), náleží mu snížení pokuty o 30 až 50 % (bod 26 Oznámení).",
+      "hints": [
+        "Rozlišujte podmínky plné imunity před pokutou (bod 8 písm. a) a b) Oznámení o shovívavosti) od snížení pokuty za předložení důkazů se značnou přidanou hodnotou.",
+        "Nahlédněte do dokumentu SOFT-05 (Oznámení Komise o shovívavosti 2006) a PROC-01.",
+        "Zkontrolujte, jaké procentní rozpětí snížení pokuty náleží prvnímu podniku, který poskytne důkazy se značnou přidanou hodnotou."
+      ],
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Přiznat NordExpress Logistics AB snížení pokuty v rozpětí 30 až 50 % za to, že jako první podnik předložila důkazy se značnou přidanou hodnotou (significant added value) a ukončila svou účast v kartelu.",
+          "scoreMultiplier": 1.0,
+          "feedback": "Optimální postup. Jelikož Komise již disponovala důkazy získanými při inspekci, nepřizná se plná imunita, nýbrž první pásmo snížení pokuty (30–50 %) za důkazy se značnou přidanou hodnotou."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Žádost o leniency zcela odmítnout, neboť po provedení neohlášené inspekce již žádný účastník kartelu nemůže požádat ani o imunitu, ani o snížení pokuty.",
+          "scoreMultiplier": 0.2,
+          "feedback": "Nesprávně. Po provedení inspekce je zpravidla vyloučena imunita podle bodu 8 písm. a), avšak podniky nadále mohou žádat o snížení pokuty předložením důkazů se značnou přidanou hodnotou (body 23–26 Oznámení)."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Udělit NordExpress Logistics AB plnou 100% imunitu podle bodu 8 písm. a) Oznámení a současně rozhodnout, že tato imunita automaticky chrání společnost před všemi pokutami vnitrostátních orgánů i před žalobami poškozených o náhradu škody.",
+          "scoreMultiplier": 0.0,
+          "feedback": "Zásadně nesprávně. Bod 8 písm. a) se týká důkazů umožňujících teprve provést inspekci, v EU neexistuje systém 'one-stop shop' pro leniency a shovívavost Komise nezbavuje žadatele občanskoprávní odpovědnosti za škodu podle směrnice 2014/104/EU."
+        }
+      ]
+    },
+    {
+      "id": "task_3_1",
+      "chapter": 3,
+      "code": "Úloha 3.1",
+      "title": "Vymezení relevantního trhu, sekundární trhy (Aftermarkets) a zákaz svépomocné regulace (Hilti)",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Společnost ValdoCloud SE (68 % na trhu podnikové cloudové infrastruktury IaaS) tvrdí, že základní cloudová infrastruktura a specializované databázové moduly tvoří jediný nedělitelný systém a že zánik smluvní záruky při použití modulů konkurenta BorealHost je nutný k zajištění kybernetické bezpečnosti zákazníků. Jak tuto obhajobu posoudíte?",
+      "competencyWeights": {
+        "comp_market_analysis": 0.5,
+        "comp_art102": 0.5
+      },
+      "citations": [
+        "Čl. 102 písm. d) SFEU",
+        "Rozsudek Tribunálu ve věci T-30/89 Hilti v. Komise (potvrzen C-53/92 P)",
+        "Sdělení Komise o vymezení relevantního trhu (C/2024/1645)"
+      ],
+      "legalExplanation": "Podle ustálené judikatury (Hilti v. Komise, T-30/89; Tetra Pak II, C-333/94 P) mohou primární produkt a kompatibilní navazující produkty či služby tvořit dva samostatné relevantní trhy (primární trh a sekundární trh – aftermarket), existují-li nezávislí výrobci dodávající kompatibilní doplňky a zákazníci je poptávají samostatně. Dominantní podnik má zvláštní odpovědnost nenarušovat účinnou soutěž; nemůže svépomocně vylučovat kompatibilní produkty konkurentů pod záminkou technické či bezpečnostní ochrany zákazníků, pokud existují veřejnoprávní normy nebo méně omezující způsoby zajištění bezpečnosti.",
+      "hints": [
+        "Zvažte, zda existence nezávislých dodavatelů kompatibilních databázových modulů svědčí pro samostatný sekundární trh (aftermarket).",
+        "Prostudujte v archivu dokument JUD-08 (rozsudky Hilti v. Komise, T-30/89, a Tetra Pak II) a SOFT-06 (Sdělení o vymezení relevantního trhu).",
+        "Dominantní podnik nesmí vázat samostatný navazující produkt pod záminkou ochrany kvality či bezpečnosti, aby vyloučil konkurenty (Hilti)."
+      ],
+      "correctOptionId": "opt_b",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Obrana je důvodná: primární cloudová infrastruktura a doplňkové databázové moduly tvoří vždy jeden nedělitelný systémový trh a dominantní podnik má právo vyloučit konkurenční moduly z důvodu kybernetické bezpečnosti.",
+          "feedback": "Nesprávně. Tribunál v rozsudku Hilti v. Komise (T-30/89) výslovně odmítl jak sloučení primárního a sekundárního trhu při existenci nezávislých výrobců kompatibilních doplňků, tak tzv. svépomocnou regulaci bezpečnosti ze strany dominantního podniku."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Obrana neobstojí: databázové moduly tvoří samostatný sekundární relevantní trh (aftermarket) a podmíněné odnětí záruky na cloudovou infrastrukturu při použití modulů BorealHost představuje zneužívající vázání (tying) podle čl. 102 písm. d) SFEU, které nelze ospravedlnit svépomocnou regulací bezpečnosti.",
+          "feedback": "Správně. V souladu s judikaturou Hilti představuje odnětí záruky na primární produkt při použití kompatibilních modulů konkurenta nepřípustné vázání a zneužití dominantního postavení."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Jednání nepředstavuje zneužití dominantního postavení, protože ValdoCloud SE nemá 100% monopolní podíl a konkurent BorealHost drží 14 % trhu.",
+          "feedback": "Nesprávně. K existenci dominantního postavení se nevyžaduje absolutní monopol; podíl 68 % s velkým odstupem od nejbližších konkurentů (14 % a 11 %) zakládá vyvratitelnou domněnku dominance (AKZO, C-62/86)."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Vázání produktů je v digitálních službách posuzováno výlučně podle čl. 101 SFEU a čl. 102 SFEU se na jednostranné licenční podmínky nepoužije.",
+          "feedback": "Nesprávně. Vázání produktů (tying) je výslovně upraveno v čl. 102 písm. d) SFEU jako typická skutková podstata zneužití dominantního postavení."
+        }
+      ]
+    },
+    {
+      "id": "task_3_2",
+      "chapter": 3,
+      "code": "Úloha 3.2",
+      "title": "Ekonomické a právní posouzení predátorských cen (AKZO Chemie)",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Ekonomická analýza ukázala, že ValdoCloud SE prodávala databázové moduly za 18 EUR/měsíc, přičemž její průměrné variabilní náklady (AVC/AAC) činily 24 EUR/měsíc a průměrné celkové / dlouhodobé přírůstkové náklady (ATC/LRAIC) činily 31 EUR/měsíc. Interní dokumenty zároveň potvrzují strategický záměr vytlačit BorealHost z trhu. Jak tuto cenovou politiku kvalifikujete podle judikatury SDEU?",
+      "competencyWeights": {
+        "comp_market_analysis": 0.4,
+        "comp_art102": 0.6
+      },
+      "citations": [
+        "Čl. 102 písm. a) SFEU",
+        "Rozsudek SDEU ve věci C-62/86 AKZO Chemie v. Komise",
+        "Rozsudek SDEU ve věci C-202/07 P France Télécom v. Komise"
+      ],
+      "legalExplanation": "Podle klasického dvoustupňového nákladového testu z rozsudku AKZO Chemie v. Komise (C-62/86, body 71–72) jsou ceny dominantního podniku nižší než průměrné variabilní náklady (AVC, v moderní praxi AAC) považovány za zneužívající samy o sobě (per se presumpce predátorství), neboť dominantní podnik nemá jiný ekonomický zájem na takové ceně než vyloučit konkurenty. Zde cena 18 EUR leží dokonce hluboko pod AVC/AAC (24 EUR), a navíc je podložena přímými důkazy o vylučovacím úmyslu. Podle rozsudku France Télécom (C-202/07 P) není k prokázání predátorských cen nutné prokazovat možnost následného zpětného získání ztrát (recoupment).",
+      "hints": [
+        "Porovnejte prodejní cenu (18 EUR) s průměrnými variabilními náklady AVC/AAC (24 EUR) a průměrnými celkovými náklady ATC/LRAIC (31 EUR).",
+        "Prostudujte dokument JUD-09 (rozsudky AKZO Chemie, C-62/86, a France Télécom, C-202/07 P) a nákladový graf v ECON-02.",
+        "Ověřte, jak rozsudek AKZO rozlišuje cenu pod AVC/AAC oproti ceně mezi AVC a ATC, a zda se v právu EU vyžaduje důkaz recoupmentu."
+      ],
+      "correctOptionId": "opt_a",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Jde o zneužívající predátorské ceny podle čl. 102 SFEU: prodejní cena (18 EUR) leží pod průměrnými variabilními náklady (24 EUR), což podle rozsudku AKZO zakládá presumpci zneužití, aniž by Komise musela prokazovat možnost následného zpětného získání ztrát (France Télécom).",
+          "feedback": "Správně. Cena pod AVC/AAC je podle testu AKZO presumpcí predátorského zneužití a judikatura SDEU nevyžaduje samostatný důkaz budoucího recoupmentu."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Nejde o predátorské ceny, protože spotřebitelé mají z nízké ceny 18 EUR okamžitý finanční prospěch a Komise neprokázala, že ValdoCloud po vyloučení BorealHost skutečně zvýší ceny nad 31 EUR (test recoupment).",
+          "feedback": "Nesprávně. V rozsudku France Télécom v. Komise (C-202/07 P) Soudní dvůr EU potvrdil, že prokázání možnosti zpětného získání ztrát (recoupment) není nutnou podmínkou pro konstatování predátorských cen podle čl. 102 SFEU."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Cena pod průměrnými variabilními náklady by byla zneužívající pouze tehdy, pokud by ValdoCloud nezanechala žádné písemné důkazy o vylučovacím úmyslu.",
+          "feedback": "Nesprávně. Důkaz vylučovacího úmyslu je nezbytný u cen ležících v pásmu mezi AVC a ATC; u cen pod AVC platí presumpce zneužití již na základě samotného nákladového poměru, přičemž důkaz úmyslu závěr Komise dále posiluje."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Jednání představuje stlačování marží (margin squeeze), nikoli predátorské ceny, protože se týká pouze velkoobchodního přístupu k optickým kabelům.",
+          "feedback": "Nesprávně. Prodej koncovým zákazníkům za cenu nižší než vlastní průměrné variabilní náklady za účelem vytlačení konkurenta z trhu je klasickou skutkovou podstatou predátorských cen (AKZO)."
+        }
+      ]
+    },
+    {
+      "id": "task_3_3",
+      "chapter": 3,
+      "code": "Úloha 3.3",
+      "title": "Doktrína základního zařízení (Essential Facility – Oscar Bronner)",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Konkurent BorealHost s.r.o. požaduje, aby Komise uložila ValdoCloud SE povinnost zpřístupnit její proprietární vysokorychlostní optickou páteřní síť mezi Valdorisem a Borealií, neboť pronájem kapacity u tří stávajících velkoobchodních operátorů nebo vybudování vlastní trasy je pro BorealHost méně rentabilní. Jak tento požadavek posoudíte podle judikatury SDEU?",
+      "competencyWeights": {
+        "comp_art102": 0.5,
+        "comp_proportionality_neutrality": 0.5
+      },
+      "citations": [
+        "Čl. 102 SFEU",
+        "Rozsudek SDEU ve věci C-7/97 Oscar Bronner v. Mediaprint, bod 41",
+        "Rozsudek Tribunálu ve věci T-201/04 Microsoft v. Komise"
+      ],
+      "legalExplanation": "Podle přelomového rozsudku Oscar Bronner v. Mediaprint (C-7/97, bod 41) lze dominantnímu podniku uložit nucenou kontraktační povinnost ke zpřístupnění vlastní infrastruktury (doktrína essential facility) pouze za výjimečných okolností, jsou-li kumulativně splněny tři podmínky: (1) odepření přístupu je způsobilé vyloučit veškerou hospodářskou soutěž na navazujícím trhu ze strany žadatele, (2) odepření nelze objektivně ospravedlnit a (3) samotná infrastruktura je pro výkon činnosti žadatele nepostradatelná v tom smyslu, že neexistuje žádná skutečná ani potenciální alternativa (nestačí, že vybudování vlastní sítě nebo využití alternativ není rentabilní vzhledem k malému rozsahu činnosti žadatele).",
+      "hints": [
+        "Ověřte, zda mezi Valdorisem a Borealií existují alternativní velkoobchodní optické trasy a zda je vybudování vlastní kapacity objektivně nemožné.",
+        "Prostudujte dokument JUD-10 (rozsudek Oscar Bronner v. Mediaprint, C-7/97, bod 41).",
+        "Podle Oscar Bronner nestačí pouhá nižší rentabilita malého konkurenta; musí jít o objektivní nepostradatelnost infrastruktury."
+      ],
+      "correctOptionId": "opt_c",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Požadavku BorealHost je nutné vyhovět, protože každý dominantní podnik má povinnost zpřístupnit svou páteřní infrastrukturu menším konkurentům vždy, když je pro ně takový přístup ekonomicky výhodnější než investice do vlastní sítě.",
+          "feedback": "Nesprávně. Takový výklad by podkopal investiční pobídky a smluvní svobodu; Soudní dvůr EU v rozsudku Oscar Bronner výslovně odmítl, že by pouhá nižší rentabilita konkurenta stačila k uložení nucené kontraktační povinnosti."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Požadavek je důvodný již proto, že ValdoCloud SE v jiné části svého podnikání (databázové moduly) uplatňovala predátorské ceny.",
+          "feedback": "Nesprávně. Každá praktika posuzovaná podle čl. 102 SFEU musí samostatně naplňovat své právní znaky; existence predátorských cen u databázových modulů nenahrazuje chybějící nepostradatelnost optické sítě."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Požadavek BorealHost je nutné zamítnout: nesplňuje přísná kritéria doktríny základního zařízení (Oscar Bronner, C-7/97), neboť existují tři alternativní velkoobchodní trasy a vybudování vlastní kapacity není technicky, právně ani ekonomicky vyloučeno pro podnik srovnatelné velikosti.",
+          "feedback": "Správně. V souladu se zásadou ochrany soutěžního procesu (nikoli neefektivních konkurentů) není optická síť ValdoCloud nepostradatelným zařízením."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Odepření přístupu k síti je zakázáno jako diskriminace podle čl. 102 písm. c) SFEU, i když ValdoCloud svou optickou síť nikomu jinému nepronajímá.",
+          "feedback": "Nesprávně. Odmítnutí poskytnout přístup k vlastní infrastruktuře, kterou dominantní podnik nevyužívá pro třetí strany, se posuzuje podle kritérií odepření dodávek (Oscar Bronner), nikoli jako cenová diskriminace."
+        }
+      ]
+    },
+    {
+      "id": "task_3_4",
+      "chapter": 3,
+      "code": "Úloha 3.4",
+      "title": "Formulace rozhodnutí Komise a přiměřenost nápravných opatření (čl. 7 a 23 nař. č. 1/2003)",
+      "type": "type_c",
+      "maxPoints": 10,
+      "prompt": "Na základě zjištění z Úloh 3.1 až 3.3 připravte výrok rozhodnutí Evropské komise podle čl. 7 a čl. 23 odst. 2 nařízení (ES) č. 1/2003 ve věci ValdoCloud SE tak, aby rozhodnutí obstálo při přezkumu před Tribunálem.",
+      "competencyWeights": {
+        "comp_judicial_review": 0.5,
+        "comp_proportionality_neutrality": 0.5
+      },
+      "citations": [
+        "Čl. 7 odst. 1 a čl. 23 odst. 2 nařízení Rady (ES) č. 1/2003",
+        "Rozsudek SDEU ve věci C-7/97 Oscar Bronner",
+        "Rozsudek SDEU ve věci C-62/86 AKZO Chemie"
+      ],
+      "legalExplanation": "Podle čl. 7 odst. 1 nařízení (ES) č. 1/2003 může Komise uložit dotyčným podnikům jakákoli behaviorální nebo strukturální nápravná opatření, která jsou přiměřená spáchanému protiprávnímu jednání a nezbytná k jeho účinnému ukončení. Zákaz predátorských cen pod AVC/AAC a zákaz odnímání záruk při použití modulů třetích stran jsou plně přiměřené; naopak nucené zpřístupnění optické sítě bez splnění podmínek Oscar Bronner by porušilo zásadu proporcionality a vedlo ke zrušení příslušné části rozhodnutí Tribunálem.",
+      "hints": [
+        "Zásada proporcionality vyžaduje, aby nápravná opatření odpovídala pouze skutečně prokázaným porušením čl. 102 SFEU.",
+        "Nahlédněte do dokumentu PROC-02 (nápravná opatření podle čl. 7 nařízení č. 1/2003).",
+        "Oddělte prokázané zneužití (predátorské ceny a vázání) od zamítnutého nároku na nucený přístup k optické síti."
+      ],
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Konstatovat porušení čl. 102 SFEU spočívající v predátorských cenách a vázání databázových modulů se zárukou, nařídit ukončení těchto dvou praktik, uložit přiměřenou pokutu a současně zamítnout požadavek na nucené zpřístupnění optické páteřní sítě.",
+          "scoreMultiplier": 1.0,
+          "branchFlag": "ch3_remedy_choice",
+          "branchValue": "targeted_cease_fine",
+          "feedback": "Optimální rozhodnutí. Přesně cílený výrok odráží ekonomické důkazy i judikaturu AKZO, Hilti a Oscar Bronner a je plně odolný vůči soudnímu přezkumu před Tribunálem."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Uložit kromě zákazu predátorských cen a vázání i povinnost zpřístupnit optickou páteřní síť všem konkurentům za regulovanou cenu jako preventivní sankci.",
+          "scoreMultiplier": 0.3,
+          "branchFlag": "ch3_remedy_choice",
+          "branchValue": "overbroad_access",
+          "feedback": "Nepřiměřený postup. Uložení nuceného přístupu k infrastruktuře bez splnění podmínek Oscar Bronner je v rozporu se zásadou proporcionality podle čl. 7 odst. 1 nařízení č. 1/2003."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Řízení zcela zastavit bez konstatování porušení práva, protože v digitálním sektoru není dovoleno ukládat pokuty za cenovou politiku.",
+          "scoreMultiplier": 0.0,
+          "branchFlag": "ch3_remedy_choice",
+          "branchValue": "overbroad_access",
+          "feedback": "Právně nesprávný závěr. Článek 102 SFEU se plně vztahuje i na digitální a cloudové trhy a predátorské ceny pod AVC/AAC vyžadují zásah Komise."
+        }
+      ]
+    },
+    {
+      "id": "task_4_1",
+      "chapter": 4,
+      "code": "Úloha 4.1",
+      "title": "Unijní dimenze spojení podniků podle čl. 1 odst. 2 nařízení (ES) č. 139/2004",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Ověřte jurisdikci Evropské komise k přezkumu akvizice společnosti HelionGrid Renewables a.s. (celosvětový obrat 640 mil. EUR; obrat v EU 610 mil. EUR, z toho 61 % ve Valdorii, 24 % v Nordmarku, 15 % v Borealii) společností NordWind Energy ASA (celosvětový obrat 4 650 mil. EUR; obrat v EU 3 820 mil. EUR, z toho 52 % v Nordmarku, 28 % ve Valdorii, 20 % jinde v EU). Má tato transakce unijní dimenzi?",
+      "competencyWeights": {
+        "comp_mergers": 0.8,
+        "comp_procedure_evidence": 0.2
+      },
+      "citations": [
+        "Čl. 1 odst. 2 a čl. 21 nařízení Rady (ES) č. 139/2004",
+        "Konsolidované sdělení Komise o otázkách příslušnosti podle nařízení č. 139/2004 (2008/C 95/01)"
+      ],
+      "legalExplanation": "Podle čl. 1 odst. 2 nařízení (ES) č. 139/2004 má spojení unijní dimenzi, jsou-li kumulativně splněna dvě kritéria a zároveň se neuplatní výjimka tzv. pravidla dvou třetin: (a) celkový celosvětový obrat všech dotčených podniků přesahuje 5 000 mil. EUR (zde 4 650 + 640 = 5 290 mil. EUR > 5 000 mil. EUR) a (b) celkový obrat dosažený v Unii každým z alespoň dvou dotčených podniků přesahuje 250 mil. EUR (NordWind 3 820 mil. EUR > 250 mil. EUR; HelionGrid 610 mil. EUR > 250 mil. EUR). Pravidlo dvou třetin se neuplatní, neboť ani jeden z podniků nedosahuje více než dvou třetin (66,67 %) svého obratu v EU v jednom a témže členském státě (NordWind má nejvíce 52 % v Nordmarku, HelionGrid 61 % ve Valdorii).",
+      "hints": [
+        "Sečtěte celosvětový obrat obou spojujících se podniků a porovnejte jej s prahem 5 000 mil. EUR v čl. 1 odst. 2 písm. a) nařízení č. 139/2004.",
+        "Ověřte v dokumentu SEC-03 (čl. 1 odst. 2 nařízení (ES) č. 139/2004) obrat v EU každého z podniků (> 250 mil. EUR) i tzv. pravidlo dvou třetin (66,67 %).",
+        "5 290 mil. EUR > 5 000 mil. EUR, oba podniky mají v EU nad 250 mil. EUR (3 820 a 610 mil. EUR) a ani jeden nedosahuje 2/3 svého unijního obratu v jednom členském státě."
+      ],
+      "correctOptionId": "opt_b",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Transakce nemá unijní dimenzi, protože nabývaný podnik HelionGrid nedosahuje sám o sobě celosvětového obratu 5 000 mil. EUR.",
+          "feedback": "Nesprávně. Prahová hodnota 5 000 mil. EUR v čl. 1 odst. 2 písm. a) nařízení č. 139/2004 se vztahuje na souhrnný celosvětový obrat všech dotčených podniků dohromady (4 650 + 640 = 5 290 mil. EUR)."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Ano, transakce má unijní dimenzi podle čl. 1 odst. 2 nařízení (ES) č. 139/2004: souhrnný celosvětový obrat činí 5 290 mil. EUR (> 5 000 mil. EUR), každý z obou podniků dosahuje v EU obratu přes 250 mil. EUR (3 820 a 610 mil. EUR) a neuplatní se pravidlo dvou třetin.",
+          "feedback": "Správně. Všechny podmínky čl. 1 odst. 2 nařízení č. 139/2004 jsou splněny a Komise má výlučnou pravomoc podle zásady jediného správního místa (one-stop shop)."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Transakce nemá unijní dimenzi z důvodu pravidla dvou třetin, neboť HelionGrid dosahuje 61 % svého obratu v EU v Republice Valdorii.",
+          "feedback": "Nesprávně. Dvě třetiny odpovídají 66,67 %; navíc by pravidlo dvou třetin musely splnit oba podniky v jednom a témže členském státě."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Transakce spadá do společné paralelní pravomoci Komise, ÚOHS Valdorie i soutěžního úřadu Nordmarku, které všechny vydávají samostatná povolení.",
+          "feedback": "Nesprávně. Podle čl. 21 odst. 3 nařízení (ES) č. 139/2004 platí pro spojení s unijní dimenzí výlučná pravomoc Komise (one-stop shop) a členské státy nesmějí aplikovat své vnitrostátní právo kontroly spojování."
+        }
+      ]
+    },
+    {
+      "id": "task_4_2",
+      "chapter": 4,
+      "code": "Úloha 4.2",
+      "title": "Hmotněprávní posouzení spojení (SIEC, HHI, maverick) a související omezení (Ancillary Restraints)",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Na trhu flexibilní výroby elektřiny z OZE ve Valdorii a Nordmarku vzniká spojením NordWind (42 %) a HelionGrid (19 %) subjekt s 61% podílem, index HHI roste z 2 554 na 3 466 (ΔHHI = 912) a zaniká agresivní cenový inovátor (maverick). Kupní smlouva rovněž obsahuje zákaz konkurence prodávajícího na dobu 3 let (společně s převodem goodwillu i technického know-how). Jak posoudíte spojení i uvedený zákaz konkurence?",
+      "competencyWeights": {
+        "comp_mergers": 0.6,
+        "comp_market_analysis": 0.4
+      },
+      "citations": [
+        "Čl. 2 odst. 3 a čl. 6 odst. 1 písm. b) věta druhá nařízení (ES) č. 139/2004",
+        "Pokyny pro posuzování horizontálních spojení (2004/C 31/03)",
+        "Sdělení Komise o omezeních přímo souvisejících se spojením a pro ně nezbytných (2005/C 56/03)"
+      ],
+      "legalExplanation": "Vznik 61% tržního podílu, skokový nárůst indexu HHI na 3 466 (ΔHHI = 912, daleko nad orientační hranicí HHI > 2 000 a Δ > 150) a eliminace významné konkurenční síly (maverick) zakládají vážné pochybnosti o slučitelnosti spojení s vnitřním trhem podle testu SIEC (horizontální jednostranné účinky). Současně je však 3letý zákaz konkurence prodávajícího při převodu podniku zahrnujícím jak goodwill, tak technické know-how podle Sdělení o souvisejících omezeních (bod 20) přímo souvisejícím a nezbytným omezením (ancillary restraint), které je automaticky kryto případným rozhodnutím o schválení spojení.",
+      "hints": [
+        "Posuďte odděleně (1) dopad spojení na hospodářskou soutěž podle testu SIEC a indexu HHI a (2) platnost 3letého zákazu konkurence prodávajícího.",
+        "Prostudujte dokumenty SOFT-08 (Pokyny k horizontálním spojením – HHI a maverick) a SOFT-09 (Sdělení o souvisejících omezeních – 2 roky u goodwillu, 3 roky u goodwillu i know-how).",
+        "Zákaz konkurence na 3 roky při převodu goodwillu i know-how je přípustným souvisejícím omezením; samotná koncentrace však bez závazků vyvolává vážné soutěžní obavy."
+      ],
+      "correctOptionId": "opt_a",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Spojení vyvolává vážné pochybnosti podle testu SIEC v důsledku horizontálních jednostranných účinků (61 % trhu, HHI = 3 466, ΔHHI = 912, eliminace mavericka), zatímco 3letý zákaz konkurence prodávajícího je přípustným souvisejícím omezením (ancillary restraint) krytým rozhodnutím o povolení.",
+          "feedback": "Správně. Spojení vyžaduje nápravná opatření (závazky) k odstranění horizontálních účinků, zatímco 3letý zákaz konkurence při převodu goodwillu i know-how odpovídá pravidlům Sdělení o souvisejících omezeních."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Spojení je nutné schválit bez podmínek, protože index HHI pod 5 000 nikdy nevyvolává soutěžní obavy, avšak 3letý zákaz konkurence je zakázaným kartelem podle čl. 101 SFEU.",
+          "feedback": "Nesprávně. Podle Pokynů k horizontálním spojením vzbuzují obavy již fúze s výsledným HHI nad 2 000 a ΔHHI nad 150; naopak 3letý zákaz konkurence při převodu goodwillu i know-how je přípustným souvisejícím omezením."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Zákaz konkurence prodávajícího je v souvisejících omezeních přípustný maximálně na 1 rok bez ohledu na převod know-how, a proto musí být ze smlouvy vždy vypuštěn.",
+          "feedback": "Nesprávně. Podle bodu 20 Sdělení Komise o souvisejících omezeních jsou zákazy konkurence odůvodněny až na 3 roky, zahrnuje-li převod podniku jak goodwill, tak know-how (a až na 2 roky při převodu samotného goodwillu)."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Komise posuzuje pouze to, zda vznikne nebo posílí dominantní postavení; pokud NordWind nepřekročí 75 % trhu, nelze spojení pod testem SIEC napadnout.",
+          "feedback": "Nesprávně. Nařízení (ES) č. 139/2004 zavedlo test významného narušení účinné hospodářské soutěže (SIEC), který postihuje jednostranné i koordinované účinky i bez dosažení 75% podílu."
+        }
+      ]
+    },
+    {
+      "id": "task_4_3",
+      "chapter": 4,
+      "code": "Úloha 4.3",
+      "title": "Volba nápravného opatření (Remedies) v I. fázi řízení o spojení podniků",
+      "type": "type_c",
+      "maxPoints": 10,
+      "prompt": "Oznamovatel NordWind Energy ASA předkládá v I. fázi řízení (čl. 6 odst. 2 nařízení č. 139/2004) návrhy závazků k odstranění vážných pochybností ohledně horizontálních účinků na trhu flexibilní výroby elektřiny z OZE. Kterou variantu závazků přijmete jako podmínku schválení transakce v I. fázi?",
+      "competencyWeights": {
+        "comp_mergers": 0.6,
+        "comp_proportionality_neutrality": 0.4
+      },
+      "citations": [
+        "Čl. 6 odst. 2 nařízení Rady (ES) č. 139/2004",
+        "Sdělení Komise o nápravných opatřeních přijatelných podle nařízení č. 139/2004 (2008/C 267/01)"
+      ],
+      "legalExplanation": "Podle Sdělení Komise o nápravných opatřeních (body 15–17) jsou strukturální závazky – zejména odprodej (divestice) životaschopného a konkurenceschopného podniku nebo části aktiv vhodnému kupujícímu (suitable purchaser) – zásadně vhodnějším a účinnějším řešením horizontálních překryvů než čistě behaviorální sliby ohledně budoucího cenového chování, které nevyřeší strukturální změnu trhu a vyžadují složitý trvalý dohled.",
+      "hints": [
+        "Porovnejte trvalou účinnost strukturálního odprodeje (divestice) výrobních aktiv s obtížnou kontrolovatelností behaviorálních cenových slibů.",
+        "Prostudujte v archivu dokument PROC-03 (Sdělení Komise o nápravných opatřeních v kontrole fúzí).",
+        "V I. fázi řízení musí být závazky jednoznačné a schopné zcela rozptýlit vážné pochybnosti (clear-cut)."
+      ],
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Přijmout strukturální závazek úplného odprodeje (divestice) překrývajících se solárních a bateriových kapacit HelionGrid (odpovídajících 16 % trhu) jako životaschopného celku nezávislému a vhodnému kupujícímu schválenému Komisí (s doložkou fix-it-first / up-front buyer).",
+          "scoreMultiplier": 1.0,
+          "branchFlag": "ch4_merger_outcome",
+          "branchValue": "structural_divestiture",
+          "feedback": "Optimální rozhodnutí. Strukturální divestice odstraňuje horizontální překryv i ztrátu nezávislého konkurenta a nevyžaduje trvalou cenovou regulaci trhu."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Schválit spojení pouze na základě behaviorálního slibu NordWind, že po dobu 3 let nezvýší nabídkové ceny v aukcích o více než míru inflace.",
+          "scoreMultiplier": 0.4,
+          "branchFlag": "ch4_merger_outcome",
+          "branchValue": "behavioral_only",
+          "feedback": "Suboptimální volba. Čistě behaviorální cenové závazky u horizontálních fúzí neodstraňují strukturální snížení konkurence a jsou v aukčních trzích obtížně kontrolovatelné."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Schválit spojení v I. fázi bez jakýchkoli závazků s tím, že pokud by NordWind v budoucnu zvýšila ceny, Komise zasáhne až ex post podle čl. 102 SFEU.",
+          "scoreMultiplier": 0.0,
+          "branchFlag": "ch4_merger_outcome",
+          "branchValue": "behavioral_only",
+          "feedback": "Právně nesprávné. Účelem kontroly spojování podniků podle nařízení č. 139/2004 je právě ex ante prevence vzniku struktur narušujících soutěž; při existenci vážných pochybností nesmí Komise spojení bez závazků schválit."
+        }
+      ]
+    },
+    {
+      "id": "task_5_1",
+      "chapter": 5,
+      "code": "Úloha 5.1",
+      "title": "Posouzení státních podpor podle čl. 107 odst. 1 SFEU, testu MEOP a nařízení De Minimis",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Posuďte právní povahu tří opatření Republiky Valdorie ve prospěch průmyslu: (1) přímá provozní dotace 18,5 mil. EUR pro vývozce oceli ValdoSteel a.s., (2) daňová úleva pro podniky v regionu Severní Valdoris do výše 180 000 EUR na podnik za 3 účetní období, (3) kapitálový vstup státem vlastněné Valdorijské rozvojové banky (VDB) ve výši 12 mil. EUR za stejných podmínek a v poměru 50 : 50 se soukromým investorem AurelCapital Partners při očekávané návratnosti 9,2 % p.a.",
+      "competencyWeights": {
+        "comp_state_aid": 0.7,
+        "comp_market_analysis": 0.3
+      },
+      "citations": [
+        "Čl. 107 odst. 1 SFEU",
+        "Nařízení Komise (EU) 2023/2831 o podpoře de minimis (strop 300 000 EUR za 3 roky)",
+        "Sdělení Komise o pojmu státní podpora (2016/C 262/01) – zásada MEOP"
+      ],
+      "legalExplanation": "Opatření 1 (18,5 mil. EUR pro ValdoSteel) naplňuje všech pět kumulativních znaků státní podpory podle čl. 107 odst. 1 SFEU (státní prostředky a přičitatelnost státu, selektivní ekonomická výhoda, narušení hospodářské soutěže a ovlivnění obchodu mezi členskými státy, neboť 65 % oceli se vyváží do EU). Opatření 2 nepřesahuje strop 300 000 EUR za tři roky stanovený nařízením (EU) 2023/2831, a proto se na ně hledí tak, že nenaplňuje všechna kritéria čl. 107 odst. 1 SFEU (podpora de minimis). U Opatření 3 je kapitálový vstup VDB uskutečněn souběžně (pari passu) a za totožných ekonomických podmínek se soukromým investorem AurelCapital Partners, čímž splňuje zásadu subjektu v tržním hospodářství (MEOP) a neposkytuje příjemci žádnou hospodářskou výhodu.",
+      "hints": [
+        "Ověřte u každého ze tří opatření, zda naplňuje všech 5 znaků čl. 107 odst. 1 SFEU (zejména existenci selektivní výhody a práh de minimis).",
+        "Prostudujte v archivu dokumenty PRIM-03 (čl. 107 SFEU), SEC-05 (nařízení de minimis (EU) 2023/2831 – strop 300 000 EUR) a SOFT-10 (Sdělení o pojmu státní podpora – test MEOP / pari passu).",
+        "Transakce uskutečněná pari passu se soukromým investorem za stejných podmínek splňuje test MEOP a nepředstavuje státní podporu."
+      ],
+      "correctOptionId": "opt_c",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Všechna tři opatření představují zakázanou státní podporu podle čl. 107 odst. 1 SFEU, neboť jakákoli účast státem vlastněné rozvojové banky i daňová úleva nad 100 000 EUR vyžadují předchozí schválení Komisí.",
+          "feedback": "Nesprávně. Nařízení (EU) 2023/2831 stanoví obecný strop de minimis ve výši 300 000 EUR za tři roky a kapitálový vstup státní banky za stejných podmínek jako soukromý investor (pari passu) splňuje zásadu MEOP."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Žádné z opatření není státní podporou: dotace 18,5 mil. EUR pro ValdoSteel sleduje cíl udržení zaměstnanosti, což vylučuje aplikaci čl. 107 odst. 1 SFEU.",
+          "feedback": "Nesprávně. Podle ustálené judikatury SDEU čl. 107 odst. 1 SFEU nerozlišuje státní zásahy podle jejich příčin či cílů (např. ochrana zaměstnanosti), nýbrž je definuje podle jejich účinků."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Státní podporou podle čl. 107 odst. 1 SFEU je pouze Opatření 1 (provozní dotace 18,5 mil. EUR pro ValdoSteel); Opatření 2 spadá pod nařízení de minimis (EU) 2023/2831 (do 300 000 EUR) a Opatření 3 splňuje zásadu subjektu v tržním hospodářství (MEOP – pari passu vstup se soukromým investorem).",
+          "feedback": "Správně. Přesně jste oddělil(a) nepovolenou provozní podporu od podpory malého rozsahu i tržně konformní investice."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Opatření 3 je státní podporou, protože Valdorijská rozvojová banka je vlastněna státem, avšak Opatření 1 není státní podporou, protože bylo schváleno zákonem parlamentu Valdorie.",
+          "feedback": "Nesprávně. Zákonná forma naopak potvrzuje přičitatelnost opatření státu; naopak státem vlastněná banka jednající za tržních podmínek pari passu se soukromým investorem neposkytuje podporu."
+        }
+      ]
+    },
+    {
+      "id": "task_5_2",
+      "chapter": 5,
+      "code": "Úloha 5.2",
+      "title": "Procesní důsledky protiprávní a neslučitelné státní podpory (Nařízení (EU) 2015/1589)",
+      "type": "type_c",
+      "maxPoints": 10,
+      "prompt": "Provozní dotace 18,5 mil. EUR byla společnosti ValdoSteel a.s. vyplacena bez předchozího oznámení Komisi (porušení odkladné povinnosti podle čl. 108 odst. 3 SFEU) a nesplňuje podmínky blokové výjimky GBER ani Pokynů pro státní podporu na záchranu a restrukturalizaci. Jaké rozhodnutí Komise přijme po formálním vyšetřovacím řízení podle čl. 108 odst. 2 SFEU?",
+      "competencyWeights": {
+        "comp_state_aid": 0.6,
+        "comp_procedure_evidence": 0.4
+      },
+      "citations": [
+        "Čl. 108 odst. 2 a 3 SFEU",
+        "Čl. 16 nařízení Rady (EU) 2015/1589 (procesní nařízení ke státním podporám)",
+        "Rozsudek SDEU ve věci C-142/87 Belgie v. Komise (Tubemeuse)"
+      ],
+      "legalExplanation": "V oblasti státních podpor je adresátem rozhodnutí Komise členský stát, nikoli příjemce podpory, a Komise příjemci neukládá správní pokutu. Podle čl. 16 odst. 1 nařízení (EU) 2015/1589 však v případě záporného rozhodnutí týkajícího se protiprávní a neslučitelné podpory Komise uloží dotčenému členskému státu povinnost přijmout veškerá nezbytná opatření k navrácení podpory od příjemce (recovery), včetně úroků z prodlení ode dne, kdy byla podpora dána příjemci k dispozici, až do jejího skutečného navrácení, aby se obnovil stav před poskytnutím podpory.",
+      "hints": [
+        "Ujasněte si, kdo je adresátem rozhodnutí Komise v řízení o státních podporách a zda Komise ukládá příjemci pokutu, nebo nařizuje navrácení podpory (recovery).",
+        "Prostudujte v archivu dokument SEC-07 (nařízení (EU) 2015/1589, čl. 16) a PROC-04.",
+        "Navrácení podpory (recovery) zahrnuje i úroky od okamžiku vyplacení podpory příjemci a nelze jej odmítnout s odkazem na legitimní očekávání příjemce u neoznámené podpory."
+      ],
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Vydat záporné rozhodnutí adresované Republice Valdorii podle čl. 108 odst. 2 SFEU a čl. 16 nařízení (EU) 2015/1589, jímž se podpora prohlašuje za protiprávní a neslučitelnou s vnitřním trhem a Valdorii se nařizuje bezodkladně vymoci navrácení částky 18,5 mil. EUR od ValdoSteel a.s. včetně úroků ode dne vyplacení.",
+          "scoreMultiplier": 1.0,
+          "branchFlag": "ch5_state_aid_action",
+          "branchValue": "recovery_order",
+          "feedback": "Správné rozhodnutí. Nařízení navrácení podpory včetně úroků obnovuje narušenou hospodářskou soutěž a adresátem rozhodnutí je členský stát."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Uložit společnosti ValdoSteel a.s. pokutu ve výši 10 % jejího celosvětového obratu podle čl. 23 nařízení č. 1/2003 a ponechat jí dotaci 18,5 mil. EUR z důvodu ochrany legitimního očekávání příjemce.",
+          "scoreMultiplier": 0.0,
+          "branchFlag": "ch5_state_aid_action",
+          "branchValue": "lenient_state_aid",
+          "feedback": "Zásadně nesprávné. Nařízení č. 1/2003 se na státní podpory nepoužívá, Komise příjemcům státních podpor pokuty neukládá a u neoznámené podpory se příjemce nemůže dovolávat legitimního očekávání."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Schválit podporu zpětně s podmínkou, že ValdoSteel do tří let dobrovolně předloží zprávu o využití dotace, aniž by musela podporu vracet.",
+          "scoreMultiplier": 0.2,
+          "branchFlag": "ch5_state_aid_action",
+          "branchValue": "lenient_state_aid",
+          "feedback": "Nesprávné. Neslučitelnou provozní podporu nelze dodatečně zhojit prostou zprávou o jejím čerpání; čl. 16 nařízení (EU) 2015/1589 ukládá Komisi povinnost nařídit její navrácení."
+        }
+      ]
+    },
+    {
+      "id": "task_6_1",
+      "chapter": 6,
+      "code": "Úloha 6.1",
+      "title": "Závěrečná syntéza I: Třídění důkazního materiálu ve spisu COMP/AT.41300",
+      "type": "sorting",
+      "maxPoints": 15,
+      "prompt": "Před vypracováním závěrečného návrhu rozhodnutí roztřiďte následujících šest důkazních položek zajištěných ve spisu COMP/AT.41300 do čtyř přesných procesních a důkazních kategorií.",
+      "competencyWeights": {
+        "comp_procedure_evidence": 0.7,
+        "comp_market_analysis": 0.3
+      },
+      "citations": [
+        "Čl. 18 a 20 nařízení (ES) č. 1/2003",
+        "Rozsudek SDEU ve věci C-550/07 P Akzo Nobel (LPP)",
+        "Rozsudek Tribunálu ve věci T-442/08 CISAC (důkazní standard)"
+      ],
+      "legalExplanation": "Přesné roztřídění důkazů podle jejich původu a důkazní síly je nezbytným předpokladem pro splnění důkazního standardu Komise (přesné, spolehlivé a soudržné důkazy). Komunikace s nezávislým externím advokátem zapsaným v komoře EU musí být ze spisu vyloučena na základě ochrany LPP, zatímco interní zápisy z šifrované skupiny i interní korespondence zaměstnaných právníků zůstávají plnohodnotnými přímými důkazy.",
+      "modelSolutionSummary": "Důkaz 1 a 4 = Přímý důkaz ze spisu použitelný v řízení; Důkaz 2 = Ekonomický a tržní důkaz; Důkaz 3 = Důkaz vyloučený ze spisu pro ochranu LPP (nezávislý externí advokát); Důkaz 5 a 6 = Nepřímý / podpůrný důkaz.",
+      "hints": [
+        "Rozlišujte přímé listinné důkazy (zprávy, zápisy), nepřímé důkazy, ekonomická data a dokumenty podléhající vyloučení pro ochranu důvěrnosti komunikace s externím advokátem.",
+        "Zkontrolujte, kdo je odesílatelem právního stanoviska v položce D-03 oproti položce D-04.",
+        "D-01 a D-04 jsou přímé použitelné důkazy, D-02 je ekonomický důkaz, D-03 podléhá LPP (externí advokát) a D-05 s D-06 jsou nepřímé důkazy."
+      ],
+      "categories": [
+        {
+          "id": "cat_direct",
+          "label": "Přímý listinný důkaz použitelný ve spisu"
+        },
+        {
+          "id": "cat_economic",
+          "label": "Ekonomický a tržní analytický důkaz"
+        },
+        {
+          "id": "cat_excluded_lpp",
+          "label": "Důkaz podléhající vyloučení ze spisu (ochrana LPP)"
+        },
+        {
+          "id": "cat_circumstantial",
+          "label": "Nepřímý / podpůrný kontextový důkaz"
+        }
+      ],
+      "items": [
+        {
+          "id": "ev_1",
+          "code": "Položka D-01",
+          "text": "Dešifrovaný export zpráv ze skupiny 'Katody-EU', v němž obchodní ředitelé ValdoCathode, NordChem a AurelMinerals sdílejí tabulku budoucích cen a rozdělení zakázek.",
+          "correctCategory": "cat_direct"
+        },
+        {
+          "id": "ev_2",
+          "code": "Položka D-02",
+          "text": "Ekonometrická studie týmu Hlavního ekonoma DG COMP prokazující 71% tržní podíl AurelVolt, výsledky SSNIP testu a uzavření 64 % odběratelské poptávky věrnostními rabaty.",
+          "correctCategory": "cat_economic"
+        },
+        {
+          "id": "ev_3",
+          "code": "Položka D-03",
+          "text": "Písemné právní stanovisko nezávislé bruselské advokátní kanceláře zapsané v advokátní komoře v Belgii k právu na obhajobu AurelVolt v řízení před Komisí.",
+          "correctCategory": "cat_excluded_lpp"
+        },
+        {
+          "id": "ev_4",
+          "code": "Položka D-04",
+          "text": "Interní prezentace představenstva AurelVolt připravená zaměstnaným podnikovým právníkem s doporučením odepřít dodávky bateriových modulů konkurentu ValdoDrive.",
+          "correctCategory": "cat_direct"
+        },
+        {
+          "id": "ev_5",
+          "code": "Položka D-05",
+          "text": "Záznamy z hotelové recepce ve Valdorisu potvrzující, že zástupci všech tří dodavatelů katod byli ubytováni ve stejném hotelu den před podáním cenových nabídek.",
+          "correctCategory": "cat_circumstantial"
+        },
+        {
+          "id": "ev_6",
+          "code": "Položka D-06",
+          "text": "Tisková zpráva Ministerstva hospodářství Valdorie oznamující poskytnutí provozní dotace 22 mil. EUR společnosti ValdoCathode bez zmínky o notifikaci Komisi.",
+          "correctCategory": "cat_circumstantial"
+        }
+      ]
+    },
+    {
+      "id": "task_6_2",
+      "chapter": 6,
+      "code": "Úloha 6.2",
+      "title": "Závěrečná syntéza II: Právní kvalifikace čtyř skutkových linií spisu COMP/AT.41300",
+      "type": "matching",
+      "maxPoints": 15,
+      "prompt": "Přiřaďte správnou právní kvalifikaci ke každé ze čtyř skutkových linií zjištěných v sektoru elektromobility a trakčních baterií.",
+      "competencyWeights": {
+        "comp_art101": 0.25,
+        "comp_art102": 0.25,
+        "comp_mergers": 0.25,
+        "comp_state_aid": 0.25
+      },
+      "citations": [
+        "Čl. 101, 102, 107 a 108 SFEU",
+        "Čl. 22 nařízení (ES) č. 139/2004",
+        "Rozsudek SDEU ve spojených věcech C-611/22 P a C-625/22 P Illumina a Grail v. Komise"
+      ],
+      "legalExplanation": "Linie I představuje zneužití dominantního postavení podle čl. 102 SFEU (vázání produktů a věrnostní rabaty vázané na 90 % odběru od podniku se 71% podílem na trhu – Intel, C-413/14 P; Hoffmann-La Roche, 85/76). Linie II je tvrdým horizontálním kartelem podle čl. 101 odst. 1 SFEU. Linie III je protiprávní a neslučitelnou státní podporou podle čl. 107 odst. 1 a čl. 108 odst. 3 SFEU. Linie IV se týká čl. 22 nařízení (ES) č. 139/2004: podle rozsudku Soudního dvora EU ve věci Illumina a Grail v. Komise (C-611/22 P ze dne 3. 9. 2024) Komise není oprávněna přijmout postoupení koncentrace od vnitrostátního soutěžního orgánu, který sám nemá pravomoc tuto koncentraci přezkoumat podle svého vnitrostátního práva.",
+      "modelSolutionSummary": "Linie I = Zneužití dominantního postavení (čl. 102 SFEU); Linie II = Horizontální kartel z hlediska cíle (čl. 101 odst. 1 SFEU); Linie III = Protiprávní a neslučitelná státní podpora (čl. 107 odst. 1 a čl. 108 odst. 3 SFEU); Linie IV = Nepřípustné postoupení podle čl. 22 nařízení č. 139/2004 (rozsudek Illumina/Grail).",
+      "hints": [
+        "Věnujte zvláštní pozornost Linii IV: startup BorealCell má obrat 14 mil. EUR a žádný členský stát nemá vnitrostátní pravomoc k přezkumu této transakce.",
+        "Prostudujte v archivu dokument JUD-15 (rozsudek SDEU Illumina a Grail v. Komise, C-611/22 P a C-625/22 P) a JUD-16 (Intel / věrnostní rabaty).",
+        "Podle rozsudku Illumina/Grail nesmí Komise přijmout postoupení podle čl. 22 od vnitrostátního orgánu, který sám nedisponuje vnitrostátní pravomocí k přezkumu spojení."
+      ],
+      "choices": [
+        {
+          "id": "qual_101",
+          "label": "Zakázaný horizontální kartel z hlediska cíle (čl. 101 odst. 1 SFEU)"
+        },
+        {
+          "id": "qual_102",
+          "label": "Zneužití dominantního postavení vázáním a věrnostními rabaty (čl. 102 SFEU)"
+        },
+        {
+          "id": "qual_107",
+          "label": "Protiprávní a neslučitelná státní podpora podléhající navrácení (čl. 107 odst. 1 a čl. 108 odst. 3 SFEU)"
+        },
+        {
+          "id": "qual_22_inadmissible",
+          "label": "Nepřípustné postoupení spojení podle čl. 22 nařízení č. 139/2004 pro nedostatek vnitrostátní pravomoci předkládajícího orgánu (Illumina/Grail)"
+        }
+      ],
+      "lines": [
+        {
+          "id": "line_1",
+          "title": "Skutková linie I (AurelVolt Mobility SE – 71 % trhu)",
+          "description": "Odmítání dodávek standardizovaných bateriových modulů výrobci ValdoDrive bez současného odběru proprietárního softwaru a nabíječek + věrnostní rabaty podmíněné 90% odběrem.",
+          "correctOption": "qual_102"
+        },
+        {
+          "id": "line_2",
+          "title": "Skutková linie II (ValdoCathode, NordChem a AurelMinerals)",
+          "description": "Pravidelná výměna budoucích ceníků a rozdělení zakázek automobilkám v Aurelii a Valdorii v šifrované komunikační skupině.",
+          "correctOption": "qual_101"
+        },
+        {
+          "id": "line_3",
+          "title": "Skutková linie III (Dotace 22 mil. EUR pro ValdoCathode)",
+          "description": "Nenotifikovaná selektivní provozní dotace ze státního rozpočtu Valdorie nespadající pod blokovou výjimku GBER.",
+          "correctOption": "qual_107"
+        },
+        {
+          "id": "line_4",
+          "title": "Skutková linie IV (Akvizice startupu BorealCell s obratem 14 mil. EUR)",
+          "description": "Žádost soutěžního orgánu Borealie o postoupení akvizice Komisi podle čl. 22 nařízení č. 139/2004 v situaci, kdy transakce nedosahuje unijních ani žádných vnitrostátních prahů.",
+          "correctOption": "qual_22_inadmissible"
+        }
+      ]
+    },
+    {
+      "id": "task_6_3",
+      "chapter": 6,
+      "code": "Úloha 6.3",
+      "title": "Závěrečná syntéza III: Sestavení 11blokového právního stanoviska a výroku rozhodnutí Komise",
+      "type": "opinion_builder",
+      "maxPoints": 20,
+      "prompt": "Z níže nabízených 14 odstavců vyberte přesně 11 právně správných bloků, vylučte 3 právně chybné bloky (distraktory) a seřaďte vybrané bloky do logické struktury návrhu rozhodnutí a právního stanoviska DG COMP (od pravomoci a vymezení trhu přes jednotlivé skutkové podstaty až po nápravná opatření, pokuty a soukromoprávní důsledky).",
+      "competencyWeights": {
+        "comp_judicial_review": 0.5,
+        "comp_market_analysis": 0.2,
+        "comp_proportionality_neutrality": 0.3
+      },
+      "citations": [
+        "Čl. 296 SFEU (povinnost odůvodnění právních aktů)",
+        "Nařízení (ES) č. 1/2003, nařízení (ES) č. 139/2004, nařízení (EU) 2015/1589",
+        "Směrnice Evropského parlamentu a Rady 2014/104/EU o žalobách o náhradu škody"
+      ],
+      "legalExplanation": "Logická struktura rozhodnutí Evropské komise postupuje od ověření pravomoci a ovlivnění obchodu mezi členskými státy (bloky 1–2) přes vymezení relevantního trhu a dominance (blok 3) k jednotlivým hmotněprávním kvalifikacím (bloky 4–7), dále k nápravným opatřením a pokutám (bloky 8–9) a končí procesním rozhodnutím o nepřípustnosti postoupení podle čl. 22 a poučením o soukromoprávním vymáhání podle směrnice 2014/104/EU (bloky 10–11). Tři distraktory (převzetí akvizice podle čl. 22 v rozporu s Illumina/Grail, uložení pokuty příjemci státní podpory a uplatnění ochrany LPP na zaměstnaného podnikového právníka) jsou v rozporu s judikaturou SDEU.",
+      "modelSolutionSummary": "Správných 11 bloků v pořadí 1 až 11 (bez distraktorů D1, D2 a D3).",
+      "hints": [
+        "Nejprve identifikujte 3 právně chybné bloky: jeden odporuje rozsudku Illumina/Grail, druhý zaměňuje sankce v režimu státních podpor a třetí chybně rozšiřuje ochranu LPP na zaměstnané podnikové právníky.",
+        "Poté zbývajících 11 bloků seřaďte v klasické právnické posloupnosti: (1) pravomoc a přeshraniční prvek -> (2) relevantní trh a dominance -> (3) jednotlivá porušení čl. 102, 101 a 107 SFEU -> (4) nápravná opatření a pokuty -> (5) procesní závěry a soukromoprávní vymáhání.",
+        "Použijte tlačítka ↑ a ↓ u vybraných bloků k jejich přesnému seřazení."
+      ],
+      "blocks": [
+        {
+          "id": "blk_01",
+          "order": 1,
+          "required": true,
+          "text": "I. Pravomoc Komise a ovlivnění obchodu: Posuzovaná jednání v sektoru trakčních baterií a elektromobility zasahují území Aurelie, Valdorie, Nordmarku a Borealie, znatelně ovlivňují obchod mezi členskými státy a zakládají příslušnost Komise."
+        },
+        {
+          "id": "blk_02",
+          "order": 2,
+          "required": true,
+          "text": "II. Procesní přípustnost důkazů: E-maily a prezentace vypracované zaměstnaným podnikovým právníkem AurelVolt nepožívají unijní ochrany LPP (Akzo Nobel, C-550/07 P) a tvoří přípustný důkazní materiál ve spisu."
+        },
+        {
+          "id": "blk_03",
+          "order": 3,
+          "required": true,
+          "text": "III. Relevantní trh a dominance: Na základě SSNIP testu a analýzy zastupitelnosti tvoří vysokonapěťové trakční baterie samostatný věcný trh, na němž AurelVolt Mobility SE drží 71% podíl a dominantní postavení podle čl. 102 SFEU."
+        },
+        {
+          "id": "blk_04",
+          "order": 4,
+          "required": true,
+          "text": "IV. Zneužití dominance – vázání produktů: Podmínění dodávek standardizovaných bateriových modulů odběrem proprietárního softwaru a nabíječek ze strany AurelVolt představuje zakázané vázání podle čl. 102 písm. d) SFEU."
+        },
+        {
+          "id": "blk_05",
+          "order": 5,
+          "required": true,
+          "text": "V. Zneužití dominance – věrnostní rabaty: Slevy AurelVolt vázané na 90% odběr roční potřeby uzavírají 64 % poptávky stejně výkonným konkurentům (test AEC / Intel) a porušují čl. 102 SFEU."
+        },
+        {
+          "id": "blk_06",
+          "order": 6,
+          "required": true,
+          "text": "VI. Horizontální kartel dodavatelů katod: Výměna budoucích ceníků a rozdělení zakázek mezi ValdoCathode, NordChem a AurelMinerals představuje omezení hospodářské soutěže z hlediska cíle podle čl. 101 odst. 1 SFEU."
+        },
+        {
+          "id": "blk_07",
+          "order": 7,
+          "required": true,
+          "text": "VII. Protiprávní státní podpora: Nenotifikovaná provozní dotace 22 mil. EUR poskytnutá ValdoCathode Republikou Valdorii naplňuje znaky čl. 107 odst. 1 SFEU, porušuje odkladnou povinnost podle čl. 108 odst. 3 SFEU a je neslučitelná s vnitřním trhem."
+        },
+        {
+          "id": "blk_08",
+          "order": 8,
+          "required": true,
+          "text": "VIII. Nápravná opatření a pokuty v oblasti antitrustu: Podle čl. 7 a 23 nařízení (ES) č. 1/2003 se AurelVolt a účastníkům katodového kartelu nařizuje ukončit protiprávní jednání a ukládají se jim přiměřené pokuty (nepřesahující 10 % celosvětového obratu)."
+        },
+        {
+          "id": "blk_09",
+          "order": 9,
+          "required": true,
+          "text": "IX. Navrácení státní podpory: Podle čl. 16 nařízení (EU) 2015/1589 se Republice Valdorii ukládá bezodkladně vymoci navrácení podpory 22 mil. EUR od společnosti ValdoCathode včetně úroků ode dne jejího vyplacení."
+        },
+        {
+          "id": "blk_10",
+          "order": 10,
+          "required": true,
+          "text": "X. Odmítnutí postoupení podle čl. 22 nařízení č. 139/2004: Žádost soutěžního orgánu Borealie o převzetí akvizice startupu BorealCell (obrat 14 mil. EUR) se odmítá, neboť předkládající orgán nemá pravomoc tuto transakci přezkoumat podle svého vnitrostátního práva (Illumina a Grail, C-611/22 P)."
+        },
+        {
+          "id": "blk_11",
+          "order": 11,
+          "required": true,
+          "text": "XI. Soukromoprávní vymáhání (Private Enforcement): Pravomocné rozhodnutí Komise o porušení čl. 101 a 102 SFEU zakládá podle směrnice 2014/104/EU nevyvratitelný důkaz protiprávního jednání pro následné žaloby poškozených o náhradu škody před vnitrostátními soudy."
+        },
+        {
+          "id": "blk_d1",
+          "order": 99,
+          "required": false,
+          "text": "[CHYBNÝ BLOK] Přijetí postoupení akvizice BorealCell podle čl. 22 nařízení č. 139/2004 i bez vnitrostátní pravomoci Borealie s cílem zabránit tzv. killer acquisition bez ohledu na obratové prahy."
+        },
+        {
+          "id": "blk_d2",
+          "order": 99,
+          "required": false,
+          "text": "[CHYBNÝ BLOK] Uložení správní pokuty společnosti ValdoCathode podle čl. 23 nařízení č. 1/2003 za přijetí státní podpory 22 mil. EUR od Ministerstva hospodářství Valdorie."
+        },
+        {
+          "id": "blk_d3",
+          "order": 99,
+          "required": false,
+          "text": "[CHYBNÝ BLOK] Vyloučení všech interních stanovisek zaměstnaného podnikového právníka AurelVolt ze spisu z důvodu ochrany důvěrnosti komunikace s advokátem (LPP)."
+        }
+      ]
+    },
+    {
+      "id": "task_6_4",
+      "chapter": 6,
+      "code": "Úloha 6.4",
+      "title": "Soudní přezkum rozhodnutí Komise před Tribunálem (čl. 263 a čl. 261 SFEU)",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Společnost AurelVolt Mobility SE podala k Tribunálu žalobu na neplatnost rozhodnutí Komise podle čl. 263 SFEU a současně žádá o zrušení či snížení uložené pokuty podle čl. 261 SFEU s tvrzením, že unijní soud nesmí přezkoumávat komplexní ekonomické posouzení Komise a že Komise má neomezenou volnost při určení výše pokuty. Jaký je správný standard soudního přezkumu před Tribunálem?",
+      "competencyWeights": {
+        "comp_judicial_review": 0.8,
+        "comp_proportionality_neutrality": 0.2
+      },
+      "citations": [
+        "Čl. 261 a čl. 263 SFEU",
+        "Čl. 31 nařízení (ES) č. 1/2003",
+        "Rozsudek SDEU ve věci C-12/03 P Komise v. Tetra Laval, body 39–44",
+        "Rozsudek SDEU ve věci C-272/09 P KME Germany a další v. Komise"
+      ],
+      "legalExplanation": "Podle ustálené judikatury (Komise v. Tetra Laval, C-12/03 P; KME Germany, C-272/09 P) se unijní soudy v řízení podle čl. 263 SFEU nemohou zříci přezkumu komplexních ekonomických posouzení Komise: musí ověřit nejen věcnou přesnost, spolehlivost a soudržnost předložených důkazů, ale i to, zda tyto důkazy tvoří veškeré relevantní údaje a zda jsou způsobilé podložit závěry z nich vyvozené. V otázce výše pokut pak Tribunál disponuje podle čl. 261 SFEU a čl. 31 nařízení č. 1/2003 neomezenou soudní pravomocí (plnou jurisdikcí), která mu umožňuje nahradit posouzení Komise vlastním posouzením a pokutu zrušit, snížit nebo i zvýšit.",
+      "hints": [
+        "Rozlišujte rozsah přezkumu legality rozhodnutí (čl. 263 SFEU) od neomezené soudní pravomoci k přezkumu pokut (čl. 261 SFEU a čl. 31 nařízení č. 1/2003).",
+        "Prostudujte v archivu dokument JUD-12 (Tetra Laval, body 39–44) a JUD-16 (KME Germany).",
+        "Tribunál plně ověřuje spolehlivost a soudržnost ekonomických důkazů a u pokut má neomezenou soudní pravomoc (full jurisdiction)."
+      ],
+      "correctOptionId": "opt_b",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Tribunál nesmí vůbec zkoumat ekonomické důkazy Komise a v otázce výše pokuty může pouze zrušit celé rozhodnutí, nikoli pokutu sám snížit či upravit.",
+          "feedback": "Nesprávně. Právě v otázce pokut má Tribunál podle čl. 261 SFEU a čl. 31 nařízení č. 1/2003 neomezenou soudní pravomoc (full jurisdiction), která mu umožňuje pokutu zrušit, snížit nebo zvýšit."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Tribunál podle čl. 263 SFEU plně ověřuje věcnou přesnost, spolehlivost a soudržnost ekonomických důkazů Komise (Tetra Laval) a v otázce pokut vykonává podle čl. 261 SFEU a čl. 31 nařízení č. 1/2003 neomezenou soudní pravomoc (full jurisdiction), v jejímž rámci může pokutu zrušit, snížit nebo zvýšit.",
+          "feedback": "Správně. Kombinace důkladného přezkumu legality a důkazů podle čl. 263 SFEU s plnou jurisdikcí v otázce pokut podle čl. 261 SFEU zajišťuje plný soulad s čl. 47 Listiny základních práv EU."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Žaloba na neplatnost k Tribunálu má automatický odkladný účinek na povinnost zaplatit pokutu i na povinnost vrátit státní podporu podle čl. 278 SFEU.",
+          "feedback": "Nesprávně. Podle čl. 278 SFEU nemají žaloby podané k Soudnímu dvoru Evropské unie odkladný účinek, ledaže soud o odkladu vykonatelnosti výslovně rozhodne."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Tribunál rozhoduje o rozhodnutích Komise v posledním stupni a proti jeho rozsudku není přípustný žádný opravný prostředek k Soudnímu dvoru EU.",
+          "feedback": "Nesprávně. Proti rozhodnutím Tribunálu lze podle čl. 256 odst. 1 SFEU podat kasační opravný prostředek k Soudnímu dvoru EU v právních otázkách."
+        }
+      ]
+    }
+  ]
+}
