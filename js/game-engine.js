@@ -597,24 +597,48 @@
     return `<div class="matching-grid">${rowsHTML}</div>`;
   }
 
+  function hashBlockKey(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i += 1) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function formatOpinionBlockText(rawText, revealStructure) {
+    let cleaned = String(rawText || '').replace(/^\s*\[CHYBNÝ BLOK\]\s*/i, '');
+    if (!revealStructure) {
+      cleaned = cleaned.replace(/^\s*[IVXLCDM]+\.\s+/, '');
+    }
+    return cleaned;
+  }
+
   function renderOpinionBuilderBody(task, rec, isLockedUI) {
     const allBlocks = task.blocks || [];
+    const isCompleted = Boolean(rec && rec.completed);
     const selectedIds =
-      (rec && rec.completed && Array.isArray(rec.selectedBlockIds) && rec.selectedBlockIds) ||
+      (isCompleted && Array.isArray(rec.selectedBlockIds) && rec.selectedBlockIds) ||
       (Array.isArray(draftSelections[task.id]) ? draftSelections[task.id] : []);
 
-    const availableBlocks = allBlocks.filter(function (b) {
-      return !selectedIds.includes(b.id);
-    });
+    const availableBlocks = allBlocks
+      .filter(function (b) {
+        return !selectedIds.includes(b.id);
+      })
+      .slice()
+      .sort(function (a, b) {
+        return hashBlockKey(task.id + ':' + a.id) - hashBlockKey(task.id + ':' + b.id);
+      });
 
     const poolHTML =
       availableBlocks.length === 0
         ? '<p style="font-size:0.85rem;color:#64748b;margin:0;">Všechny navržené bloky byly přesunuty do osnovy stanoviska.</p>'
         : availableBlocks
             .map(function (b) {
+              const displayText = formatOpinionBlockText(b.text, isCompleted);
               return `
                 <div class="block-item">
-                  <span>${escapeHTML(b.text)}</span>
+                  <span>${escapeHTML(displayText)}</span>
                   ${
                     isLockedUI
                       ? ''
@@ -636,17 +660,19 @@
               if (!blk) return '';
 
               let tagHTML = '';
-              if (rec && rec.completed) {
+              if (isCompleted) {
                 tagHTML = blk.required
                   ? '<span class="badge badge--blue">Správný blok (pořadí #' + blk.order + ')</span> '
                   : '<span class="badge badge--gold">Chybný / právně neudržitelný blok</span> ';
               }
 
+              const displayText = formatOpinionBlockText(blk.text, isCompleted);
+
               return `
                 <div class="block-item">
                   <div>
                     <strong>${index + 1}.</strong> ${tagHTML}
-                    <span>${escapeHTML(blk.text)}</span>
+                    <span>${escapeHTML(displayText)}</span>
                   </div>
                   ${
                     isLockedUI
