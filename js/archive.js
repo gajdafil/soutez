@@ -394,16 +394,18 @@
     });
   }
 
-  // Okamžitá registrace delegovaných událostí bez čekání na externí volání init()
   bindEvents();
 
   global.DGArchive = {
     init,
+    bindEvents,
     setUnlockedDocuments,
     unlockDocuments,
     selectDocument,
     switchRightTab,
     setNotesContent,
-    getNotesContent
+    getNotesContent,
+    renderCategoryFilters,
+    renderDocumentList
   };
 })(window);
