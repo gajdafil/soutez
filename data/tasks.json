@@ -1071,19 +1071,19 @@
           "id": "blk_d1",
           "order": 99,
           "required": false,
-          "text": "[CHYBNÝ BLOK] Přijetí postoupení akvizice BorealCell podle čl. 22 nařízení č. 139/2004 i bez vnitrostátní pravomoci Borealie s cílem zabránit tzv. killer acquisition bez ohledu na obratové prahy."
+          "text": "Přijetí postoupení akvizice BorealCell podle čl. 22 nařízení č. 139/2004 i bez vnitrostátní pravomoci Borealie s cílem zabránit tzv. killer acquisition bez ohledu na obratové prahy."
         },
         {
           "id": "blk_d2",
           "order": 99,
           "required": false,
-          "text": "[CHYBNÝ BLOK] Uložení správní pokuty společnosti ValdoCathode podle čl. 23 nařízení č. 1/2003 za přijetí státní podpory 22 mil. EUR od Ministerstva hospodářství Valdorie."
+          "text": "Uložení správní pokuty společnosti ValdoCathode podle čl. 23 nařízení č. 1/2003 za přijetí státní podpory 22 mil. EUR od Ministerstva hospodářství Valdorie."
         },
         {
           "id": "blk_d3",
           "order": 99,
           "required": false,
-          "text": "[CHYBNÝ BLOK] Vyloučení všech interních stanovisek zaměstnaného podnikového právníka AurelVolt ze spisu z důvodu ochrany důvěrnosti komunikace s advokátem (LPP)."
+          "text": "Vyloučení všech interních stanovisek zaměstnaného podnikového právníka AurelVolt ze spisu z důvodu ochrany důvěrnosti komunikace s advokátem (LPP)."
         }
       ]
     },
