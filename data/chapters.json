@@ -1,0 +1,325 @@
+{
+  "institutions": [
+    {
+      "id": "inst_commission",
+      "name": "Evropská komise (Kolegium komisařů)",
+      "role": "Ústřední unijní orgán veřejného prosazování soutěžních pravidel na vnitřním trhu (čl. 105 a čl. 108 SFEU).",
+      "powers": "Přijímá konečná rozhodnutí o konstatování porušení čl. 101 a 102 SFEU, ukládá nápravná opatření a pokuty až do výše 10 % celosvětového obratu, povoluje či zakazuje spojení podniků s unijní dimenzí a rozhoduje o slučitelnosti státních podpor s vnitřním trhem.",
+      "legalBasis": "Čl. 105, 108 SFEU; čl. 7, 9, 23 nařízení (ES) č. 1/2003; čl. 6 a 8 nařízení (ES) č. 139/2004; nařízení (EU) 2015/1589",
+      "relations": "Vydává správní rozhodnutí připravená útvary DG COMP. Její rozhodnutí podléhají soudnímu přezkumu Tribunálu a Soudního dvora EU."
+    },
+    {
+      "id": "inst_dgcomp",
+      "name": "Generální ředitelství pro hospodářskou soutěž (DG COMP)",
+      "role": "Odborný vyšetřovací a analytický aparát Evropské komise pro oblast hospodářské soutěže, fúzí a státních podpor.",
+      "powers": "Vede správní spisy, zasílá žádosti o informace, provádí neohlášené inspekce v obchodních i jiných prostorách, vypracovává oznámení námitek (Statement of Objections), vede ústní slyšení a spolu s týmem Hlavního ekonoma (Chief Economist Team) provádí ekonometrickou analýzu.",
+      "legalBasis": "Čl. 18–21 nařízení (ES) č. 1/2003; nařízení Komise (ES) č. 773/2004; nařízení Komise (EU) 2023/914",
+      "relations": "Připravuje návrhy rozhodnutí pro Kolegium komisařů a koordinuje postup s vnitrostátními soutěžními orgány v síti ECN."
+    },
+    {
+      "id": "inst_ecn",
+      "name": "Evropská síť pro hospodářskou soutěž (ECN)",
+      "role": "Platforma spolupráce, výměny informací a dělby práce mezi Evropskou komisí a vnitrostátními soutěžními orgány členských států.",
+      "powers": "Zajišťuje efektivní alokaci případů orgánu, který má nejlepší předpoklady k zásahu (well-placed authority), vzájemnou pomoc při vyšetřování a jednotnou aplikaci čl. 101 a 102 SFEU v celé Unii.",
+      "legalBasis": "Čl. 11 a 12 nařízení (ES) č. 1/2003; Sdělení Komise o spolupráci v rámci sítě orgánů pro hospodářskou soutěž (2004/C 101/03)",
+      "relations": "Zahájení formálního řízení Komisí podle čl. 11 odst. 6 nařízení č. 1/2003 zbavuje vnitrostátní soutěžní orgány pravomoci aplikovat čl. 101 a 102 SFEU v téže věci."
+    },
+    {
+      "id": "inst_nca",
+      "name": "Vnitrostátní soutěžní orgány (NSA – např. ÚOHS Valdorie)",
+      "role": "Národní správní úřady členských států pověřené aplikací unijního i vnitrostátního soutěžního práva.",
+      "powers": "Povinně aplikují čl. 101 a 102 SFEU vždy, když posuzují dohody nebo jednání způsobilé ovlivnit obchod mezi členskými státy (čl. 3 odst. 1 nařízení č. 1/2003). Nesmějí zakázat dohodu dovolenou podle čl. 101 SFEU (pravidlo konvergence), u jednostranného jednání však mohou uplatnit přísnější vnitrostátní úpravu.",
+      "legalBasis": "Čl. 3 a 5 nařízení (ES) č. 1/2003; směrnice (EU) 2019/1 (ECN+)",
+      "relations": "Spolupracují s Komisí v ECN; nemají pravomoc vydávat rozhodnutí o nepoužitelnosti čl. 101 SFEU podle čl. 10 nařízení č. 1/2003 ani schvalovat státní podpory podle čl. 107 odst. 3 SFEU."
+    },
+    {
+      "id": "inst_general_court",
+      "name": "Tribunál (Soud prvního stupně EU)",
+      "role": "Unijní soud prvního stupně příslušný k přezkumu žalob fyzických a právnických osob proti rozhodnutím Evropské komise.",
+      "powers": "Přezkoumává legalitu rozhodnutí Komise podle čl. 263 SFEU (zda Komise nepochybila v právním posouzení, nezneužila pravomoc a opřela závěry o přesné, spolehlivé a soudržné důkazy) a disponuje neomezenou soudní pravomocí (plnou jurisdikcí) v otázce výše pokut podle čl. 261 SFEU.",
+      "legalBasis": "Čl. 256, 261 a 263 SFEU; čl. 31 nařízení (ES) č. 1/2003",
+      "relations": "Rozhodnutí Tribunálu lze napadnout kasačním opravným prostředkem k Soudnímu dvoru EU pouze v právních otázkách."
+    },
+    {
+      "id": "inst_cjeu",
+      "name": "Soudní dvůr Evropské unie (SDEU)",
+      "role": "Nejvyšší soudní instance Evropské unie zajišťující jednotný výklad a aplikaci unijního práva.",
+      "powers": "Rozhoduje o kasačních opravných prostředcích proti rozsudkům Tribunálu, o žalobách pro nesplnění povinnosti členským státem (včetně neprovedení navrácení státní podpory) a o předběžných otázkách vnitrostátních soudů podle čl. 267 SFEU.",
+      "legalBasis": "Čl. 19 SEU; čl. 256, 258, 267 SFEU",
+      "relations": "Formuluje závaznou judikaturu vykládající čl. 101–109 SFEU, která je závazná pro Komisi, vnitrostátní orgány i soudy."
+    }
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "shortTitle": "Pojem podniku a ECN",
+      "title": "Základy systému, pojem podniku a alokace případu v síti ECN",
+      "subtitle": "Spis COMP/AT.41201 – Veřejné zakázky ve zdravotnictví a laboratorní diagnostika v Republice Valdorii",
+      "legalFocus": "Čl. 101 SFEU · Funkční pojem podniku · Single Economic Entity · Ovlivnění obchodu · ECN",
+      "unlockDocs": [
+        "PRIM-01",
+        "PRIM-02",
+        "PRIM-05",
+        "SEC-01",
+        "JUD-01",
+        "JUD-02",
+        "JUD-03",
+        "SOFT-01",
+        "SOFT-02",
+        "SOFT-03",
+        "EVID-01",
+        "EVID-02"
+      ],
+      "unlockInstitutions": [
+        "inst_commission",
+        "inst_dgcomp",
+        "inst_ecn",
+        "inst_nca"
+      ],
+      "factsParagraphs": [
+        "Úřad pro ochranu hospodářské soutěže Republiky Valdorie (ÚOHS Valdorie) oznámil v rámci Evropské sítě pro hospodářskou soutěž (ECN) zahájení předběžného šetření týkajícího se zadávacích řízení na laboratorní diagnostiku a dodávky zdravotnického materiálu v pěti univerzitních nemocnicích ve Valdorii, Nordmarku a Borealii.",
+        "Z dosud shromážděných podkladů vyplývají dvě odlišné skutkové roviny. Za prvé: <strong>Valdorijský fond veřejného zdravotního pojištění (VMPIF)</strong>, zřízený zákonem Republiky Valdorie, nakupuje na základě povinného solidárního pojistného zdravotnický materiál pro veřejné nemocnice; soukromý distributor <em>MedSupply Europe a.s.</em> si stěžuje, že VMPIF vyjednává centrální slevové stropy a vyloučil jeho prémiové soupravy z úhradového seznamu.",
+        "Za druhé: skupina <strong>ValdoLab Holding a.s.</strong> (100% vlastník dceřiné společnosti <strong>ValdoLab Diagnostics s.r.o.</strong>) vydala interní pokyn k jednotnému postupu při podávání nabídek své dceřiné společnosti a současně se v e-mailové komunikaci s nezávislým konkurentem <em>BorealMed Lab s.r.o.</em> dohodla na nepodávání vzájemných nabídek v přeshraničních tendrech mezi Valdorii a Borealií (společný tržní podíl 24 %, souhrnný obrat v EU 118 mil. EUR)."
+      ],
+      "dispatches": [
+        {
+          "sender": "Dr. Henrik Lindqvist · Vedoucí oddělení DG COMP",
+          "text": "Vítejte v týmu. ÚOHS Valdorie nás žádá o stanovisko k aplikaci unijního práva a o posouzení, zda případ ponechat na vnitrostátní úrovni, nebo zda jej má převzít Komise. Než navrhnete procesní postup, musíme přesně vymezit osobní působnost soutěžního práva EU u jednotlivých aktérů (VMPIF vs. skupina ValdoLab) a ověřit kritérium ovlivnění obchodu mezi členskými státy."
+        },
+        {
+          "sender": "JUDr. Klára Vávrová · Hlavní právní poradkyně DG COMP",
+          "text": "Připomínám ustálenou judikaturu SDEU: pojem podniku v čl. 101 SFEU je funkční (Höfner a Elser), rozhodující je hospodářská povaha činnosti, nikoli právní forma. Současně je nutné odlišit vnitroskupinové pokyny v rámci jediné ekonomické jednotky (Akzo Nobel) od horizontální koordinace mezi nezávislými soutěžiteli."
+        }
+      ],
+      "consequenceNotes": []
+    },
+    {
+      "number": 2,
+      "shortTitle": "Kartely a vertikální dohody",
+      "title": "Horizontální kartel, inspekce (dawn raid), vertikální omezení a shovívavost",
+      "subtitle": "Spis COMP/AT.41218 – Železniční a silniční nákladní koridor Nordmark–Valdorie–Borealia & distribuční síť ValdoTrack",
+      "legalFocus": "Čl. 101 odst. 1 a 3 SFEU · Jednání ve vzájemné shodě · Dawn raid & LPP · Nařízení (EU) 2022/720 · Leniency",
+      "unlockDocs": [
+        "SEC-02",
+        "JUD-04",
+        "JUD-05",
+        "JUD-06",
+        "JUD-07",
+        "SOFT-04",
+        "SOFT-05",
+        "EVID-03",
+        "EVID-04",
+        "EVID-05",
+        "ECON-01",
+        "PROC-01"
+      ],
+      "unlockInstitutions": [],
+      "factsParagraphs": [
+        "Na hlavním nákladním koridoru mezi přístavy v <strong>Nordmarku</strong>, průmyslovou oblastí v <strong>Republice Valdorii</strong> a vnitrozemským uzlem v <strong>Borealii</strong> působí tři dominantní nákladní dopravci: <strong>TransRail Valdoria a.s.</strong>, <strong>NordExpress Logistics AB</strong> a <strong>BorealCargo s.r.o.</strong> (společně 86 % přeshraniční kontejnerové přepravy). Během osmnácti měsíců všichni tři dopravci zavedli v rozmezí pěti dnů shodný „palivový a ekologický příplatek“ ve výši 14,5 %.",
+        "Dopravci tvrdí, že jde pouze o racionální paralelní přizpůsobení rostoucím cenám energií na oligopolním trhu. Zajištěný interní zápis však dokládá, že obchodní ředitelé všech tří společností se zúčastnili jediné neformální pracovní snídaně v hotelu ve Valdorisu, kde si vyměnili tabulku plánovaných přirážek na následující čtvrtletí.",
+        "Paralelně vyšetřovatelé prověřují smlouvy výrobce kolejových a logistických modulů <strong>ValdoTrack a.s.</strong> (tržní podíl 22 % v EU), který svým autorizovaným distributorům v Aurelii a Nordmarku smluvně zakazuje pasivní online prodeje zákazníkům mimo přidělené území a stanoví pevné minimální přeprodejní ceny."
+      ],
+      "dispatches": [
+        {
+          "sender": "Ing. Marek Dvořák · Hlavní ekonom DG COMP",
+          "text": "Ekonomická data ukazují, že náklady na trakční elektřinu a naftu vzrostly pouze o 4,1 %, zatímco koordinovaný příplatek činil 14,5 %. Samotný paralelismus cen na oligopolním trhu by k prokázání kartelu nestačil, ale v kombinaci se schůzkou obchodních ředitelů máme silný důkazní řetězec."
+        },
+        {
+          "sender": "JUDr. Klára Vávrová · Hlavní právní poradkyně DG COMP",
+          "text": "Při neohlášené inspekci v sídle TransRail Valdoria narazil inspekční tým na e-mailovou korespondenci generálního ředitele s interním podnikovým právníkem (in-house counsel), která výslovně varuje před nezákonností cenové tabulky. Advokát společnosti požaduje její okamžité vyloučení ze spisu s odkazem na důvěrnost komunikace (LPP). Rozhodněte o dalším postupu."
+        }
+      ],
+      "consequenceNotes": [
+        {
+          "flagKey": "ch1_allocation",
+          "flagValue": "commission_lead",
+          "text": "Díky Vašemu rozhodnutí o převzetí případu Komisí podle čl. 11 odst. 6 nařízení č. 1/2003 disponuje vyšetřovací tým přímými vyšetřovacími pravomocemi ve všech třech dotčených členských státech současně."
+        },
+        {
+          "flagKey": "ch1_allocation",
+          "flagValue": "nca_referral",
+          "text": "Vzhledem k původnímu ponechání části šetření na ÚOHS Valdorie musela Komise nejprve koordinovat předání spisového materiálu prostřednictvím sítě ECN, než zahájila vlastní přeshraniční inspekce."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "shortTitle": "Zneužití dominance",
+      "title": "Vymezení relevantního trhu, aftermarkets, vylučovací praktiky a essential facility",
+      "subtitle": "Spis COMP/AT.41245 – Podnikový cloud a databázové moduly ValdoCloud SE",
+      "legalFocus": "Čl. 102 SFEU · SSNIP test · Aftermarkets (Hilti) · Predátorské ceny (AKZO) · Essential Facility (Oscar Bronner)",
+      "unlockDocs": [
+        "JUD-08",
+        "JUD-09",
+        "JUD-10",
+        "SOFT-06",
+        "SOFT-07",
+        "EVID-06",
+        "EVID-07",
+        "ECON-02",
+        "PROC-02"
+      ],
+      "unlockInstitutions": [
+        "inst_general_court",
+        "inst_cjeu"
+      ],
+      "factsParagraphs": [
+        "Společnost <strong>ValdoCloud SE</strong> drží 68% tržní podíl na trhu podnikové cloudové infrastruktury (IaaS) ve Valdorii a Borealii, zatímco její nejbližší konkurenti <em>BorealHost s.r.o.</em> (14 %) a <em>AurelData GmbH</em> (11 %) výrazně zaostávají. Po vstupu BorealHost na navazující trh specializovaných databázových modulů zavedla ValdoCloud SE tři opatření:",
+        "1. Zákazníkům poskytovala databázové moduly za cenu <strong>18 EUR/měsíc</strong>, ačkoli její průměrné variabilní náklady (AVC/AAC) činily <strong>24 EUR/měsíc</strong> a dlouhodobé průměrné přírůstkové náklady (LRAIC) <strong>31 EUR/měsíc</strong> (interní strategie výslovně uvádí cíl „vytlačit BorealHost z trhu během 12 měsíců“).<br>2. Zavedla licenční podmínku, podle níž smluvní záruka na základní cloudovou infrastrukturu zaniká, pokud zákazník použije databázový modul třetí strany místo modulu ValdoCloud (s odůvodněním ochrany kybernetické bezpečnosti).<br>3. Konkurent <em>BorealHost s.r.o.</em> se dále domáhá, aby Komise nařídila ValdoCloud SE nucené zpřístupnění její proprietární vysokorychlostní optické páteřní sítě mezi Valdorisem a Borealií, přestože mezi oběma městy existují tři komerční velkoobchodní optické trasy jiných operátorů a vybudování vlastní kapacity není technicky ani právně vyloučeno."
+      ],
+      "dispatches": [
+        {
+          "sender": "Ing. Marek Dvořák · Hlavní ekonom DG COMP",
+          "text": "Hospodářský tým ověřil nákladové křivky ValdoCloud SE i výsledky SSNIP testu (zvýšení ceny o 5–10 % vede k minimálnímu odlivu zákazníků). Upozorňuji na nutnost striktně oddělit zjevně vylučovací praktiky od požadavku BorealHost na zpřístupnění páteřní sítě, kde musíme ověřit přísná kritéria nepostradatelnosti."
+        },
+        {
+          "sender": "JUDr. Klára Vávrová · Hlavní právní poradkyně DG COMP",
+          "text": "Právní zástupci ValdoCloud SE již avizovali, že jakékoli pokutové rozhodnutí napadnou žalobou na neplatnost u Tribunálu podle čl. 263 SFEU. Musíme proto bezchybně vymezit relevantní trh i sekundární trh (aftermarket) a přesně aplikovat judikaturu AKZO, Hilti a Oscar Bronner."
+        }
+      ],
+      "consequenceNotes": [
+        {
+          "flagKey": "ch2_lpp_decision",
+          "flagValue": "retained_inhouse_email",
+          "text": "Vaše procesně správné rozhodnutí ponechat ve spisu e-mail interního podnikového právníka (v souladu s rozsudkem Akzo Nobel, C-550/07 P) obstálo bez výhrad i v metodice inspekčních týmů pro další kauzy."
+        },
+        {
+          "flagKey": "ch2_lpp_decision",
+          "flagValue": "excluded_inhouse_email",
+          "text": "Vyloučením interního e-mailu jste se v předchozím spisu vzdal(a) jednoho přímého důkazu; v aktuálním vyšetřování proto věnujte mimořádnou pozornost přesnosti důkazního standardu."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "shortTitle": "Kontrola spojování podniků",
+      "title": "Kontrola spojování podniků: prahové hodnoty, HHI, vedlejší omezení a nápravná opatření",
+      "subtitle": "Spis COMP/M.11482 – Akvizice společnosti HelionGrid Renewables společností NordWind Energy ASA",
+      "legalFocus": "Nařízení (ES) č. 139/2004 · Čl. 1 odst. 2 a 3 · SIEC test & HHI · Ancillary Restraints · Strukturální závazky",
+      "unlockDocs": [
+        "SEC-03",
+        "SEC-04",
+        "JUD-11",
+        "JUD-12",
+        "SOFT-08",
+        "SOFT-09",
+        "EVID-08",
+        "ECON-03",
+        "PROC-03"
+      ],
+      "unlockInstitutions": [],
+      "factsParagraphs": [
+        "Společnost <strong>NordWind Energy ASA</strong> (sídlo v Nordmarku, největší výrobce a provozovatel větrných a hybridních elektráren v regionu) oznámila Evropské komisi podle čl. 4 nařízení (ES) č. 139/2004 záměr nabýt výlučnou kontrolu nad společností <strong>HelionGrid Renewables a.s.</strong> (sídlo v Republice Valdorii, dynamický provozovatel solárních parků a bateriových úložišť).",
+        "Obratové údaje za poslední účetní období jsou následující: <strong>NordWind Energy ASA</strong> dosáhla celosvětového obratu <strong>4 650 mil. EUR</strong> a obratu v EU <strong>3 820 mil. EUR</strong> (z toho 52 % v Nordmarku, 28 % ve Valdorii, 20 % v dalších státech EU). <strong>HelionGrid Renewables a.s.</strong> dosáhla celosvětového obratu <strong>640 mil. EUR</strong> a obratu v EU <strong>610 mil. EUR</strong> (z toho 61 % ve Valdorii, 24 % v Nordmarku, 15 % v Borealii).",
+        "Na velkoobchodním trhu flexibilní výroby elektřiny z OZE ve Valdorii a Nordmarku drží NordWind podíl <strong>42 %</strong> a HelionGrid podíl <strong>19 %</strong> (před spojením činí Herfindahlův-Hirschmanův index HHI = 2 554, po spojení by vzrostl na HHI = 3 466, tj. ΔHHI = 912). HelionGrid navíc působí jako agresivní cenový inovátor (<em>maverick</em>), který pravidelně stlačuje ceny v aukcích vyrovnávací energie. Kupní smlouva rovněž obsahuje závazek prodávajícího zdržet se po dobu 3 let konkurenční činnosti v převáděném oboru (společně s převodem goodwillu i technického know-how)."
+      ],
+      "dispatches": [
+        {
+          "sender": "Ing. Marek Dvořák · Hlavní ekonom DG COMP",
+          "text": "Nárůst indexu HHI o 912 bodů na výslednou hodnotu 3 466 výrazně překračuje orientační prahy z Pokynů pro posuzování horizontálních spojení (HHI > 2 000 a ΔHHI > 150). Odstranění mavericka HelionGrid by vedlo k významnému narušení účinné hospodářské soutěže (SIEC) v podobě horizontálních jednostranných účinků."
+        },
+        {
+          "sender": "Dr. Henrik Lindqvist · Vedoucí oddělení DG COMP",
+          "text": "Oznamovatel navrhuje v první fázi řízení závazky (remedies), aby odvrátil zahájení hloubkového šetření podle čl. 6 odst. 1 písm. c) nařízení č. 139/2004. Musíme ověřit jurisdikci Komise, posoudit vedlejší omezení ve smlouvě a vybrat nápravné opatření, které skutečně odstraní soutěžní obavy."
+        }
+      ],
+      "consequenceNotes": [
+        {
+          "flagKey": "ch3_remedy_choice",
+          "flagValue": "targeted_cease_fine",
+          "text": "V předchozím spisu ValdoCloud SE Komise uložila přesně odůvodněné rozhodnutí o zákazu predátorských cen a vázání produktů při současném zamítnutí nedůvodného nároku na nucený přístup k síti; Tribunál ocenil vyváženost ekonomické analýzy."
+        },
+        {
+          "flagKey": "ch3_remedy_choice",
+          "flagValue": "overbroad_access",
+          "text": "V předchozím spisu Komise narazila na zásadní námitky Právní služby ohledně nuceného zpřístupnění infrastruktury bez splnění kritérií rozsudku Oscar Bronner; v řízení o spojení podniků proto striktně dbejte na proporcionalitu."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "shortTitle": "Veřejná podpora",
+      "title": "Kontrola státních podpor: znaky čl. 107 odst. 1 SFEU, test MEOP, GBER a navrácení podpory",
+      "subtitle": "Spis COMP/SA.64910 – Regionální program podpory ocelářství a průmyslové modernizace v Republice Valdorii",
+      "legalFocus": "Čl. 107 a 108 SFEU · Test MEOP · De minimis (300 000 EUR) · GBER · Nařízení (EU) 2015/1589 (Recovery)",
+      "unlockDocs": [
+        "PRIM-03",
+        "PRIM-04",
+        "SEC-05",
+        "SEC-06",
+        "SEC-07",
+        "JUD-13",
+        "JUD-14",
+        "SOFT-10",
+        "EVID-09",
+        "ECON-04",
+        "PROC-04"
+      ],
+      "unlockInstitutions": [],
+      "factsParagraphs": [
+        "Ministerstvo průmyslu Republiky Valdorie přijalo bez předchozího oznámení Evropské komisi (čl. 108 odst. 3 SFEU) balíček tří opatření na podporu restrukturalizace a dekarbonizace průmyslu, přičemž hlavní příjemce <strong>ValdoSteel a.s.</strong> vyváží 65 % své produkce speciální oceli do Aurelie, Nordmarku a Borealie:",
+        "• <strong>Opatření 1:</strong> Přímá nenávratná dotace ve výši <strong>18,5 mil. EUR</strong> ze státního rozpočtu Valdorie pro společnost <strong>ValdoSteel a.s.</strong> na pokrytí běžných provozních nákladů a mzdových výdajů válcovny (nejde o investici do ochrany životního prostředí ani výzkumu podle blokové výjimky GBER).<br>• <strong>Opatření 2:</strong> Zákonné osvobození od místní daně z nemovitých věcí pro všechny podniky v hospodářsky znevýhodněném regionu <em>Severní Valdoris</em> s úsporou do <strong>180 000 EUR</strong> na jeden podnik za období tří po sobě jdoucích účetních období.<br>• <strong>Opatření 3:</strong> Kapitálový vstup státem vlastněné <strong>Valdorijské rozvojové banky (VDB)</strong> ve výši <strong>12 mil. EUR</strong> do dceřiné energetické divize ValdoSteel za stejných podmínek a ve stejném poměru (50 : 50) jako soukromý institucionální investor <em>AurelCapital Partners</em>, na základě předem vypracovaného nezávislého podnikatelského plánu s očekávanou návratností 9,2 % p.a."
+      ],
+      "dispatches": [
+        {
+          "sender": "JUDr. Klára Vávrová · Hlavní právní poradkyně DG COMP",
+          "text": "Vláda Republiky Valdorie tvrdí, že u Opatření 3 (kapitálový vstup VDB) nejde o státní prostředky, a u Opatření 1 argumentuje ochranou zaměstnanosti v regionu. Musíme přesně posoudit všech pět kumulativních znaků čl. 107 odst. 1 SFEU, zásadu subjektu v tržním hospodářství (MEOP) i unijní pravidla pro podporu malého rozsahu."
+        },
+        {
+          "sender": "Dr. Henrik Lindqvist · Vedoucí oddělení DG COMP",
+          "text": "Pokud zjistíme protiprávní a neslučitelnou podporu vyplacenou v rozporu s odkladnou povinností (standstill obligation), nemůžeme uložit pokutu podniku – musíme však určit přesný právní důsledek vůči členskému státu."
+        }
+      ],
+      "consequenceNotes": [
+        {
+          "flagKey": "ch4_merger_outcome",
+          "flagValue": "structural_divestiture",
+          "text": "V Kapitole 4 jste zvolil(a) strukturální odprodej (divestici) části výrobních aktiv HelionGrid; díky včasnému přijetí strukturálních závazků v I. fázi zůstala zachována cenová konkurence na energetickém trhu."
+        },
+        {
+          "flagKey": "ch4_merger_outcome",
+          "flagValue": "behavioral_only",
+          "text": "V Kapitole 4 jste upřednostnil(a) čistě behaviorální cenový závazek; monitorovací správce již hlásí obtíže s kontrolou nabídkových algoritmů v aukcích."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "shortTitle": "Závěrečný komplexní případ",
+      "title": "Závěrečná syntéza: Vícevrstevný případ v sektoru elektromobility a baterií",
+      "subtitle": "Spis COMP/AT.41300 – Ekosystém trakčních baterií a elektromobility (AurelVolt – ValdoDrive – BorealCell)",
+      "legalFocus": "Souběh čl. 101, 102 a 107 SFEU · Čl. 22 nař. 139/2004 (Illumina/Grail) · Struktura rozhodnutí · Přezkum před Tribunálem",
+      "unlockDocs": [
+        "SEC-08",
+        "JUD-15",
+        "JUD-16",
+        "EVID-10",
+        "EVID-11",
+        "ECON-05"
+      ],
+      "unlockInstitutions": [],
+      "factsParagraphs": [
+        "Závěrečný případ propojuje všechny oblasti unijního soutěžního práva v rychle rostoucím sektoru elektromobility na vnitřním trhu EU. Společnost <strong>AurelVolt Mobility SE</strong> (sídlo v Aurelii) drží <strong>71% podíl</strong> na trhu vysokonapěťových trakčních baterií v regionu Aurelia–Valdorie–Borealia. Souběžně byly zjištěny čtyři propojené skutkové linie:",
+        "<strong>Linie I:</strong> AurelVolt Mobility SE (71 % trhu) odmítá dodávat své standardizované bateriové moduly nezávislému výrobci elektromotorů a pohonných jednotek <strong>ValdoDrive Systems a.s.</strong>, pokud ValdoDrive neodebere zároveň i její proprietární řídicí software a nabíjecí stanice, a současně poskytuje automobilkám věrnostní slevy podmíněné odběrem minimálně 90 % jejich roční potřeby od AurelVolt.<br><strong>Linie II:</strong> Tři dodavatelé katodových komponentů (<em>ValdoCathode</em>, <em>NordChem</em> a <em>AurelMinerals</em>) si v šifrované komunikační skupině pravidelně vyměňovali budoucí ceníky a rozdělili si zakázky pro automobilky v Aurelii a Valdorii.<br><strong>Linie III:</strong> Ministerstvo hospodářství Republiky Valdorie poskytlo společnosti <em>ValdoCathode</em> bez notifikace Komisi selektivní individuální dotaci 22 mil. EUR na běžný provoz linky, která nespadá pod žádnou kategorii blokové výjimky GBER.<br><strong>Linie IV:</strong> AurelVolt Mobility SE oznámila akvizici malého technologického startupu <strong>BorealCell s.r.o.</strong> (celosvětový i unijní obrat pouhých <strong>14 mil. EUR</strong>). Akvizice nedosahuje prahových hodnot nařízení (ES) č. 139/2004 ani obratových či tržních prahů pro přezkum podle vnitrostátního práva Borealie či Valdorie; přesto soutěžní orgán Borealie žádá Komisi o převzetí případu podle čl. 22 nařízení č. 139/2004."
+      ],
+      "dispatches": [
+        {
+          "sender": "Dr. Henrik Lindqvist · Vedoucí oddělení DG COMP",
+          "text": "Toto je Váš závěrečný komplexní spis. Musíte nejprve vytřídit důkazní materiál ze spisu, správně právně kvalifikovat všechny čtyři skutkové linie (včetně dopadu rozsudku Illumina/Grail na čl. 22 nařízení č. 139/2004), sestavit logicky uspořádanou strukturu návrhu rozhodnutí Komise a nakonec obhájit právní udržitelnost rozhodnutí proti žalobním námitkám před Tribunálem."
+        }
+      ],
+      "consequenceNotes": [
+        {
+          "flagKey": "ch5_state_aid_action",
+          "flagValue": "recovery_order",
+          "text": "Váš důsledný postup v Kapitole 5 (příkaz k navrácení neslučitelné provozní dotace ValdoSteel s úroky podle čl. 16 nařízení (EU) 2015/1589) posílil disciplínu členských států při dodržování oznamovací povinnosti podle čl. 108 odst. 3 SFEU."
+        },
+        {
+          "flagKey": "ch5_state_aid_action",
+          "flagValue": "lenient_state_aid",
+          "text": "V Kapitole 5 jste zvolil(a) mírnější postup vůči neoznámené podpoře; v závěrečném spisu se proto objevuje další pokus o poskytnutí nenotifikované provozní dotace."
+        }
+      ]
+    }
+  ]
+}
