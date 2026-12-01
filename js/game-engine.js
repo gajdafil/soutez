@@ -1,7 +1,7 @@
 /**
  * DG COMP: Strážci vnitřního trhu
  * Herní jádro: řízení kampaně, vyhodnocování úloh A/B/C a syntézy Kapitoly 6,
- * režim pouze pro čtení uzavřených kapitol a větvení důsledků (čl. 4, 5, 6, 13.1)
+ * režim pouze pro čtení uzavřených kapitol, větvení důsledků a synchronizace archivu
  */
 (function (global) {
   'use strict';
@@ -70,11 +70,62 @@
     );
   }
 
+  function syncArchiveAndNotes() {
+    if (!state || !global.DGArchive) return;
+
+    const allDocIds = new Set(state.unlockedDocs || []);
+    const completedUpTo = Math.max(
+      Number(state.currentChapter || 1),
+      Math.max.apply(null, [1].concat(state.completedChapters || []))
+    );
+
+    for (let chNum = 1; chNum <= completedUpTo; chNum += 1) {
+      const ch = getChapterByNumber(chNum);
+      if (ch && Array.isArray(ch.unlockDocs)) {
+        ch.unlockDocs.forEach(function (id) {
+          if (id) allDocIds.add(id);
+        });
+      }
+    }
+
+    Object.keys(state.taskRecords || {}).forEach(function (tId) {
+      const task = getTaskById(tId);
+      const rec = state.taskRecords[tId];
+      if (task && rec && rec.completed) {
+        if (Array.isArray(task.unlockDocs)) {
+          task.unlockDocs.forEach(function (id) {
+            if (id) allDocIds.add(id);
+          });
+        }
+        if (rec.selectedOptionId && Array.isArray(task.options)) {
+          const opt = task.options.find(function (o) {
+            return o.id === rec.selectedOptionId;
+          });
+          if (opt && Array.isArray(opt.unlockDocs)) {
+            opt.unlockDocs.forEach(function (id) {
+              if (id) allDocIds.add(id);
+            });
+          }
+        }
+      }
+    });
+
+    state.unlockedDocs = Array.from(allDocIds);
+    global.DGArchive.setUnlockedDocuments(state.unlockedDocs);
+    global.DGArchive.setNotesContent(state.notes || '');
+  }
+
   function persistState() {
     if (!state) return;
     state.totalScore = global.DGScoring.recalculateTotalScore(getAllTasks(), state.taskRecords);
     state = global.DGStorage.saveActiveCampaign(state);
     updateHUD();
+  }
+
+  function saveNotes(notesText) {
+    if (!state) return;
+    state.notes = typeof notesText === 'string' ? notesText : '';
+    persistState();
   }
 
   function unlockItemsForChapter(chapterNum) {
@@ -124,40 +175,23 @@
     const initialInst = ch1 && Array.isArray(ch1.unlockInstitutions) ? ch1.unlockInstitutions.slice() : [];
 
     state = global.DGStorage.createNewCampaignState(studentName, initialDocs, initialInst);
+    state.notes = state.notes || '';
     state = global.DGStorage.saveActiveCampaign(state);
     draftSelections = {};
     selectedTaskIdInChapter = null;
 
-    if (global.DGArchive) {
-      global.DGArchive.resetSessionUI();
-    }
+    syncArchiveAndNotes();
   }
 
   function resumeCampaign(loadedState) {
     state = loadedState;
+    state.notes = typeof state.notes === 'string' ? state.notes : '';
     draftSelections = {};
     selectedTaskIdInChapter = null;
     unlockItemsForChapter(state.currentChapter);
 
-    // Zajištění odemčení podkladů ze všech dříve řešených úloh
-    Object.keys(state.taskRecords || {}).forEach(function (tId) {
-      const task = getTaskById(tId);
-      const rec = state.taskRecords[tId];
-      if (task && rec) {
-        if (task.unlockDocs) unlockDocIds(task.unlockDocs);
-        if (rec.selectedOptionId && task.options) {
-          const opt = task.options.find(function (o) {
-            return o.id === rec.selectedOptionId;
-          });
-          if (opt && opt.unlockDocs) unlockDocIds(opt.unlockDocs);
-        }
-      }
-    });
-
     persistState();
-    if (global.DGArchive) {
-      global.DGArchive.resetSessionUI();
-    }
+    syncArchiveAndNotes();
   }
 
   function isViewingReadOnly() {
@@ -165,9 +199,6 @@
     return Number(state.viewingChapter) < Number(state.currentChapter);
   }
 
-  /**
-   * Určí, která úloha ve sledované kapitole se má zobrazit (aktivní rozpracovaná nebo vybraná ke kontrole).
-   */
   function resolveDisplayedTask(chapterNum) {
     const chTasks = getTasksForChapter(chapterNum);
     if (chTasks.length === 0) return null;
@@ -179,7 +210,6 @@
       if (explicit) return explicit;
     }
 
-    // První nedokončená úloha v kapitole
     const firstIncomplete = chTasks.find(function (t) {
       const rec = state.taskRecords && state.taskRecords[t.id];
       return !rec || !rec.completed;
@@ -190,7 +220,6 @@
       return firstIncomplete;
     }
 
-    // Všechny úlohy kapitoly jsou dokončené -> zobraz poslední úlohu kapitoly
     const lastTask = chTasks[chTasks.length - 1];
     selectedTaskIdInChapter = lastTask.id;
     return lastTask;
@@ -205,9 +234,6 @@
     });
   }
 
-  /**
-   * Aktualizuje horní lištu (název případu, pilulky kapitol 1–6, skóre).
-   */
   function updateHUD() {
     if (!state) return;
 
@@ -267,10 +293,6 @@
     renderWorkspace();
   }
 
-  /**
-   * Vykreslí levý panel (skutkový stav kapitoly, interní zprávy týmu, příběhové důsledky,
-   * úlohu a konzultační nápovědy) i pravý archiv.
-   */
   function renderWorkspace() {
     if (!state) return;
     updateHUD();
@@ -290,9 +312,7 @@
     renderTaskSection(chapter, activeTask, readOnly);
     renderHintsSection(activeTask, readOnly);
 
-    if (global.DGArchive) {
-      global.DGArchive.render();
-    }
+    syncArchiveAndNotes();
   }
 
   function renderCaseNarrative(chapter) {
@@ -316,7 +336,6 @@
       })
       .join('');
 
-    // Příběhové důsledky předchozích vyšetřovacích/strategických voleb (čl. 4.3, 4.5)
     const activeConsequences = (chapter.consequenceNotes || []).filter(function (note) {
       return state.branchFlags && state.branchFlags[note.flagKey] === note.flagValue;
     });
@@ -662,7 +681,6 @@
   function renderTaskFeedback(task, rec) {
     if (!rec) return '';
 
-    // Prvotní chyba v úloze typu A před opravou
     if (task.type === 'type_a' && !rec.completed && rec.lastWrongOptionId) {
       const wrongOpt = (task.options || []).find(function (o) {
         return o.id === rec.lastWrongOptionId;
@@ -730,7 +748,6 @@
       `;
     }
 
-    // Úloha je dokončena -> zkontrolujeme, zda existuje další úloha v kapitole nebo zda lze uzavřít kapitolu
     const chTasks = getTasksForChapter(chapter.number);
     const nextIncomplete = chTasks.find(function (t) {
       const r = state.taskRecords && state.taskRecords[t.id];
@@ -750,7 +767,6 @@
       `;
     }
 
-    // Všechny úlohy kapitoly jsou hotové
     if (Number(chapter.number) < 6) {
       return `
         <div class="task-footer">
@@ -842,9 +858,6 @@
     renderHintsSection(task, false);
   }
 
-  /**
-   * Zpracuje odevzdání aktuální úlohy (typy A, B, C i závěrečná syntéza Kapitoly 6).
-   */
   function submitTask(taskId) {
     if (!state || isViewingReadOnly()) return;
     const task = getTaskById(taskId);
@@ -893,7 +906,6 @@
           if (global.DGAudio) global.DGAudio.playMessage();
         }
       } else {
-        // Úloha typu B nebo C (vyšetřovací / strategická volba se okamžitě uzavírá a nese důsledky)
         existingRec.solvedCorrectly = (chosenOption.scoreMultiplier || 0) >= 0.99;
         existingRec.completed = true;
 
@@ -1023,7 +1035,6 @@
       completedAtIso
     );
 
-    // Uložení základního přehledu do historie pokusů (bez možnosti zpětného otevření posudku)
     global.DGStorage.appendHistoryEntry({
       runId: state.runId,
       studentName: state.studentName,
@@ -1033,7 +1044,6 @@
       gradeLabel: assessmentData.profile.grade.label
     });
 
-    // Uzavření a odstranění rozehrané kampaně
     global.DGStorage.clearActiveCampaign();
     state = null;
 
@@ -1051,14 +1061,12 @@
     if (!workspaceEl) return;
 
     workspaceEl.addEventListener('click', function (e) {
-      // Přepnutí kapitoly ve stepperu
       const chapterPill = e.target.closest('[data-switch-chapter]');
       if (chapterPill && !chapterPill.disabled) {
         switchViewingChapter(chapterPill.getAttribute('data-switch-chapter'));
         return;
       }
 
-      // Návrat z read-only režimu na aktivní kapitolu
       if (e.target.closest('#btn-return-active-chapter') || e.target.closest('[data-return-current]')) {
         if (state) {
           switchViewingChapter(state.currentChapter);
@@ -1066,7 +1074,6 @@
         return;
       }
 
-      // Přepnutí dílčí úlohy v rámci kapitoly
       const subTaskBtn = e.target.closest('[data-select-subtask]');
       if (subTaskBtn) {
         selectedTaskIdInChapter = subTaskBtn.getAttribute('data-select-subtask');
@@ -1074,7 +1081,6 @@
         return;
       }
 
-      // Volba možnosti v úlohách A, B, C
       const optBtn = e.target.closest('[data-choose-option]');
       if (optBtn && !optBtn.disabled) {
         const tId = optBtn.getAttribute('data-task-id');
@@ -1084,7 +1090,6 @@
         return;
       }
 
-      // Ovládání 11blokového editoru stanoviska (Úloha 6.3)
       const addBlkBtn = e.target.closest('[data-opinion-add]');
       if (addBlkBtn) {
         const tId = addBlkBtn.getAttribute('data-task-id');
@@ -1138,21 +1143,18 @@
         return;
       }
 
-      // Odevzdání úlohy
       const submitBtn = e.target.closest('[data-submit-task]');
       if (submitBtn) {
         submitTask(submitBtn.getAttribute('data-submit-task'));
         return;
       }
 
-      // Přechod na další kapitolu
       const advBtn = e.target.closest('[data-advance-chapter]');
       if (advBtn) {
         advanceToChapter(advBtn.getAttribute('data-advance-chapter'));
         return;
       }
 
-      // Dokončení kampaně
       if (e.target.closest('[data-finish-campaign]')) {
         finishCampaign();
       }
@@ -1190,6 +1192,7 @@
     startNewCampaign,
     resumeCampaign,
     persistState,
+    saveNotes,
     renderWorkspace,
     bindEvents
   };
