@@ -1,0 +1,776 @@
+/**
+ * DG COMP: Strážci vnitřního trhu
+ * Rozvržení obrazovek, horní lišta, split-pane pracovní plocha,
+ * archivní panely, modální okna a responzivní zobrazení
+ */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Globální horní lišta */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 1.4rem;
+  background: linear-gradient(135deg, var(--color-eu-navy) 0%, var(--color-eu-blue) 100%);
+  color: var(--color-text-inverse);
+  border-bottom: 3px solid var(--color-eu-gold);
+  box-shadow: var(--shadow-md);
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.eu-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-eu-navy);
+  border: 2px solid var(--color-eu-gold);
+  color: var(--color-eu-gold);
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.topbar__titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar__eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  opacity: 0.88;
+  font-weight: 600;
+}
+
+.topbar__name {
+  font-size: 1.08rem;
+  font-variation-settings: "opsz" 24;
+  letter-spacing: 0.01em;
+}
+
+.topbar__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.font-size-group {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+/* Obrazovky */
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 1. Úvodní obrazovka */
+#screen-home {
+  padding: 2.2rem 1.25rem 3rem;
+  align-items: center;
+}
+
+.hero-card {
+  width: 100%;
+  max-width: 960px;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-top: 5px solid var(--color-eu-navy);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 2.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.hero-card__badge {
+  display: inline-block;
+  padding: 0.28rem 0.8rem;
+  background-color: var(--color-eu-blue-soft);
+  color: var(--color-eu-navy);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.85rem;
+}
+
+.hero-card__title {
+  font-size: 2.2rem;
+  font-variation-settings: "opsz" 48;
+  margin: 0 0 0.65rem;
+}
+
+.hero-card__subtitle {
+  font-size: 1.08rem;
+  font-variation-settings: "opsz" 20;
+  color: var(--color-text-secondary);
+  margin: 0 0 1.65rem;
+  max-width: 74ch;
+}
+
+.home-form-card {
+  padding: 1.35rem 1.5rem;
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin-bottom: 1.4rem;
+}
+
+.home-form-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.home-form-row .text-input {
+  flex: 1 1 280px;
+}
+
+.home-secondary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.last-run-card {
+  padding: 1.15rem 1.4rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
+  margin-bottom: 1.5rem;
+}
+
+.last-run-card__heading {
+  font-size: 1.02rem;
+  margin: 0 0 0.6rem;
+}
+
+.last-run-card__empty {
+  color: var(--color-text-muted);
+  font-style: italic;
+  font-size: 0.94rem;
+}
+
+.last-run-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.85rem;
+  margin: 0;
+}
+
+.last-run-grid dt {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  font-weight: 700;
+}
+
+.last-run-grid dd {
+  margin: 0.15rem 0 0;
+  font-weight: 700;
+  color: var(--color-eu-navy);
+}
+
+.home-pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.pillar-box {
+  padding: 1.1rem 1.25rem;
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.pillar-box h3 {
+  font-size: 1.06rem;
+  margin: 0 0 0.4rem;
+}
+
+.pillar-box p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--color-text-secondary);
+}
+
+/* 2. a 3. Tutoriál a Úvodní briefing */
+#screen-tutorial,
+#screen-briefing {
+  padding: 2rem 1.25rem 3rem;
+  align-items: center;
+}
+
+.onboarding-card {
+  width: 100%;
+  max-width: 900px;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2.3rem;
+  box-shadow: var(--shadow-md);
+}
+
+.onboarding-card__title {
+  font-size: 1.75rem;
+  font-variation-settings: "opsz" 38;
+  margin: 0.65rem 0 0.5rem;
+}
+
+.onboarding-card__lead {
+  color: var(--color-text-secondary);
+  margin: 0 0 1.5rem;
+}
+
+.tutorial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.tutorial-step {
+  padding: 1.15rem;
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.tutorial-step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-eu-navy);
+  color: var(--color-eu-gold);
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+}
+
+.tutorial-step h3 {
+  font-size: 1.06rem;
+  margin: 0 0 0.35rem;
+}
+
+.tutorial-step p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--color-text-secondary);
+}
+
+.briefing-dossier {
+  padding: 1.4rem 1.6rem;
+  background-color: #fcfcf9;
+  border: 1px solid var(--color-border-strong);
+  border-left: 5px solid var(--color-eu-navy);
+  border-radius: var(--radius-md);
+  font-variation-settings: "opsz" 18;
+}
+
+.briefing-dossier__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px dashed var(--color-border-strong);
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+}
+
+.onboarding-actions {
+  margin-top: 1.6rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* 4. Hlavní pracovní plocha (HUD + Split-Pane) */
+#screen-workspace {
+  height: calc(100vh - 58px);
+  overflow: hidden;
+}
+
+.workspace-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 1.2rem;
+  background-color: var(--color-bg-surface);
+  border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+
+.workspace-hud__left,
+.workspace-hud__right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hud-case-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.hud-case-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.hud-case-info strong {
+  font-size: 0.96rem;
+  color: var(--color-eu-navy);
+}
+
+.chapter-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.chapter-pill {
+  padding: 0.28rem 0.62rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chapter-pill:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.chapter-pill--done {
+  background-color: var(--color-success-bg);
+  border-color: var(--color-success-border);
+  color: var(--color-success-text);
+}
+
+.chapter-pill--active {
+  background-color: var(--color-eu-blue-soft);
+  border-color: var(--color-eu-blue);
+  color: var(--color-eu-navy);
+}
+
+.chapter-pill--viewing {
+  box-shadow: 0 0 0 2px var(--color-eu-gold);
+}
+
+.hud-score-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  background-color: var(--color-eu-navy);
+  color: var(--color-text-inverse);
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+}
+
+.hud-score-box strong {
+  color: var(--color-eu-gold);
+}
+
+.readonly-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.48rem 1.2rem;
+  background-color: var(--color-warning-bg);
+  border-bottom: 1px solid var(--color-warning-border);
+  color: var(--color-warning-text);
+  font-size: 0.9rem;
+}
+
+/* Split-Pane rozdělení */
+.split-workspace {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.workspace-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 280px;
+  overflow-y: auto;
+}
+
+.workspace-pane--left {
+  width: 52%;
+  padding: 1.15rem 1.25rem 2.25rem;
+  gap: 1.1rem;
+}
+
+.workspace-pane--right {
+  flex: 1;
+  background-color: var(--color-bg-surface);
+  border-left: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.split-resizer {
+  width: 7px;
+  cursor: col-resize;
+  background-color: var(--color-bg-muted);
+  border-left: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  transition: background-color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.split-resizer:hover,
+.split-resizer--dragging {
+  background-color: var(--color-eu-blue);
+}
+
+/* Pravý panel: Archiv DG COMP a poznámky */
+.archive-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg-subtle);
+}
+
+.archive-tab {
+  flex: 1;
+  padding: 0.65rem 1rem;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.archive-tab--active {
+  color: var(--color-eu-navy);
+  background-color: var(--color-bg-surface);
+  border-bottom-color: var(--color-eu-blue);
+}
+
+.right-panel-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.archive-toolbar {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.filter-pill {
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-pill--active {
+  background-color: var(--color-eu-navy);
+  border-color: var(--color-eu-navy);
+  color: var(--color-text-inverse);
+}
+
+.archive-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(195px, 38%) 1fr;
+  min-height: 0;
+}
+
+.archive-doc-list {
+  border-right: 1px solid var(--color-border);
+  overflow-y: auto;
+  background-color: var(--color-bg-subtle);
+}
+
+.archive-doc-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 0.85rem;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
+  cursor: pointer;
+}
+
+.archive-doc-item:hover {
+  background-color: var(--color-eu-blue-soft);
+}
+
+.archive-doc-item--selected {
+  background-color: var(--color-bg-surface);
+  border-left: 4px solid var(--color-eu-blue);
+}
+
+.archive-doc-item__code {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-eu-blue);
+}
+
+.archive-doc-item__title {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-top: 0.15rem;
+  line-height: 1.35;
+}
+
+.archive-doc-reader {
+  padding: 1.15rem 1.35rem;
+  overflow-y: auto;
+  font-variation-settings: "opsz" 18;
+}
+
+.archive-doc-reader h3 {
+  font-size: 1.22rem;
+  font-variation-settings: "opsz" 28;
+  margin: 0.45rem 0 0.35rem;
+}
+
+.archive-doc-citation {
+  font-size: 0.86rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.empty-state {
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* Pracovní poznámky */
+.notes-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.notes-textarea {
+  flex: 1;
+  width: 100%;
+  resize: none;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  line-height: 1.6;
+  font-variation-settings: "opsz" 16;
+}
+
+.notes-textarea:focus {
+  outline: none;
+  border-color: var(--color-eu-blue);
+}
+
+.notes-status {
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+/* 5. Závěrečný akademický posudek */
+#screen-assessment {
+  padding: 1.5rem 1.25rem 3rem;
+  align-items: center;
+}
+
+.assessment-toolbar {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1.25rem;
+  margin-bottom: 1.25rem;
+  background-color: var(--color-warning-bg);
+  border: 1px solid var(--color-warning-border);
+  border-radius: var(--radius-md);
+}
+
+.assessment-toolbar__actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.assessment-sheet {
+  width: 100%;
+  max-width: 960px;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-top: 6px solid var(--color-eu-navy);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem 2.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+/* Modální okna */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(15, 23, 42, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.modal-dialog--wide {
+  max-width: 880px;
+}
+
+.modal-dialog__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.35rem;
+  background-color: var(--color-eu-navy);
+  color: var(--color-text-inverse);
+}
+
+.modal-dialog__header h2 {
+  margin: 0;
+  color: var(--color-text-inverse);
+  font-size: 1.18rem;
+}
+
+.modal-dialog__body {
+  padding: 1.25rem 1.35rem;
+  overflow-y: auto;
+}
+
+.modal-dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 0.85rem 1.35rem;
+  background-color: var(--color-bg-subtle);
+  border-top: 1px solid var(--color-border);
+}
+
+.modal-note {
+  margin-top: 0;
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+}
+
+.svg-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Responzivní úpravy pro menší obrazovky */
+@media (max-width: 960px) {
+  #screen-workspace {
+    height: auto;
+    overflow: visible;
+  }
+
+  .split-workspace {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .workspace-pane--left {
+    width: 100% !important;
+    overflow: visible;
+  }
+
+  .workspace-pane--right {
+    border-left: none;
+    border-top: 2px solid var(--color-border-strong);
+    min-height: 520px;
+  }
+
+  .split-resizer {
+    display: none;
+  }
+
+  .archive-split {
+    grid-template-columns: 1fr;
+  }
+
+  .archive-doc-list {
+    max-height: 220px;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+}
