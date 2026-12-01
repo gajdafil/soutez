@@ -41,39 +41,60 @@
       .replace(/[\u0300-\u036f]/g, '');
   }
 
+  function extractDocumentsArray(input) {
+    if (Array.isArray(input)) return input;
+    if (input && typeof input === 'object') {
+      if (Array.isArray(input.documents)) return input.documents;
+      if (Array.isArray(input.sources)) return input.sources;
+      if (Array.isArray(input.items)) return input.items;
+      if (Array.isArray(input.archive)) return input.archive;
+      const keys = Object.keys(input);
+      for (let i = 0; i < keys.length; i += 1) {
+        if (Array.isArray(input[keys[i]])) {
+          return input[keys[i]];
+        }
+      }
+    }
+    return [];
+  }
+
+  function ensureSelection() {
+    const visible = getFilteredDocuments();
+    if (visible.length === 0) {
+      renderEmptyReader();
+      return;
+    }
+    const stillVisible = visible.some(function (d) {
+      return d.id === selectedDocId;
+    });
+    if (!selectedDocId || !stillVisible) {
+      selectDocument(visible[0].id);
+    }
+  }
+
   function init(documents) {
-    allDocuments = Array.isArray(documents) ? documents : [];
+    allDocuments = extractDocumentsArray(documents);
     bindEvents();
     renderCategoryFilters();
     renderDocumentList();
+    ensureSelection();
   }
 
   function setUnlockedDocuments(ids) {
     const validIds = Array.isArray(ids) ? ids.filter(Boolean) : [];
-    // Pokud pole odemčených dokumentů není předáno nebo je prázdné, zpřístupníme základní sadu nebo všechny dostupné dokumenty
     if (validIds.length === 0 && allDocuments.length > 0) {
       unlockedIds = new Set(allDocuments.map(function (d) { return d.id; }));
     } else {
       unlockedIds = new Set(validIds);
     }
 
-    if (selectedDocId && !unlockedIds.has(selectedDocId)) {
+    if (selectedDocId && unlockedIds.size > 0 && !unlockedIds.has(selectedDocId)) {
       selectedDocId = null;
     }
 
     renderCategoryFilters();
     renderDocumentList();
-
-    if (!selectedDocId) {
-      const visible = getFilteredDocuments();
-      if (visible.length > 0) {
-        selectDocument(visible[0].id);
-      } else {
-        renderEmptyReader();
-      }
-    } else {
-      selectDocument(selectedDocId);
-    }
+    ensureSelection();
   }
 
   function unlockDocuments(ids) {
@@ -88,16 +109,19 @@
     if (changed) {
       renderCategoryFilters();
       renderDocumentList();
+      ensureSelection();
     }
   }
 
   function getUnlockedList() {
+    if (allDocuments.length === 0) return [];
     if (unlockedIds.size === 0) {
       return allDocuments.slice();
     }
-    return allDocuments.filter(function (doc) {
+    const matched = allDocuments.filter(function (doc) {
       return unlockedIds.has(doc.id);
     });
+    return matched.length > 0 ? matched : allDocuments.slice();
   }
 
   function getFilteredDocuments() {
@@ -111,34 +135,86 @@
       if (!q) return true;
 
       const haystack = normalizeText(
-        [doc.code, doc.title, doc.citation, doc.summary, doc.bodyHtml].join(' ')
+        [doc.code, doc.title, doc.citation, doc.summary, doc.bodyHtml, doc.content, doc.text].join(' ')
       );
       return haystack.indexOf(q) !== -1;
     });
   }
 
-  function switchRightTab(tabName) {
-    activeRightTab = tabName === 'notes' ? 'notes' : 'archive';
+  function resolveRightPanels() {
+    const archivePanel =
+      document.getElementById('right-panel-archive') ||
+      document.getElementById('panel-archive') ||
+      document.getElementById('archive-panel') ||
+      document.querySelector('[data-panel="archive"]');
 
-    const tabButtons = document.querySelectorAll('.archive-tab');
+    const notesPanel =
+      document.getElementById('right-panel-notes') ||
+      document.getElementById('panel-notes') ||
+      document.getElementById('notes-panel') ||
+      document.querySelector('[data-panel="notes"]');
+
+    return { archivePanel, notesPanel };
+  }
+
+  function setPanelVisibility(panelEl, isVisible) {
+    if (!panelEl) return;
+    panelEl.classList.toggle('hidden', !isVisible);
+    panelEl.hidden = !isVisible;
+    panelEl.setAttribute('aria-hidden', isVisible ? 'false' : 'true');
+    if (isVisible) {
+      panelEl.style.removeProperty('display');
+    } else {
+      panelEl.style.display = 'none';
+    }
+  }
+
+  function detectTabIntent(btn) {
+    const explicit =
+      btn.getAttribute('data-right-tab') ||
+      btn.getAttribute('data-tab') ||
+      btn.getAttribute('data-target-tab') ||
+      '';
+    if (explicit) {
+      return explicit.toLowerCase().indexOf('note') !== -1 ? 'notes' : 'archive';
+    }
+
+    const meta = [
+      btn.id || '',
+      btn.getAttribute('aria-controls') || '',
+      btn.textContent || ''
+    ]
+      .join(' ')
+      .toLowerCase();
+
+    if (meta.indexOf('note') !== -1 || meta.indexOf('poznamk') !== -1 || meta.indexOf('poznámk') !== -1) {
+      return 'notes';
+    }
+    return 'archive';
+  }
+
+  function switchRightTab(tabName) {
+    activeRightTab = String(tabName || '').toLowerCase().indexOf('note') !== -1 ? 'notes' : 'archive';
+
+    const tabButtons = document.querySelectorAll(
+      '.archive-tab, [data-right-tab], [data-tab="archive"], [data-tab="notes"], #tab-archive, #tab-notes'
+    );
     tabButtons.forEach(function (btn) {
-      const isMatch = btn.getAttribute('data-right-tab') === activeRightTab;
+      const btnIntent = detectTabIntent(btn);
+      const isMatch = btnIntent === activeRightTab;
       btn.classList.toggle('archive-tab--active', isMatch);
+      btn.classList.toggle('active', isMatch);
       btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
     });
 
-    const archivePanel = document.getElementById('right-panel-archive');
-    const notesPanel = document.getElementById('right-panel-notes');
-
-    if (archivePanel) {
-      archivePanel.classList.toggle('hidden', activeRightTab !== 'archive');
-    }
-    if (notesPanel) {
-      notesPanel.classList.toggle('hidden', activeRightTab !== 'notes');
-    }
+    const panels = resolveRightPanels();
+    setPanelVisibility(panels.archivePanel, activeRightTab === 'archive');
+    setPanelVisibility(panels.notesPanel, activeRightTab === 'notes');
 
     if (activeRightTab === 'notes') {
-      const textarea = document.getElementById('student-notes-textarea');
+      const textarea =
+        document.getElementById('student-notes-textarea') ||
+        (panels.notesPanel && panels.notesPanel.querySelector('textarea'));
       if (textarea) {
         textarea.focus();
       }
@@ -187,7 +263,7 @@
       .map(function (doc) {
         const isSelected = doc.id === selectedDocId;
         const selectedClass = isSelected ? ' archive-doc-item--selected' : '';
-        const catLabel = CATEGORY_LABELS[doc.category] || doc.category;
+        const catLabel = CATEGORY_LABELS[doc.category] || doc.category || 'Pramen EU';
         return `
           <button
             type="button"
@@ -196,8 +272,8 @@
             role="listitem"
             aria-current="${isSelected ? 'true' : 'false'}"
           >
-            <span class="archive-doc-item__code">${escapeHTML(doc.code)} · ${escapeHTML(catLabel)}</span>
-            <span class="archive-doc-item__title">${escapeHTML(doc.title)}</span>
+            <span class="archive-doc-item__code">${escapeHTML(doc.code || '')} · ${escapeHTML(catLabel)}</span>
+            <span class="archive-doc-item__title">${escapeHTML(doc.title || 'Dokument bez názvu')}</span>
           </button>
         `;
       })
@@ -224,18 +300,23 @@
     const reader = document.getElementById('archive-doc-reader');
     if (!reader) return;
 
-    const catLabel = CATEGORY_LABELS[doc.category] || doc.category;
+    const catLabel = CATEGORY_LABELS[doc.category] || doc.category || 'Pramen EU';
+    const contentHtml = doc.bodyHtml || doc.contentHtml || doc.content || (doc.text ? `<p>${escapeHTML(doc.text)}</p>` : '');
 
     reader.innerHTML = `
       <div class="anim-message-in">
-        <span class="badge badge--blue">${escapeHTML(doc.code)} · ${escapeHTML(catLabel)}</span>
-        <h3>${escapeHTML(doc.title)}</h3>
-        <div class="archive-doc-citation">${escapeHTML(doc.citation)}</div>
-        <p style="margin-top:0;padding:0.7rem 0.85rem;background:#f8fafc;border-left:3px solid #002366;border-radius:0 4px 4px 0;font-size:0.93rem;">
-          <strong>Shrnutí:</strong> ${escapeHTML(doc.summary)}
-        </p>
+        <span class="badge badge--blue">${escapeHTML(doc.code || '')} · ${escapeHTML(catLabel)}</span>
+        <h3>${escapeHTML(doc.title || '')}</h3>
+        ${doc.citation ? `<div class="archive-doc-citation">${escapeHTML(doc.citation)}</div>` : ''}
+        ${
+          doc.summary
+            ? `<p style="margin-top:0;padding:0.7rem 0.85rem;background:#f8fafc;border-left:3px solid #002366;border-radius:0 4px 4px 0;font-size:0.93rem;">
+                <strong>Shrnutí:</strong> ${escapeHTML(doc.summary)}
+              </p>`
+            : ''
+        }
         <div class="archive-doc-body">
-          ${doc.bodyHtml || ''}
+          ${contentHtml}
         </div>
       </div>
     `;
@@ -245,7 +326,7 @@
   function setNotesContent(text) {
     const textarea = document.getElementById('student-notes-textarea');
     const indicator = document.getElementById('notes-save-indicator');
-    if (textarea) {
+    if (textarea && document.activeElement !== textarea) {
       textarea.value = typeof text === 'string' ? text : '';
     }
     if (indicator) {
@@ -262,12 +343,13 @@
     if (eventsBound) return;
     eventsBound = true;
 
-    // Delegované klikání pro záložky Archiv / Poznámky, filtry kategorií i položky dokumentů
     document.addEventListener('click', function (e) {
-      const tabBtn = e.target.closest('.archive-tab');
+      const tabBtn = e.target.closest(
+        '.archive-tab, [data-right-tab], [data-tab="archive"], [data-tab="notes"], #tab-archive, #tab-notes'
+      );
       if (tabBtn) {
-        const targetTab = tabBtn.getAttribute('data-right-tab');
-        switchRightTab(targetTab);
+        e.preventDefault();
+        switchRightTab(detectTabIntent(tabBtn));
         return;
       }
 
@@ -286,17 +368,15 @@
       }
     });
 
-    const searchInput = document.getElementById('archive-search-input');
-    if (searchInput) {
-      searchInput.addEventListener('input', function () {
-        searchQuery = searchInput.value || '';
+    document.addEventListener('input', function (e) {
+      if (e.target && e.target.id === 'archive-search-input') {
+        searchQuery = e.target.value || '';
         renderDocumentList();
-      });
-    }
+        return;
+      }
 
-    const notesTextarea = document.getElementById('student-notes-textarea');
-    if (notesTextarea) {
-      notesTextarea.addEventListener('input', function () {
+      if (e.target && e.target.id === 'student-notes-textarea') {
+        const val = e.target.value;
         const indicator = document.getElementById('notes-save-indicator');
         if (indicator) {
           indicator.textContent = 'Ukládám...';
@@ -304,15 +384,18 @@
         clearTimeout(notesSaveTimer);
         notesSaveTimer = setTimeout(function () {
           if (global.DGGameEngine && typeof global.DGGameEngine.saveNotes === 'function') {
-            global.DGGameEngine.saveNotes(notesTextarea.value);
+            global.DGGameEngine.saveNotes(val);
           }
           if (indicator) {
             indicator.textContent = 'Uloženo';
           }
         }, 250);
-      });
-    }
+      }
+    });
   }
+
+  // Okamžitá registrace delegovaných událostí bez čekání na externí volání init()
+  bindEvents();
 
   global.DGArchive = {
     init,
