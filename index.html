@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="cs" data-font-size="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DG COMP: Strážci vnitřního trhu | Simulace soutěžního práva EU</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <div id="app-root" class="app-shell">
+
+    <!-- ===================================================================
+         1. ÚVODNÍ OBRAZOVKA (čl. 8, 11.3, 12.1)
+         =================================================================== -->
+    <section id="screen-home" class="screen screen--active" aria-labelledby="app-main-title">
+      <div class="home-container">
+        <header class="home-header">
+          <div class="typo-logo" aria-label="DG COMP: Strážci vnitřního trhu">
+            <span class="typo-logo__kicker">GENERÁLNÍ ŘEDITELSTVÍ PRO HOSPODÁŘSKOU SOUTĚŽ · SIMULAČNÍ PRACOVIŠTĚ</span>
+            <h1 id="app-main-title" class="typo-logo__title">DG COMP: <span class="typo-logo__accent">Strážci vnitřního trhu</span></h1>
+            <div class="typo-logo__rule" aria-hidden="true"></div>
+          </div>
+          <p class="home-subtitle">
+            Akademická vyšetřovací a rozhodovací simulace ochrany hospodářské soutěže v Evropské unii (čl. 101–109 SFEU, nařízení č. 1/2003, nařízení č. 139/2004, nařízení 2015/1589) zasazená do prostředí vnitřního trhu a <strong>Republiky Valdorie</strong>.
+          </p>
+        </header>
+
+        <div class="home-grid">
+          <div class="home-card home-card--primary">
+            <h2 class="home-card__title">Pracovní profil referenta (Case Handler)</h2>
+            <p class="home-card__desc">
+              Zadejte své celé jméno pro vedení vyšetřovacích spisů a vystavení závěrečného akademického posudku. Veškerá data zůstávají uložena výhradně lokálně ve Vašem prohlížeči.
+            </p>
+            <div class="form-group">
+              <label for="input-student-name" class="form-label">Jméno a příjmení studenta</label>
+              <input
+                type="text"
+                id="input-student-name"
+                class="form-input"
+                placeholder="Např. Mgr. Jan Novák / Jan Novák"
+                maxlength="80"
+                autocomplete="name"
+              >
+              <p id="name-validation-msg" class="form-error hidden" role="alert">
+                Před zahájením nové kampaně zadejte prosím své jméno.
+              </p>
+            </div>
+
+            <div class="home-actions">
+              <button type="button" id="btn-continue-campaign" class="btn btn--primary hidden">
+                Pokračovat v rozehrané kampani
+              </button>
+              <button type="button" id="btn-new-campaign" class="btn btn--gold">
+                Nová kampaň
+              </button>
+              <button type="button" id="btn-open-history" class="btn btn--secondary">
+                Předchozí pokusy (<span id="history-count-badge">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <div class="home-card home-card--status">
+            <h2 class="home-card__title">Přehled posledního hraní</h2>
+            <div id="last-run-empty" class="empty-state">
+              <p>Dosud nebyla zahájena žádná vyšetřovací kampaň. Zadejte své jméno a spusťte novou kampaň.</p>
+            </div>
+            <div id="last-run-summary" class="last-run-box hidden">
+              <dl class="meta-list">
+                <div class="meta-list__row">
+                  <dt>Řešitel spisu:</dt>
+                  <dd id="last-run-student">—</dd>
+                </div>
+                <div class="meta-list__row">
+                  <dt>Datum aktualizace:</dt>
+                  <dd id="last-run-date">—</dd>
+                </div>
+                <div class="meta-list__row">
+                  <dt>Stav kampaně:</dt>
+                  <dd id="last-run-state">—</dd>
+                </div>
+                <div class="meta-list__row">
+                  <dt>Dosažené skóre:</dt>
+                  <dd id="last-run-score">—</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="home-principles">
+              <h3>Základní zásada rozhodování DG COMP</h3>
+              <p>
+                Hospodářsky tvrdé nebo politicky nepopulární jednání není automaticky protiprávní a vysoký tržní podíl sám o sobě nepředstavuje porušení čl. 102 SFEU. Unijní soutěžní právo chrání fungování <strong>konkurenčního procesu</strong> na vnitřním trhu, nikoliv jednotlivé konkurenty před hospodářskou nevýhodou.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2. KRÁTKÝ TECHNICKÝ TUTORIÁL (čl. 12.2)
+         =================================================================== -->
+    <section id="screen-tutorial" class="screen hidden" aria-labelledby="tutorial-title">
+      <div class="briefing-container">
+        <header class="briefing-header">
+          <span class="badge badge--blue">KROK 1 Z 2 · METODICKÝ ÚVOD</span>
+          <h2 id="tutorial-title" class="briefing-title">Ovládání pracovního prostředí DG COMP</h2>
+        </header>
+
+        <div class="tutorial-grid">
+          <article class="tutorial-item">
+            <h3>1. Rozdělená obrazovka a záložkový archiv</h3>
+            <p>
+              V levém panelu pracujete se skutkovým stavem, komunikací týmu a právními úlohami. V pravém panelu otevíráte dokumenty z archivu DG COMP do samostatných záložek, přepínáte mezi nimi se zachováním pozice čtení a posuvným dělítkem upravujete šířku obou panelů.
+            </p>
+          </article>
+
+          <article class="tutorial-item">
+            <h3>2. Práce s důkazy a zvýrazňování pasáží</h3>
+            <p>
+              Archiv se rozšiřuje podle průběhu vyšetřování a lze jej filtrovat podle 7 kategorií. U dokumentů si můžete na vyžádání aktivovat neutrální zvýraznění pasáží relevantních pro řešenou situaci nebo otevřít přednastavená porovnání dvojic dokumentů.
+            </p>
+          </article>
+
+          <article class="tutorial-item">
+            <h3>3. Tři typy rozhodovacích úloh</h3>
+            <p>
+              <strong>Úlohy typu A (právní kvalifikace):</strong> Mají právně přesné řešení; po první chybné volbě obdržíte odůvodnění a můžete odpověď opravit.<br>
+              <strong>Úlohy typu B (vyšetřovací postup):</strong> Určujete sběr důkazů v mezích pravomocí Komise.<br>
+              <strong>Úlohy typu C (strategické rozhodnutí):</strong> Volíte právní směr případu, závazky či strukturu rozhodnutí.
+            </p>
+          </article>
+
+          <article class="tutorial-item">
+            <h3>4. Konzultace na vyžádání (nápovědy)</h3>
+            <p>
+              Hlavní právní poradkyně a hlavní ekonom poskytují na vyžádání odstupňované nápovědy (1. obecné nasměrování, 2. odkaz na prameny a judikaturu, 3. konkrétní aplikační vodítko). Nápovědy nesnižují bodový zisk, ale zaznamenávají se do posudku.
+            </p>
+          </article>
+
+          <article class="tutorial-item">
+            <h3>5. Bodování a profil osmi kompetencí</h3>
+            <p>
+              Hodnotí se právní a analytická kvalita rozhodnutí mechanismem <em>sliding scale</em> (plný zisk při prvním správném řešení, částečný při úspěšné opravě, zohlednění důkazní úplnosti a závěrečného stanoviska). Váš profil v 8 kompetencích se odhalí až po dokončení celé kampaně.
+            </p>
+          </article>
+
+          <article class="tutorial-item">
+            <h3>6. Ukládání a tisk akademického posudku</h3>
+            <p>
+              Postup se automaticky ukládá do <code>LocalStorage</code>. K dokončeným kapitolám se můžete vracet pouze pro čtení. Bezprostředně po ukončení 6. kapitoly se zobrazí individuální akademický posudek, který si můžete vytisknout nebo uložit jako PDF (po jeho uzavření jej již nelze znovu otevřít).
+            </p>
+          </article>
+        </div>
+
+        <footer class="briefing-footer">
+          <button type="button" id="btn-tutorial-next" class="btn btn--primary">
+            Pokračovat k příběhovému briefingu
+          </button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. ÚVODNÍ PŘÍBĚHOVÝ BRIEFING (čl. 4.6)
+         =================================================================== -->
+    <section id="screen-briefing" class="screen hidden" aria-labelledby="briefing-title">
+      <div class="briefing-container">
+        <header class="briefing-header">
+          <span class="badge badge--gold">KROK 2 Z 2 · INTERNÍ POVĚŘENÍ DG COMP</span>
+          <h2 id="briefing-title" class="briefing-title">Vítejte na Generálním ředitelství pro hospodářskou soutěž</h2>
+        </header>
+
+        <div class="briefing-body">
+          <div class="briefing-memo">
+            <div class="briefing-memo__meta">
+              <span><strong>Odesílatel:</strong> Dr. Henrik Lindqvist, vedoucí oddělení (DG COMP, Brusel)</span>
+              <span><strong>Adresát:</strong> <span id="briefing-student-name">Seniorní právní referent</span></span>
+              <span><strong>Předmět:</strong> Přidělení vyšetřovacích spisů – region vnitřního trhu (Valdorie, Nordmark, Aurelia, Borealia)</span>
+            </div>
+            <p>
+              Kolegyně, kolego, ujímáte se vedení šesti navazujících případů na vnitřním trhu Evropské unie, zejména ve vztahu k <strong>Republice Valdorii</strong> a sousedním členským státům <strong>Nordmarku</strong>, <strong>Aurelii</strong> a <strong>Borealii</strong>.
+            </p>
+            <p>
+              Podle <strong>Protokolu č. 27</strong> připojeného ke Smlouvám zahrnuje vnitřní trh systém zajišťující, aby hospodářská soutěž nebyla narušována. Naším úkolem není chránit jednotlivé soutěžitele před tvrdou tržní konkurencí, nýbrž chránit samotný <strong>konkurenční proces</strong>, podporovat integraci vnitřního trhu a chránit blahobyt spotřebitelů.
+            </p>
+            <p>
+              Ve své funkci jednáte v mezích pravomocí Evropské komise stanovených nařízeními č. 1/2003, č. 139/2004 a 2015/1589 a spolupracujete s vnitrostátními orgány v síti <strong>ECN</strong>. Každý Váš návrh rozhodnutí musí být podložen prokázanými skutkovými zjištěními, ekonomickou analýzou a judikaturou Soudního dvora EU tak, aby obstál při případném soudním přezkumu před <strong>Tribunálem</strong> v Lucemburku.
+            </p>
+          </div>
+        </div>
+
+        <footer class="briefing-footer">
+          <button type="button" id="btn-start-campaign" class="btn btn--gold">
+            Otevřít spis Kapitoly 1 a zahájit vyšetřování
+          </button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. HLAVNÍ PRACOVNÍ PLOCHA DG COMP (čl. 9, 10, 11, 12.3)
+         =================================================================== -->
+    <section id="screen-workspace" class="screen workspace hidden" aria-label="Pracovní prostředí DG COMP">
+
+      <!-- Horní lišta s průběžnými údaji a nástroji -->
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" id="btn-exit-workspace" class="btn btn--ghost btn--sm" title="Návrat na úvodní obrazovku">
+            ← Úvod
+          </button>
+          <div class="topbar-brand">
+            <span class="topbar-brand__name">DG COMP</span>
+            <span class="topbar-brand__sep">|</span>
+            <span id="hud-case-title" class="topbar-brand__case">Kapitola 1</span>
+          </div>
+        </div>
+
+        <nav id="hud-chapter-progress" class="chapter-stepper" aria-label="Postup kapitolami">
+          <!-- Dynamicky generované pilulky kapitol 1–6 -->
+        </nav>
+
+        <div class="topbar__right">
+          <div class="hud-metric" title="Průběžné skóre právní a analytické úspěšnosti">
+            <span class="hud-metric__label">Právní skóre:</span>
+            <strong id="hud-score" class="hud-metric__value">0 b.</strong>
+          </div>
+
+          <button type="button" id="btn-open-institutions" class="btn btn--secondary btn--sm">
+            Instituce EU
+          </button>
+          <button type="button" id="btn-open-map" class="btn btn--secondary btn--sm">
+            Mapa trhu
+          </button>
+
+          <div class="font-controls" role="group" aria-label="Velikost písma">
+            <button type="button" id="btn-font-decrease" class="btn btn--ghost btn--xs" title="Zmenšit písmo">A−</button>
+            <button type="button" id="btn-font-reset" class="btn btn--ghost btn--xs" title="Výchozí velikost písma">A</button>
+            <button type="button" id="btn-font-increase" class="btn btn--ghost btn--xs" title="Zvětšit písmo">A+</button>
+          </div>
+
+          <button type="button" id="btn-toggle-audio" class="btn btn--ghost btn--sm" aria-pressed="false" title="Ztlumit nebo zapnout funkční zvukové signály">
+            Zvuk: ZAP
+          </button>
+        </div>
+      </header>
+
+      <!-- Rozdělená pracovní plocha (Split-Pane) -->
+      <main id="split-container" class="split-workspace">
+
+        <!-- LEVÝ PANEL: Případ, komunikace, úlohy a konzultace -->
+        <div id="pane-left" class="pane pane--left">
+          <div id="readonly-banner" class="readonly-banner hidden" role="status">
+            <strong>Režim pouze pro čtení:</strong> Prohlížíte již uzavřenou kapitolu. Původní odpovědi a skóre nelze měnit.
+            <button type="button" id="btn-return-active-chapter" class="btn btn--sm btn--primary">
+              Zpět na aktivní kapitolu
+            </button>
+          </div>
+
+          <article id="case-narrative-box" class="case-panel">
+            <!-- Skutkový stav, interní zprávy týmu DG COMP, příběhové důsledky -->
+          </article>
+
+          <section id="task-container" class="task-panel" aria-live="polite">
+            <!-- Aktuální rozhodovací / právní / vyšetřovací úloha -->
+          </section>
+
+          <section id="hints-panel" class="hints-panel" aria-label="Konzultace s odborníky DG COMP">
+            <div class="hints-panel__header">
+              <div>
+                <h3 class="hints-panel__title">Konzultace na vyžádání (Právní služba &amp; Hlavní ekonom)</h3>
+                <p class="hints-panel__sub">Využití nápovědy se zaznamenává do analytického profilu bez bodové penalizace.</p>
+              </div>
+              <button type="button" id="btn-request-hint" class="btn btn--secondary btn--sm">
+                Vyžádat nápovědu (0/3)
+              </button>
+            </div>
+            <div id="hints-list" class="hints-list">
+              <!-- Postupně odkrývané stupně nápovědy -->
+            </div>
+          </section>
+        </div>
+
+        <!-- POSUVNÉ DĚLÍTKO PANELŮ -->
+        <div
+          id="split-resizer"
+          class="split-resizer"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Upravit poměr šířky panelu zadání a archivu dokumentů"
+          tabindex="0"
+        ></div>
+
+        <!-- PRAVÝ PANEL: Archiv DG COMP a multi-tab prohlížeč dokumentů -->
+        <div id="pane-right" class="pane pane--right">
+          <div class="archive-toolbar">
+            <div class="archive-toolbar__modes">
+              <button type="button" id="btn-view-catalog" class="tab-mode-btn tab-mode-btn--active">
+                Archiv DG COMP (<span id="unlocked-docs-count">0</span>)
+              </button>
+              <button type="button" id="btn-view-comparisons" class="tab-mode-btn">
+                Porovnání podkladů (<span id="unlocked-comp-count">0</span>)
+              </button>
+            </div>
+            <div id="archive-category-filters" class="category-filters">
+              <!-- Filtrovací tlačítka pro 7 kategorií archivu -->
+            </div>
+          </div>
+
+          <!-- Záložky otevřených dokumentů -->
+          <div id="doc-tabs-bar" class="doc-tabs-bar" role="tablist" aria-label="Otevřené dokumenty">
+            <!-- Dynamické záložky dokumentů -->
+          </div>
+
+          <!-- Obsah pravého panelu: buď seznam archivu, srovnání dvojic, nebo otevřený dokument -->
+          <div id="right-pane-content" class="right-pane-content">
+            <div id="archive-catalog-view" class="archive-catalog"></div>
+            <div id="archive-comparisons-view" class="archive-comparisons hidden"></div>
+            <div id="doc-viewer-pane" class="doc-viewer hidden"></div>
+          </div>
+        </div>
+
+      </main>
+    </section>
+
+    <!-- ===================================================================
+         5. ZÁVĚREČNÝ AKADEMICKÝ POSUDEK (čl. 7.4–7.6)
+         =================================================================== -->
+    <section id="screen-assessment" class="screen hidden" aria-labelledby="assessment-main-title">
+      <div class="assessment-container">
+        <div class="assessment-actions-bar no-print">
+          <div class="assessment-notice">
+            <strong>Důležité upozornění:</strong> Tento akademický posudek je dostupný pouze nyní bezprostředně po dokončení kampaně. Po uzavření této obrazovky jej již nebude možné znovu otevřít.
+          </div>
+          <div class="assessment-buttons">
+            <button type="button" id="btn-print-assessment" class="btn btn--gold">
+              Vytisknout / Uložit jako PDF
+            </button>
+            <button type="button" id="btn-close-assessment" class="btn btn--primary">
+              Ukončit a uzavřít posudek
+            </button>
+          </div>
+        </div>
+
+        <article id="assessment-report-document" class="report-sheet">
+          <header class="report-header">
+            <div class="report-header__brand">DG COMP: Strážci vnitřního trhu · Akademické hodnocení simulace</div>
+            <h2 id="assessment-main-title" class="report-header__title">Závěrečný individuální posudek z soutěžního práva Evropské unie</h2>
+            <div id="report-meta-grid" class="report-meta-grid">
+              <!-- Jméno studenta, datum dokončení, celkové skóre, slovní klasifikace -->
+            </div>
+          </header>
+
+          <section class="report-section">
+            <h3>I. Profil osmi právních a analytických kompetencí</h3>
+            <div id="report-competencies-grid" class="competencies-grid">
+              <!-- 8 kompetencí se skóre 0–100 a slovní interpretací -->
+            </div>
+          </section>
+
+          <section class="report-section">
+            <h3>II. Individuální akademické hodnocení pedagoga</h3>
+            <div id="report-narrative-feedback" class="report-prose">
+              <!-- Individualizovaný text ve 2. osobě -->
+            </div>
+          </section>
+
+          <section class="report-section">
+            <h3>III. Vyhodnocení ekonomické analýzy, dokazování a využití nápověd</h3>
+            <div id="report-process-analysis" class="report-prose">
+              <!-- Hodnocení vyšetřovacích voleb, ekonomických testů a práce s aparátem -->
+            </div>
+          </section>
+
+          <section class="report-section">
+            <h3>IV. Přehled chybných odpovědí, jejich oprav a správných právních řešení</h3>
+            <div id="report-mistakes-list" class="report-mistakes">
+              <!-- Detailní rozbor chyb, oprav, správných řešení a citací pramenů -->
+            </div>
+          </section>
+
+          <section class="report-section">
+            <h3>V. Doporučení k dalšímu studiu</h3>
+            <div id="report-recommendations" class="report-prose">
+              <!-- Cílená doporučení podle najslabších kompetencí -->
+            </div>
+          </section>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. MODÁLNÍ OKNA (Historie pokusů, Instituce EU, Mapa trhu, Potvrzení)
+         =================================================================== -->
+
+    <!-- Modální okno: Historie předchozích pokusů -->
+    <div id="modal-history" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-history-title">
+      <div class="modal__backdrop" data-close-modal="modal-history"></div>
+      <div class="modal__dialog modal__dialog--lg">
+        <header class="modal__header">
+          <h2 id="modal-history-title">Historie předchozích pokusů</h2>
+          <button type="button" class="btn btn--ghost btn--sm" data-close-modal="modal-history" aria-label="Zavřít">✕</button>
+        </header>
+        <div class="modal__body">
+          <p class="modal__intro">
+            Zde jsou uloženy základní výsledky Vašich dokončených kampaní v tomto prohlížeči. Smazání historie nemá vliv na případnou aktuálně rozehranou kampaň.
+          </p>
+          <div id="history-list-container" class="history-table-wrap"></div>
+        </div>
+        <footer class="modal__footer">
+          <button type="button" id="btn-clear-all-history" class="btn btn--danger btn--sm">
+            Smazat celou historii
+          </button>
+          <button type="button" class="btn btn--secondary btn--sm" data-close-modal="modal-history">
+            Zavřít
+          </button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Modální okno: Postupně odemykaná institucionální mapa EU -->
+    <div id="modal-institutions" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-inst-title">
+      <div class="modal__backdrop" data-close-modal="modal-institutions"></div>
+      <div class="modal__dialog modal__dialog--xl">
+        <header class="modal__header">
+          <h2 id="modal-inst-title">Institucionální systém ochrany hospodářské soutěže EU</h2>
+          <button type="button" class="btn btn--ghost btn--sm" data-close-modal="modal-institutions" aria-label="Zavřít">✕</button>
+        </header>
+        <div class="modal__body">
+          <p class="modal__intro">
+            Institucionální mapa se odemyká postupně podle orgánů, se kterými se setkáte v průběhu vyšetřování. Pravomoci Komise, vnitrostátních soutěžních orgánů a unijních soudů jsou striktně odděleny.
+          </p>
+          <div id="institutions-diagram-container" class="institutions-layout"></div>
+        </div>
+        <footer class="modal__footer">
+          <button type="button" class="btn btn--secondary btn--sm" data-close-modal="modal-institutions">
+            Zavřít
+          </button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Modální okno: Statická SVG mapa fiktivního evropského trhu -->
+    <div id="modal-map" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-map-title">
+      <div class="modal__backdrop" data-close-modal="modal-map"></div>
+      <div class="modal__dialog modal__dialog--xl">
+        <header class="modal__header">
+          <h2 id="modal-map-title">Hospodářský prostor vnitřního trhu EU – Republika Valdorie a sousední členské státy</h2>
+          <button type="button" class="btn btn--ghost btn--sm" data-close-modal="modal-map" aria-label="Zavřít">✕</button>
+        </header>
+        <div class="modal__body">
+          <p class="modal__intro">
+            Ilustrativní přehled fiktivního regionu vnitřního trhu EU, sídel vyšetřovaných podniků, klíčových dopravních a energetických koridorů a přeshraničních obchodních toků.
+          </p>
+          <div id="market-map-svg-container" class="map-container"></div>
+        </div>
+        <footer class="modal__footer">
+          <button type="button" class="btn btn--secondary btn--sm" data-close-modal="modal-map">
+            Zavřít
+          </button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Modální okno: Potvrzovací dialog (čl. 8.1, 8.2, 8.3) -->
+    <div id="modal-confirm" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
+      <div class="modal__backdrop"></div>
+      <div class="modal__dialog modal__dialog--sm">
+        <header class="modal__header">
+          <h2 id="modal-confirm-title">Potvrzení akce</h2>
+        </header>
+        <div class="modal__body">
+          <p id="modal-confirm-message"></p>
+        </div>
+        <footer class="modal__footer">
+          <button type="button" id="btn-confirm-cancel" class="btn btn--secondary btn--sm">Zrušit</button>
+          <button type="button" id="btn-confirm-accept" class="btn btn--danger btn--sm">Potvrdit</button>
+        </footer>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Aplikační skripty (čistý ES6+ JavaScript bez externích knihoven) -->
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/visuals.js"></script>
+  <script src="js/archive.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/assessment.js"></script>
+  <script src="js/game-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
