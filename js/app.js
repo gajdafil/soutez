@@ -513,6 +513,7 @@
       });
     }
   }
+let isAppReady = false;
 
   async function fetchJsonChecked(url) {
     const res = await fetch(url);
@@ -537,10 +538,26 @@
   }
 
   async function bootstrap() {
-    const prefs = global.DGStorage.loadPreferences();
-    applyPreferences(prefs);
+    bindGlobalEvents();
+
+    const btnNew = document.getElementById('btn-new-campaign');
+    if (btnNew) {
+      btnNew.addEventListener(
+        'click',
+        function (e) {
+          if (!isAppReady) {
+            e.stopImmediatePropagation();
+            alert('Data simulace se ještě nenačetla nebo došlo k chybě při načítání souborů (zkontrolujte konzoli F12).');
+          }
+        },
+        true
+      );
+    }
 
     try {
+      const prefs = global.DGStorage.loadPreferences();
+      applyPreferences(prefs);
+
       const [chaptersJson, easyTasksJson, hardTasksJson, archiveJson, rubricsJson] = await Promise.all([
         fetchJsonChecked('data/chapters.json'),
         fetchJsonChecked('data/tasks_easy.json'),
@@ -548,6 +565,10 @@
         fetchJsonChecked('data/archive.json'),
         fetchJsonChecked('data/rubrics.json')
       ]);
+
+      if (!global.DGGameEngine || typeof global.DGGameEngine.init !== 'function') {
+        throw new Error('Modul DGGameEngine není načten. Zkontrolujte soubor js/game-engine.js.');
+      }
 
       global.DGArchive.init(
         archiveJson,
@@ -571,9 +592,9 @@
 
       global.DGArchive.bindEvents();
       global.DGGameEngine.bindEvents();
-      bindGlobalEvents();
       initSplitResizer();
 
+      isAppReady = true;
       refreshHomeScreen();
       showScreen('screen-home');
     } catch (err) {
@@ -582,8 +603,8 @@
         root.innerHTML = `
           <div style="max-width:720px;margin:3rem auto;padding:1.75rem;background:#ffffff;border:2px solid #dc2626;border-radius:8px;">
             <h1 style="margin-top:0;color:#991b1b;font-size:1.3rem;">Chyba při načítání datových souborů aplikace</h1>
-            <p>Aplikace <strong>DG COMP: Strážci vnitřního trhu</strong> načítá svůj právní a herní obsah ze složky <code>data/</code> prostřednictvím standardního rozhraní <code>fetch()</code>.</p>
-            <p>Pokud spouštíte aplikaci lokálně, otevřete ji prosím přes lokální webový server (např. VS Code Live Server nebo <code>python -m http.server</code>) nebo přes GitHub Pages, nikoli přímým otevřením souboru přes protokol <code>file://</code>.</p>
+            <p>Aplikace <strong>DG COMP: Strážci vnitřního trhu</strong> načítá svůj právní a herní obsah ze složky <code>data/</code> prostřednictvím rozhraní <code>fetch()</code>.</p>
+            <p>Otevřete ji prosím přes lokální webový server (např. VS Code Live Server nebo <code>python -m http.server</code>) nebo GitHub Pages, nikoli přímo přes <code>file://</code>.</p>
             <p style="font-family:monospace;font-size:0.85rem;color:#475569;">Technický detail: ${escapeHTML(err && err.message ? err.message : String(err))}</p>
           </div>
         `;
