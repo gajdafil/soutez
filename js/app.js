@@ -566,6 +566,27 @@
     );
   }
 
+  async function fetchArchiveWithFallback() {
+    const candidates = [
+      'data/archive-docs.json',
+      'data/archive.json',
+      'data/documents.json'
+    ];
+
+    for (let i = 0; i < candidates.length; i += 1) {
+      try {
+        const res = await fetch(candidates[i]);
+        if (res.ok) {
+          return await res.json();
+        }
+      } catch (e) {
+        // Pokračovat na další záložní název souboru
+      }
+    }
+
+    throw new Error('Nepodařilo se načíst archivní soubor data/archive-docs.json (HTTP 404).');
+  }
+
   async function bootstrap() {
     bindGlobalEvents();
 
@@ -581,7 +602,7 @@
         fetchJsonChecked('data/chapters.json'),
         fetchJsonChecked('data/tasks_easy.json'),
         fetchHardTasksWithFallback(),
-        fetchJsonChecked('data/archive.json'),
+        fetchArchiveWithFallback(),
         fetchJsonChecked('data/rubrics.json')
       ]);
 
@@ -624,7 +645,6 @@
           <div style="max-width:720px;margin:3rem auto;padding:1.75rem;background:#ffffff;border:2px solid #dc2626;border-radius:8px;">
             <h1 style="margin-top:0;color:#991b1b;font-size:1.3rem;">Chyba při načítání datových souborů aplikace</h1>
             <p>Aplikace <strong>DG COMP: Strážci vnitřního trhu</strong> načítá svůj právní a herní obsah ze složky <code>data/</code> prostřednictvím rozhraní <code>fetch()</code>.</p>
-            <p>Otevřete ji prosím přes lokální webový server (např. VS Code Live Server nebo <code>python -m http.server</code>) nebo GitHub Pages, nikoli přímo přes <code>file://</code>.</p>
             <p style="font-family:monospace;font-size:0.85rem;color:#475569;">Technický detail: ${escapeHTML(bootstrapErrorMessage)}</p>
           </div>
         `;
