@@ -343,8 +343,150 @@
           <div class="archive-tabs" role="tablist">
             <button type="button" class="archive-tab archive-tab--active" data-right-tab="archive" role="tab" aria-selected="true">
               Archiv DG COMP
-            </
-<!-- Skripty aplikace -->
+            </button>
+            <button type="button" class="archive-tab" data-right-tab="notes" role="tab" aria-selected="false">
+              Pracovní poznámky
+            </button>
+          </div>
+
+          <!-- Záložka Archiv -->
+          <div id="right-panel-archive" class="right-panel-body">
+            <div class="archive-toolbar">
+              <input
+                type="search"
+                id="archive-search-input"
+                class="text-input text-input--sm"
+                placeholder="Hledat článek SFEU, rozsudek, nařízení nebo klíčové slovo..."
+                aria-label="Vyhledávání v archivu DG COMP"
+              />
+              <div id="archive-category-filters" class="filter-pills"></div>
+            </div>
+
+            <div class="archive-split">
+              <div id="archive-doc-list" class="archive-doc-list" role="list"></div>
+              <article id="archive-doc-reader" class="archive-doc-reader" aria-live="polite">
+                <div class="empty-state">
+                  <p>Vyberte dokument ze seznamu vlevo pro zobrazení jeho plného znění, citace a právních závěrů.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Záložka Poznámky -->
+          <div id="right-panel-notes" class="right-panel-body hidden">
+            <div class="notes-box">
+              <label for="student-notes-textarea" class="form-label">
+                Vaše poznámky ke spisu (ukládají se automaticky v rámci aktivní kampaně)
+              </label>
+              <textarea
+                id="student-notes-textarea"
+                class="notes-textarea"
+                placeholder="Zaznamenejte si relevantní články SFEU, tržní podíly, výpočty HHI, judikaturu SDEU nebo důkazní odkazy..."
+              ></textarea>
+              <div id="notes-save-indicator" class="notes-status">Uloženo</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. ZÁVĚREČNÝ AKADEMICKÝ POSUDEK -->
+    <section id="screen-assessment" class="screen hidden" aria-labelledby="assessment-heading">
+      <div class="assessment-toolbar no-print">
+        <div class="assessment-toolbar__info">
+          <strong>Jednorázový závěrečný dokument:</strong> Po opuštění této obrazovky již nebude možné tento individuální posudek znovu otevřít.
+        </div>
+        <div class="assessment-toolbar__actions">
+          <button type="button" id="btn-print-assessment" class="btn btn--secondary">
+            Vytisknout / Uložit jako PDF
+          </button>
+          <button type="button" id="btn-close-assessment" class="btn btn--primary">
+            Uzavřít posudek a vrátit se na úvodní obrazovku
+          </button>
+        </div>
+      </div>
+
+      <article id="assessment-report-container" class="assessment-sheet"></article>
+    </section>
+  </div>
+
+  <!-- MODÁLNÍ OKNO: HISTORIE POKUSŮ -->
+  <div id="modal-history" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-history-title">
+    <div class="modal-dialog modal-dialog--wide">
+      <div class="modal-dialog__header">
+        <h2 id="modal-history-title">Historie dokončených pokusů</h2>
+        <button type="button" class="btn btn--ghost btn--sm" data-close-modal="modal-history" aria-label="Zavřít">✕</button>
+      </div>
+      <div class="modal-dialog__body">
+        <p class="modal-note">
+          Historie uchovává přehled dokončených pokusů v tomto prohlížeči. Detailní závěrečné posudky se z důvodu ochrany integrity hodnocení zpětně nearchivují.
+        </p>
+        <div id="history-list-container"></div>
+      </div>
+      <div class="modal-dialog__footer">
+        <button type="button" id="btn-clear-all-history" class="btn btn--danger btn--sm">
+          Smazat celou historii
+        </button>
+        <button type="button" class="btn btn--secondary btn--sm" data-close-modal="modal-history">
+          Zavřít
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODÁLNÍ OKNO: INSTITUCE EU A VZTAHY -->
+  <div id="modal-institutions" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-inst-title">
+    <div class="modal-dialog modal-dialog--wide">
+      <div class="modal-dialog__header">
+        <h2 id="modal-inst-title">Institucionální rámec soutěžního práva EU</h2>
+        <button type="button" class="btn btn--ghost btn--sm" data-close-modal="modal-institutions" aria-label="Zavřít">✕</button>
+      </div>
+      <div class="modal-dialog__body">
+        <div id="institutions-diagram-container"></div>
+      </div>
+      <div class="modal-dialog__footer">
+        <button type="button" class="btn btn--secondary btn--sm" data-close-modal="modal-institutions">
+          Zavřít
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODÁLNÍ OKNO: MAPA VNITŘNÍHO TRHU -->
+  <div id="modal-map" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-map-title">
+    <div class="modal-dialog modal-dialog--wide">
+      <div class="modal-dialog__header">
+        <h2 id="modal-map-title">Geografické a obchodní souvislosti případu na vnitřním trhu EU</h2>
+        <button type="button" class="btn btn--ghost btn--sm" data-close-modal="modal-map" aria-label="Zavřít">✕</button>
+      </div>
+      <div class="modal-dialog__body">
+        <div id="market-map-svg-container" class="svg-wrapper"></div>
+      </div>
+      <div class="modal-dialog__footer">
+        <button type="button" class="btn btn--secondary btn--sm" data-close-modal="modal-map">
+          Zavřít
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODÁLNÍ OKNO: POTVRZOVACÍ DIALOG -->
+  <div id="modal-confirm" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
+    <div class="modal-dialog">
+      <div class="modal-dialog__header">
+        <h2 id="modal-confirm-title">Potvrzení akce</h2>
+      </div>
+      <div class="modal-dialog__body">
+        <p id="modal-confirm-message">Opravdu chcete pokračovat?</p>
+      </div>
+      <div class="modal-dialog__footer">
+        <button type="button" id="btn-confirm-cancel" class="btn btn--secondary btn--sm">Zrušit</button>
+        <button type="button" id="btn-confirm-accept" class="btn btn--danger btn--sm">Potvrdit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skripty aplikace -->
   <script src="js/storage.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/visuals.js"></script>
