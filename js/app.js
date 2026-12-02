@@ -17,6 +17,8 @@
   let pendingStudentName = '';
   let pendingDifficulty = 'easy';
   let confirmCallback = null;
+  let isAppReady = false;
+  let bootstrapErrorMessage = '';
 
   function escapeHTML(str) {
     return String(str)
@@ -65,8 +67,17 @@
   }
 
   function askConfirmation(title, message, onConfirm) {
+    const modal = document.getElementById('modal-confirm');
     const titleEl = document.getElementById('modal-confirm-title');
     const msgEl = document.getElementById('modal-confirm-message');
+
+    if (!modal) {
+      if (global.confirm(message) && typeof onConfirm === 'function') {
+        onConfirm();
+      }
+      return;
+    }
+
     if (titleEl) titleEl.textContent = title;
     if (msgEl) msgEl.textContent = message;
     confirmCallback = onConfirm;
@@ -74,11 +85,14 @@
   }
 
   function applyPreferences(prefs) {
+    if (!prefs) return;
     document.documentElement.setAttribute('data-font-size', prefs.fontSize || 'normal');
-    global.DGAudio.setMuted(Boolean(prefs.muted));
+    if (global.DGAudio) {
+      global.DGAudio.setMuted(Boolean(prefs.muted));
+    }
 
     const btnAudio = document.getElementById('btn-toggle-audio');
-    if (btnAudio) {
+    if (btnAudio && global.DGAudio) {
       const isMuted = global.DGAudio.isMuted();
       btnAudio.textContent = isMuted ? 'Zvuk: VYP' : 'Zvuk: ZAP';
       btnAudio.setAttribute('aria-pressed', String(isMuted));
@@ -96,6 +110,8 @@
   }
 
   function refreshHomeScreen() {
+    if (!global.DGStorage) return;
+
     const active = global.DGStorage.loadActiveCampaign();
     const history = global.DGStorage.loadHistory();
     const lastRun = global.DGStorage.getLastRunSummary();
@@ -159,7 +175,7 @@
   function renderHistoryModal() {
     const container = document.getElementById('history-list-container');
     const btnClearAll = document.getElementById('btn-clear-all-history');
-    if (!container) return;
+    if (!container || !global.DGStorage) return;
 
     const history = global.DGStorage.loadHistory();
     if (btnClearAll) {
@@ -223,7 +239,9 @@
       const offsetX = clientX - rect.left;
       const pct = Math.min(70, Math.max(30, Math.round((offsetX / rect.width) * 1000) / 10));
       paneLeft.style.width = pct + '%';
-      global.DGStorage.savePreferences({ splitPercent: pct });
+      if (global.DGStorage) {
+        global.DGStorage.savePreferences({ splitPercent: pct });
+      }
     }
 
     resizer.addEventListener('mousedown', function (e) {
@@ -249,55 +267,66 @@
         e.preventDefault();
         const next = Math.max(30, currentPct - 2);
         paneLeft.style.width = next + '%';
-        global.DGStorage.savePreferences({ splitPercent: next });
+        if (global.DGStorage) global.DGStorage.savePreferences({ splitPercent: next });
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         const next = Math.min(70, currentPct + 2);
         paneLeft.style.width = next + '%';
-        global.DGStorage.savePreferences({ splitPercent: next });
+        if (global.DGStorage) global.DGStorage.savePreferences({ splitPercent: next });
       }
     });
   }
 
   function bindGlobalEvents() {
-    // 1. Úvodní obrazovka – Nová kampaň
     const btnNew = document.getElementById('btn-new-campaign');
     const nameInput = document.getElementById('input-student-name');
     const nameError = document.getElementById('name-validation-msg');
 
     if (btnNew) {
       btnNew.addEventListener('click', function () {
-        const rawName = nameInput ? nameInput.value.trim() : '';
-        if (!rawName) {
-          if (nameError) nameError.classList.remove('hidden');
-          if (nameInput) nameInput.focus();
-          return;
-        }
-        if (nameError) nameError.classList.add('hidden');
+        try {
+          if (!isAppReady) {
+            alert(
+              'Aplikace ještě nedokončila načítání dat.\n' +
+                (bootstrapErrorMessage ? 'Detail: ' + bootstrapErrorMessage : 'Zkuste prosím obnovit stránku (Ctrl+Shift+R).')
+            );
+            return;
+          }
 
-        const chosenDifficulty = getSelectedDifficultyFromUI();
+          const rawName = nameInput ? nameInput.value.trim() : '';
+          if (!rawName) {
+            if (nameError) nameError.classList.remove('hidden');
+            if (nameInput) nameInput.focus();
+            return;
+          }
+          if (nameError) nameError.classList.add('hidden');
 
-        const proceedToTutorial = function () {
-          pendingStudentName = rawName;
-          pendingDifficulty = chosenDifficulty;
-          const briefNameEl = document.getElementById('briefing-student-name');
-          if (briefNameEl) briefNameEl.textContent = rawName;
-          showScreen('screen-tutorial');
-        };
+          const chosenDifficulty = getSelectedDifficultyFromUI();
 
-        const existingActive = global.DGStorage.loadActiveCampaign();
-        if (existingActive && existingActive.status === 'in_progress') {
-          askConfirmation(
-            'Přepsat rozehranou kampaň?',
-            'V prohlížeči je uložena rozehraná kampaň řešitele „' +
-              existingActive.studentName +
-              '“ (Kapitola ' +
-              existingActive.currentChapter +
-              ' z 6). Zahájením nové kampaně bude tento rozehraný postup nenávratně smazán. Chcete pokračovat?',
-            proceedToTutorial
-          );
-        } else {
-          proceedToTutorial();
+          const proceedToTutorial = function () {
+            pendingStudentName = rawName;
+            pendingDifficulty = chosenDifficulty;
+            const briefNameEl = document.getElementById('briefing-student-name');
+            if (briefNameEl) briefNameEl.textContent = rawName;
+            showScreen('screen-tutorial');
+          };
+
+          const existingActive = global.DGStorage ? global.DGStorage.loadActiveCampaign() : null;
+          if (existingActive && existingActive.status === 'in_progress') {
+            askConfirmation(
+              'Přepsat rozehranou kampaň?',
+              'V prohlížeči je uložena rozehraná kampaň řešitele „' +
+                existingActive.studentName +
+                '“ (Kapitola ' +
+                existingActive.currentChapter +
+                ' z 6). Zahájením nové kampaně bude tento rozehraný postup nenávratně smazán. Chcete pokračovat?',
+              proceedToTutorial
+            );
+          } else {
+            proceedToTutorial();
+          }
+        } catch (err) {
+          alert('Chyba při zahájení kampaně: ' + (err && err.message ? err.message : String(err)));
         }
       });
     }
@@ -310,22 +339,24 @@
       });
     }
 
-    // 2. Úvodní obrazovka – Pokračovat v rozehrané kampani
     const btnContinue = document.getElementById('btn-continue-campaign');
     if (btnContinue) {
       btnContinue.addEventListener('click', function () {
-        const active = global.DGStorage.loadActiveCampaign();
-        if (!active || active.status !== 'in_progress') {
-          refreshHomeScreen();
-          return;
+        try {
+          const active = global.DGStorage.loadActiveCampaign();
+          if (!active || active.status !== 'in_progress') {
+            refreshHomeScreen();
+            return;
+          }
+          global.DGGameEngine.resumeCampaign(active);
+          showScreen('screen-workspace');
+          global.DGGameEngine.renderWorkspace();
+        } catch (err) {
+          alert('Chyba při obnovení kampaně: ' + (err && err.message ? err.message : String(err)));
         }
-        global.DGGameEngine.resumeCampaign(active);
-        showScreen('screen-workspace');
-        global.DGGameEngine.renderWorkspace();
       });
     }
 
-    // 3. Tutoriál -> Úvodní briefing -> Spuštění kampaně
     const btnTutorialNext = document.getElementById('btn-tutorial-next');
     if (btnTutorialNext) {
       btnTutorialNext.addEventListener('click', function () {
@@ -336,16 +367,19 @@
     const btnStartCampaign = document.getElementById('btn-start-campaign');
     if (btnStartCampaign) {
       btnStartCampaign.addEventListener('click', function () {
-        const finalName = pendingStudentName || (nameInput && nameInput.value.trim()) || 'Student EU';
-        const finalDifficulty = pendingDifficulty || getSelectedDifficultyFromUI();
-        global.DGGameEngine.startNewCampaign(finalName, finalDifficulty);
-        if (global.DGAudio) global.DGAudio.playUnlock();
-        showScreen('screen-workspace');
-        global.DGGameEngine.renderWorkspace();
+        try {
+          const finalName = pendingStudentName || (nameInput && nameInput.value.trim()) || 'Student EU';
+          const finalDifficulty = pendingDifficulty || getSelectedDifficultyFromUI();
+          global.DGGameEngine.startNewCampaign(finalName, finalDifficulty);
+          if (global.DGAudio) global.DGAudio.playUnlock();
+          showScreen('screen-workspace');
+          global.DGGameEngine.renderWorkspace();
+        } catch (err) {
+          alert('Chyba při spuštění Kapitoly 1: ' + (err && err.message ? err.message : String(err)));
+        }
       });
     }
 
-    // 4. Návrat z pracovní plochy na úvodní obrazovku s potvrzením
     const btnExitWorkspace = document.getElementById('btn-exit-workspace');
     if (btnExitWorkspace) {
       btnExitWorkspace.addEventListener('click', function () {
@@ -360,7 +394,6 @@
       });
     }
 
-    // 5. Ovládání velikosti písma a zvuku
     const btnFontDec = document.getElementById('btn-font-decrease');
     const btnFontReset = document.getElementById('btn-font-reset');
     const btnFontInc = document.getElementById('btn-font-increase');
@@ -393,7 +426,6 @@
       });
     }
 
-    // 6. Modální okna: Historie, Instituce EU, Mapa trhu
     const btnOpenHistory = document.getElementById('btn-open-history');
     if (btnOpenHistory) {
       btnOpenHistory.addEventListener('click', function () {
@@ -462,7 +494,6 @@
       });
     }
 
-    // Zavírání modálů
     document.addEventListener('click', function (e) {
       const closeTarget = e.target.closest('[data-close-modal]');
       if (closeTarget) {
@@ -491,7 +522,6 @@
       });
     }
 
-    // 7. Závěrečný akademický posudek – tisk a jednorázové uzavření
     const btnPrint = document.getElementById('btn-print-assessment');
     if (btnPrint) {
       btnPrint.addEventListener('click', function () {
@@ -513,7 +543,6 @@
       });
     }
   }
-let isAppReady = false;
 
   async function fetchJsonChecked(url) {
     const res = await fetch(url);
@@ -540,21 +569,11 @@ let isAppReady = false;
   async function bootstrap() {
     bindGlobalEvents();
 
-    const btnNew = document.getElementById('btn-new-campaign');
-    if (btnNew) {
-      btnNew.addEventListener(
-        'click',
-        function (e) {
-          if (!isAppReady) {
-            e.stopImmediatePropagation();
-            alert('Data simulace se ještě nenačetla nebo došlo k chybě při načítání souborů (zkontrolujte konzoli F12).');
-          }
-        },
-        true
-      );
-    }
-
     try {
+      if (!global.DGStorage) {
+        throw new Error('Modul DGStorage není načten (zkontrolujte js/storage.js).');
+      }
+
       const prefs = global.DGStorage.loadPreferences();
       applyPreferences(prefs);
 
@@ -567,7 +586,7 @@ let isAppReady = false;
       ]);
 
       if (!global.DGGameEngine || typeof global.DGGameEngine.init !== 'function') {
-        throw new Error('Modul DGGameEngine není načten. Zkontrolujte soubor js/game-engine.js.');
+        throw new Error('Modul DGGameEngine není načten (zkontrolujte js/game-engine.js).');
       }
 
       global.DGArchive.init(
@@ -598,6 +617,7 @@ let isAppReady = false;
       refreshHomeScreen();
       showScreen('screen-home');
     } catch (err) {
+      bootstrapErrorMessage = err && err.message ? err.message : String(err);
       const root = document.getElementById('app-root');
       if (root) {
         root.innerHTML = `
@@ -605,7 +625,7 @@ let isAppReady = false;
             <h1 style="margin-top:0;color:#991b1b;font-size:1.3rem;">Chyba při načítání datových souborů aplikace</h1>
             <p>Aplikace <strong>DG COMP: Strážci vnitřního trhu</strong> načítá svůj právní a herní obsah ze složky <code>data/</code> prostřednictvím rozhraní <code>fetch()</code>.</p>
             <p>Otevřete ji prosím přes lokální webový server (např. VS Code Live Server nebo <code>python -m http.server</code>) nebo GitHub Pages, nikoli přímo přes <code>file://</code>.</p>
-            <p style="font-family:monospace;font-size:0.85rem;color:#475569;">Technický detail: ${escapeHTML(err && err.message ? err.message : String(err))}</p>
+            <p style="font-family:monospace;font-size:0.85rem;color:#475569;">Technický detail: ${escapeHTML(bootstrapErrorMessage)}</p>
           </div>
         `;
       }
