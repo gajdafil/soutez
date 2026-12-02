@@ -74,7 +74,25 @@
           <p id="name-validation-msg" class="form-error hidden" role="alert">
             Před zahájením nové kampaně zadejte prosím své jméno a příjmení.
           </p>
+<div class="difficulty-selector" role="radiogroup" aria-label="Výběr obtížnosti simulace">
+  <p class="difficulty-selector__label"><strong>Zvolte úroveň obtížnosti spisu:</strong></p>
 
+  <label class="difficulty-option">
+    <input type="radio" name="campaign-difficulty" value="easy" checked />
+    <span class="difficulty-option__body">
+      <strong>Základní úroveň (podle přednášky)</strong>
+      <small>Ověřuje klíčové pojmy, prahové hodnoty, definice a základní pravidla soutěžního práva EU.</small>
+    </span>
+  </label>
+
+  <label class="difficulty-option">
+    <input type="radio" name="campaign-difficulty" value="hard" />
+    <span class="difficulty-option__body">
+      <strong>Rozšířená úroveň (pokročilá judikatura SDEU)</strong>
+      <small>Komplexní případová studie s judikaturou SDEU, procesními námitkami, LPP a ekonomickými testy.</small>
+    </span>
+  </label>
+</div>
           <div class="home-secondary-actions">
             <button type="button" id="btn-continue-campaign" class="btn btn--gold hidden">
               Pokračovat v rozehrané kampani
