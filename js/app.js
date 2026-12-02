@@ -1,7 +1,7 @@
 /**
  * DG COMP: Strážci vnitřního trhu
  * Hlavní aplikační kontroler: inicializace dat, přepínání obrazovek,
- * modální dialogy, split-pane resizer a uživatelská nastavení (čl. 8, 11, 12)
+ * volba obtížnosti, modální dialogy, split-pane resizer a uživatelská nastavení
  */
 (function (global) {
   'use strict';
@@ -15,6 +15,7 @@
   ];
 
   let pendingStudentName = '';
+  let pendingDifficulty = 'easy';
   let confirmCallback = null;
 
   function escapeHTML(str) {
@@ -89,6 +90,11 @@
     }
   }
 
+  function getSelectedDifficultyFromUI() {
+    const checked = document.querySelector('input[name="campaign-difficulty"]:checked');
+    return checked && checked.value === 'hard' ? 'hard' : 'easy';
+  }
+
   function refreshHomeScreen() {
     const active = global.DGStorage.loadActiveCampaign();
     const history = global.DGStorage.loadHistory();
@@ -97,11 +103,21 @@
     const btnContinue = document.getElementById('btn-continue-campaign');
     if (btnContinue) {
       if (active && active.status === 'in_progress') {
+        const diffLabel = active.difficulty === 'hard' ? 'Rozšířená úroveň' : 'Základní úroveň';
         btnContinue.classList.remove('hidden');
         btnContinue.textContent =
-          'Pokračovat v rozehrané kampani (Kapitola ' + active.currentChapter + ' z 6)';
+          'Pokračovat v rozehrané kampani (Kapitola ' + active.currentChapter + ' z 6 · ' + diffLabel + ')';
       } else {
         btnContinue.classList.add('hidden');
+      }
+    }
+
+    if (active && active.status === 'in_progress' && active.difficulty) {
+      const matchingRadio = document.querySelector(
+        'input[name="campaign-difficulty"][value="' + active.difficulty + '"]'
+      );
+      if (matchingRadio) {
+        matchingRadio.checked = true;
       }
     }
 
@@ -259,8 +275,11 @@
         }
         if (nameError) nameError.classList.add('hidden');
 
+        const chosenDifficulty = getSelectedDifficultyFromUI();
+
         const proceedToTutorial = function () {
           pendingStudentName = rawName;
+          pendingDifficulty = chosenDifficulty;
           const briefNameEl = document.getElementById('briefing-student-name');
           if (briefNameEl) briefNameEl.textContent = rawName;
           showScreen('screen-tutorial');
@@ -318,14 +337,15 @@
     if (btnStartCampaign) {
       btnStartCampaign.addEventListener('click', function () {
         const finalName = pendingStudentName || (nameInput && nameInput.value.trim()) || 'Student EU';
-        global.DGGameEngine.startNewCampaign(finalName);
+        const finalDifficulty = pendingDifficulty || getSelectedDifficultyFromUI();
+        global.DGGameEngine.startNewCampaign(finalName, finalDifficulty);
         if (global.DGAudio) global.DGAudio.playUnlock();
         showScreen('screen-workspace');
         global.DGGameEngine.renderWorkspace();
       });
     }
 
-    // 4. Návrat z pracovní plochy na úvodní obrazovku s potvrzením (čl. 8.3)
+    // 4. Návrat z pracovní plochy na úvodní obrazovku s potvrzením
     const btnExitWorkspace = document.getElementById('btn-exit-workspace');
     if (btnExitWorkspace) {
       btnExitWorkspace.addEventListener('click', function () {
@@ -471,7 +491,7 @@
       });
     }
 
-    // 7. Závěrečný akademický posudek – tisk a jednorázové uzavření (čl. 7.5–7.6)
+    // 7. Závěrečný akademický posudek – tisk a jednorázové uzavření
     const btnPrint = document.getElementById('btn-print-assessment');
     if (btnPrint) {
       btnPrint.addEventListener('click', function () {
@@ -494,40 +514,40 @@
     }
   }
 
+  async function fetchJsonChecked(url) {
+    const res = await fetch(url);
+    if (!res.ok) {
+      throw new Error('Nepodařilo se načíst datový soubor ' + url + ' (HTTP ' + res.status + ').');
+    }
+    return res.json();
+  }
+
+  async function fetchHardTasksWithFallback() {
+    const resHard = await fetch('data/tasks_hard.json');
+    if (resHard.ok) {
+      return resHard.json();
+    }
+    const resLegacy = await fetch('data/tasks.json');
+    if (resLegacy.ok) {
+      return resLegacy.json();
+    }
+    throw new Error(
+      'Nepodařilo se načíst soubor data/tasks_hard.json ani data/tasks.json (HTTP ' + resHard.status + ').'
+    );
+  }
+
   async function bootstrap() {
     const prefs = global.DGStorage.loadPreferences();
     applyPreferences(prefs);
 
     try {
-     const [easyData, hardData, docsData, rubricsData] = await Promise.all([
-  fetch('data/tasks_easy.json').then(r => r.json()),
-  fetch('data/tasks_hard.json').then(r => r.json()),
-  fetch('data/documents.json').then(r => r.json()),
-  fetch('data/rubrics.json').then(r => r.json())
-]);
-
-const taskSets = {
-  easy: easyData.tasks || [],
-  hard: hardData.tasks || []
-};
-
-      for (let i = 0; i < responses.length; i += 1) {
-        if (!responses[i].ok) {
-          throw new Error('Nepodařilo se načíst datový soubor (HTTP ' + responses[i].status + ').');
-        }
-      }
-
-      const loaded = await Promise.all([
-        responses[0].json(),
-        responses[1].json(),
-        responses[2].json(),
-        responses[3].json()
+      const [chaptersJson, easyTasksJson, hardTasksJson, archiveJson, rubricsJson] = await Promise.all([
+        fetchJsonChecked('data/chapters.json'),
+        fetchJsonChecked('data/tasks_easy.json'),
+        fetchHardTasksWithFallback(),
+        fetchJsonChecked('data/archive.json'),
+        fetchJsonChecked('data/rubrics.json')
       ]);
-
-      const chaptersJson = loaded[0];
-      const tasksJson = loaded[1];
-      const archiveJson = loaded[2];
-      const rubricsJson = loaded[3];
 
       global.DGArchive.init(
         archiveJson,
@@ -539,10 +559,15 @@ const taskSets = {
         }
       );
 
-      global.DGGameEngine.init(chaptersJson, tasksJson, rubricsJson, function (assessmentData) {
-        global.DGAssessment.renderAssessmentScreen(assessmentData);
-        showScreen('screen-assessment');
-      });
+      global.DGGameEngine.init(
+        chaptersJson,
+        { easy: easyTasksJson, hard: hardTasksJson },
+        rubricsJson,
+        function (assessmentData) {
+          global.DGAssessment.renderAssessmentScreen(assessmentData);
+          showScreen('screen-assessment');
+        }
+      );
 
       global.DGArchive.bindEvents();
       global.DGGameEngine.bindEvents();
