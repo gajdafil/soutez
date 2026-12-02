@@ -1,12 +1,13 @@
 /**
  * DG COMP: Strážci vnitřního trhu
  * Herní jádro: řízení kampaně, vyhodnocování úloh A/B/C a syntézy Kapitoly 6,
- * režim pouze pro čtení uzavřených kapitol, větvení důsledků a synchronizace archivu
+ * režim pouze pro čtení uzavřených kapitol, větvení důsledků, volba obtížnosti a synchronizace archivu
  */
 (function (global) {
   'use strict';
 
   let chaptersData = null;
+  let taskSets = { easy: { tasks: [] }, hard: { tasks: [] } };
   let tasksData = null;
   let rubricsData = null;
   let state = null;
@@ -25,9 +26,47 @@
       .replace(/"/g, '&quot;');
   }
 
-  function init(chaptersJson, tasksJson, rubricsJson, onCompletedFn) {
+  function normalizeTasksContainer(input) {
+    if (!input) return { tasks: [] };
+    if (Array.isArray(input)) return { tasks: input };
+    if (Array.isArray(input.tasks)) return input;
+    return { tasks: [] };
+  }
+
+  function applyDifficulty(difficulty) {
+    const mode = difficulty === 'hard' ? 'hard' : 'easy';
+    const candidate = taskSets[mode];
+
+    if (candidate && Array.isArray(candidate.tasks) && candidate.tasks.length > 0) {
+      tasksData = candidate;
+    } else if (taskSets.easy && Array.isArray(taskSets.easy.tasks) && taskSets.easy.tasks.length > 0) {
+      tasksData = taskSets.easy;
+    } else {
+      tasksData = taskSets.hard || { tasks: [] };
+    }
+
+    if (state) {
+      state.difficulty = mode;
+    }
+  }
+
+  function init(chaptersJson, tasksInput, rubricsJson, onCompletedFn) {
     chaptersData = chaptersJson || { chapters: [], institutions: [] };
-    tasksData = tasksJson || { tasks: [] };
+
+    if (tasksInput && (tasksInput.easy || tasksInput.hard)) {
+      taskSets = {
+        easy: normalizeTasksContainer(tasksInput.easy),
+        hard: normalizeTasksContainer(tasksInput.hard)
+      };
+    } else {
+      const single = normalizeTasksContainer(tasksInput);
+      taskSets = {
+        easy: single,
+        hard: single
+      };
+    }
+
+    applyDifficulty('easy');
     rubricsData = rubricsJson || {};
     onCampaignCompletedCallback = onCompletedFn || null;
   }
@@ -169,12 +208,16 @@
     return added;
   }
 
-  function startNewCampaign(studentName) {
+  function startNewCampaign(studentName, difficulty) {
+    const mode = difficulty === 'hard' ? 'hard' : 'easy';
+    applyDifficulty(mode);
+
     const ch1 = getChapterByNumber(1);
     const initialDocs = ch1 && Array.isArray(ch1.unlockDocs) ? ch1.unlockDocs.slice() : [];
     const initialInst = ch1 && Array.isArray(ch1.unlockInstitutions) ? ch1.unlockInstitutions.slice() : [];
 
     state = global.DGStorage.createNewCampaignState(studentName, initialDocs, initialInst);
+    state.difficulty = mode;
     state.notes = state.notes || '';
     state = global.DGStorage.saveActiveCampaign(state);
     draftSelections = {};
@@ -185,6 +228,10 @@
 
   function resumeCampaign(loadedState) {
     state = loadedState;
+    const savedMode = state && state.difficulty === 'hard' ? 'hard' : 'easy';
+    state.difficulty = savedMode;
+    applyDifficulty(savedMode);
+
     state.notes = typeof state.notes === 'string' ? state.notes : '';
     draftSelections = {};
     selectedTaskIdInChapter = null;
@@ -240,7 +287,8 @@
     const viewedChapter = getChapterByNumber(state.viewingChapter);
     const titleEl = document.getElementById('hud-case-title');
     if (titleEl && viewedChapter) {
-      titleEl.textContent = 'Kapitola ' + viewedChapter.number + ': ' + viewedChapter.shortTitle;
+      const diffTag = state.difficulty === 'hard' ? ' · Rozšířená' : ' · Základní';
+      titleEl.textContent = 'Kapitola ' + viewedChapter.number + ': ' + viewedChapter.shortTitle + diffTag;
     }
 
     const scoreEl = document.getElementById('hud-score');
@@ -529,7 +577,7 @@
               data-task-id="${escapeHTML(task.id)}"
               ${isLockedUI ? 'disabled' : ''}
             >
-              <option value="">— Vyberte důkazní kategorii —</option>
+              <option value="">— Vyberte kategorii —</option>
               ${optionsHTML}
             </select>
           </div>
@@ -961,7 +1009,7 @@
         return Boolean(answers[it.id]);
       });
       if (!allAnswered) {
-        alert('Zařaďte prosím všechny důkazní položky do příslušných kategorií před odevzdáním.');
+        alert('Zařaďte prosím všechny položky do příslušných kategorií před odevzdáním.');
         return;
       }
       state.taskRecords[task.id] = {
@@ -1064,6 +1112,7 @@
     global.DGStorage.appendHistoryEntry({
       runId: state.runId,
       studentName: state.studentName,
+      difficulty: state.difficulty || 'easy',
       completedAt: completedAtIso,
       totalPercent: assessmentData.profile.totalPercent,
       gradeLetter: assessmentData.profile.grade.letter,
