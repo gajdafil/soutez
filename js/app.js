@@ -499,12 +499,17 @@
     applyPreferences(prefs);
 
     try {
-      const responses = await Promise.all([
-        fetch('data/chapters.json'),
-        fetch('data/tasks.json'),
-        fetch('data/archive-docs.json'),
-        fetch('data/rubrics.json')
-      ]);
+     const [easyData, hardData, docsData, rubricsData] = await Promise.all([
+  fetch('data/tasks_easy.json').then(r => r.json()),
+  fetch('data/tasks_hard.json').then(r => r.json()),
+  fetch('data/documents.json').then(r => r.json()),
+  fetch('data/rubrics.json').then(r => r.json())
+]);
+
+const taskSets = {
+  easy: easyData.tasks || [],
+  hard: hardData.tasks || []
+};
 
       for (let i = 0; i < responses.length; i += 1) {
         if (!responses[i].ok) {
