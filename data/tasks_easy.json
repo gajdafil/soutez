@@ -1,0 +1,1119 @@
+{
+  "tasks": [
+    {
+      "id": "task_1_1",
+      "chapter": 1,
+      "code": "Úloha 1.1",
+      "title": "Základní pojmy: Pojem podniku a teritoriální působnost (princip účinku)",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Státem zřízená laboratoř ValdoMed Ústav (financovaná kombinací veřejných dotací a příjmů z poplatků) nabízí za úplatu laboratorní testy nemocnicím na trhu EU. Společně se zahraničním dodavatelem ze země mimo EU navíc uzavřela dohodu o cenách, jejíž dopady se projevují na vnitřním trhu EU. Jak tuto situaci posoudíte podle základních pojmů soutěžního práva EU?",
+      "competencyWeights": {
+        "comp_art101": 0.6,
+        "comp_proportionality_neutrality": 0.4
+      },
+      "citations": [
+        "Čl. 101 SFEU",
+        "Definice podniku v soutěžním právu EU",
+        "Princip účinku (teritoriální působnost)"
+      ],
+      "legalExplanation": "Podnikem v soutěžním právu EU je každá jednotka vykonávající hospodářskou činnost bez ohledu na její právní formu a způsob jejího financování. Podle principu účinku pak může být podle soutěžního práva EU postiženo i jednání učiněné v cizině (mimo EU), pokud se účinky tohoto jednání projeví na vnitřním trhu EU.",
+      "hints": [
+        "Připomeňte si definici pojmu PODNIK z úvodní prezentace: rozhoduje výkon hospodářské činnosti, nikoli právní forma ani způsob financování.",
+        "U teritoriální působnosti se uplatňuje tzv. princip účinku.",
+        "Pokud se účinky jednání ze zahraničí projeví na trhu EU, soutěžní právo EU se použije."
+      ],
+      "correctOptionId": "opt_b",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "ValdoMed Ústav není podnikem, protože byl zřízen státem, a dohodu uzavřenou v cizině nelze podle soutěžního práva EU nikdy postihnout.",
+          "feedback": "Nesprávně. Právní forma ani způsob financování nevylučují postavení podniku a díky principu účinku dopadá soutěžní právo EU i na jednání učiněná v cizině s účinky na trhu EU."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "ValdoMed Ústav je podnikem, protože vykonává hospodářskou činnost (bez ohledu na formu a způsob financování), a jednání ze zahraničí lze postihnout na základě principu účinku.",
+          "feedback": "Správně. Rozhodující je výkon hospodářské činnosti a skutečnost, že se účinky jednání projevují na trhu Evropské unie."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Podnikem může být výhradně soukromá obchodní společnost usilující o zisk, která má sídlo na území členského státu EU.",
+          "feedback": "Nesprávně. Pojem podniku v soutěžním právu EU nezávisí na právní formě ani na tom, zda má subjekt sídlo v EU, pokud jeho jednání má účinky na vnitřním trhu."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Soutěžní právo EU chrání pouze státní rozpočty členských států a na jednání jednotlivých podniků se nevztahuje.",
+          "feedback": "Nesprávně. Cílem soutěžního práva je ochrana funkční struktury trhu a efektivní soutěže – fungování jednotného vnitřního trhu mohou narušit nejen státy, ale i jednotliví podnikatelé."
+        }
+      ]
+    },
+    {
+      "id": "task_1_2",
+      "chapter": 1,
+      "code": "Úloha 1.2",
+      "title": "Relevantní trh (United Brands) a základní znaky kartelové dohody (čl. 101 odst. 1 SFEU)",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Dva nezávislí výrobci specializovaných laboratorních přístrojů ValdoLab a BorealMed uzavřeli smlouvu, v níž si rozdělili odběratele ve Valdorii a Borealii. Při posuzování případu je třeba nejprve vymezit relevantní trh a posoudit platnost této dohody podle čl. 101 odst. 1 SFEU. Jaký je správný právní závěr?",
+      "competencyWeights": {
+        "comp_art101": 0.7,
+        "comp_market_analysis": 0.3
+      },
+      "citations": [
+        "Čl. 101 odst. 1 SFEU",
+        "Případ United Brands (vymezení relevantního trhu)"
+      ],
+      "legalExplanation": "Relevantní trh je prostor, v němž dochází k realizaci soutěžního jednání, a vymezuje se z hlediska výrobkového a geografického (známý případ United Brands). Dohoda mezi podniky rozdělující trhy mezi členskými státy narušuje hospodářskou soutěž, ovlivňuje obchod mezi členskými státy a je podle čl. 101 odst. 1 SFEU zakázaná a neplatná přímo ze zákona (ex lege).",
+      "hints": [
+        "Relevantní trh má dvě základní dimenze: výrobkovou a geografickou (viz případ United Brands).",
+        "Dohody mezi podniky rozdělující trhy a ovlivňující obchod mezi členskými státy jsou zakázané podle čl. 101 odst. 1 SFEU.",
+        "Takové dohody jsou neplatné přímo ze zákona (neplatnost ex lege)."
+      ],
+      "correctOptionId": "opt_c",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Relevantní trh se vymezuje pouze podle sídla výrobce a dohoda o rozdělení trhů platí až do okamžiku, kdy ji zruší civilní soud.",
+          "feedback": "Nesprávně. Relevantní trh se vymezuje výrobkově i geograficky (případ United Brands) a zakázané dohody jsou neplatné přímo ze zákona (ex lege)."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Článek 101 odst. 1 SFEU zakazuje pouze dohody uzavřené mezi státními orgány, nikoli mezi soukromými podniky.",
+          "feedback": "Nesprávně. Čl. 101 odst. 1 SFEU dopadá právě na dohody mezi podniky, rozhodnutí sdružení podniků a jednání ve vzájemné shodě."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Relevantní trh se vymezuje z hlediska výrobkového a geografického (případ United Brands) a dohoda o rozdělení trhů mezi Valdorii a Borealií je podle čl. 101 odst. 1 SFEU zakázaná a neplatná ex lege.",
+          "feedback": "Správně. Přesně jste určil(a) složky relevantního trhu i následek porušení čl. 101 odst. 1 SFEU."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Dohoda je dovolená, protože čl. 101 SFEU se vztahuje pouze na spojování podniků (fúze), nikoli na rozdělení trhů.",
+          "feedback": "Nesprávně. Rozdělení trhů je typickou kartelovou praktikou podle čl. 101 SFEU; fúze upravuje nařízení č. 139/2004/ES."
+        }
+      ]
+    },
+    {
+      "id": "task_1_3",
+      "chapter": 1,
+      "code": "Úloha 1.3",
+      "title": "Orgány vykonávající soutěžní politiku EU: Evropská komise vs. národní soutěžní orgány",
+      "type": "type_c",
+      "maxPoints": 10,
+      "prompt": "Kartelová dohoda zasahuje obchod mezi třemi členskými státy (Valdorie, Borealia a Nordmark) a narušuje fungování jednotného vnitřního trhu EU. Kdo má v takovém případě vykonat soutěžní politiku EU a vést řízení?",
+      "competencyWeights": {
+        "comp_procedure_evidence": 0.7,
+        "comp_judicial_review": 0.3
+      },
+      "citations": [
+        "Čl. 101 SFEU",
+        "Nařízení Rady (ES) č. 1/2003"
+      ],
+      "legalExplanation": "Soutěžní politiku EU vykonává Evropská komise společně s národními soutěžními orgány (vedle práva EU existují i národní soutěžní práva pro čistě vnitrostátní dopady). Má-li však kartelová dohoda přeshraniční dopad na obchod mezi více členskými státy a jednotný vnitřní trh, vede řízení Evropská komise podle čl. 101 SFEU a nařízení č. 1/2003.",
+      "hints": [
+        "Soutěžní politiku EU vykonávají Evropská komise a národní soutěžní orgány.",
+        "U jednání zasahujícího více členských států a jednotný vnitřní trh EU je nejvhodnější jednotný postup Evropské komise podle nařízení č. 1/2003.",
+        "Čistě lokální případy bez dopadu na obchod mezi členskými státy řeší národní soutěžní orgány podle národního soutěžního práva."
+      ],
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Řízení převezme Evropská komise podle čl. 101 SFEU a nařízení č. 1/2003, protože kartel ovlivňuje obchod mezi více členskými státy a jednotný vnitřní trh.",
+          "scoreMultiplier": 1.0,
+          "branchFlag": "ch1_allocation",
+          "branchValue": "commission_lead",
+          "feedback": "Optimální postup. Evropská komise zajišťuje jednotnou ochranu efektivní soutěže na celém vnitřním trhu EU."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Ponechat případ pouze národnímu soutěžnímu orgánu jedné země, aby posoudil jen dopady na svém vnitrostátním trhu podle národního soutěžního práva.",
+          "scoreMultiplier": 0.6,
+          "branchFlag": "ch1_allocation",
+          "branchValue": "nca_referral",
+          "feedback": "Částečně možné, ale nevhodné u přeshraničního kartelu zasahujícího tři členské státy, kde je klíčové jednotné rozhodnutí Evropské komise."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Případ odložit, protože vedle unijního práva existují národní soutěžní práva a Evropská komise nemá v oblasti kartelů žádnou pravomoc.",
+          "scoreMultiplier": 0.0,
+          "branchFlag": "ch1_allocation",
+          "branchValue": "nca_referral",
+          "feedback": "Nesprávně. Evropská komise je hlavním orgánem vykonávajícím soutěžní politiku EU podle čl. 101 SFEU a nařízení č. 1/2003."
+        }
+      ]
+    },
+    {
+      "id": "task_2_1",
+      "chapter": 2,
+      "code": "Úloha 2.1",
+      "title": "Formy zakázaného kartelového jednání podle čl. 101 odst. 1 SFEU",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Nákladní dopravci TransRail Valdoria, NordExpress a BorealCargo sice nepodepsali žádnou písemnou smlouvu, ale po neformálním setkání svých ředitelů sladili svůj postup a všichni zavedli shodný 14,5% cenový příplatek. Dopravci tvrdí, že bez písemné smlouvy nemůže jít o zakázaný kartel. Jak tuto obhajobu posoudíte podle čl. 101 odst. 1 SFEU?",
+      "competencyWeights": {
+        "comp_art101": 0.6,
+        "comp_procedure_evidence": 0.4
+      },
+      "citations": [
+        "Čl. 101 odst. 1 SFEU (dohody, rozhodnutí sdružení podniků, jednání ve vzájemné shodě)"
+      ],
+      "legalExplanation": "Článek 101 odst. 1 SFEU zakazuje nejen formální dohody mezi podniky a rozhodnutí sdružení podniků, ale také tzv. jednání ve vzájemné shodě, kterým podniky vědomě nahrazují rizika hospodářské soutěže praktickou spoluprací (např. při přímém či nepřímém určování prodejních cen). Písemná smlouva tedy není nutná.",
+      "hints": [
+        "Vzpomeňte si na tři formy jednání, na které se vztahuje čl. 101 odst. 1 SFEU.",
+        "Jsou to: (1) dohody mezi podniky, (2) rozhodnutí sdružení podniků a (3) jednání ve vzájemné shodě.",
+        "Přímé či nepřímé určování prodejních cen je typickou kartelovou praktikou i bez písemné smlouvy."
+      ],
+      "correctOptionId": "opt_a",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Obrana neobstojí: čl. 101 odst. 1 SFEU zakazuje vedle dohod a rozhodnutí sdružení podniků také jednání ve vzájemné shodě, kterým soutěžitelé koordinují své prodejní ceny i bez písemné smlouvy.",
+          "feedback": "Správně. Jednání ve vzájemné shodě postihuje právě neformální koordinaci cenového chování mezi konkurenty."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Obrana je důvodná: bez písemné a podepsané smlouvy nejde o kartelovou dohodu ve smyslu čl. 101 odst. 1 SFEU.",
+          "feedback": "Nesprávně. Čl. 101 odst. 1 SFEU výslovně zahrnuje i neformální jednání ve vzájemné shodě."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Jednání spadá pod čl. 101 odst. 1 SFEU pouze tehdy, pokud je schválí profesní komora formou rozhodnutí sdružení podniků.",
+          "feedback": "Nesprávně. Rozhodnutí sdružení podniků je jen jednou ze tří zakázaných forem; jednotlivé podniky se dopouštějí porušení i samostatným jednáním ve vzájemné shodě."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Určování prodejních cen není kartelovou praktikou, pokud se týká pouze příplatku k základní ceně dopravy.",
+          "feedback": "Nesprávně. Zakázané je jakékoli přímé nebo nepřímé určování nákupních nebo prodejních cen anebo jiných obchodních podmínek."
+        }
+      ]
+    },
+    {
+      "id": "task_2_2",
+      "chapter": 2,
+      "code": "Úloha 2.2",
+      "title": "Vyšetřování kartelu Komisí (nařízení č. 1/2003) a důkazní materiál ve spisu",
+      "type": "type_b",
+      "maxPoints": 10,
+      "prompt": "Během kontroly v sídle společnosti TransRail Valdoria podle nařízení č. 1/2003 najdou inspektoři Komise interní e-mail zaměstnance firmy, v němž potvrzuje dohodu s konkurenty o cenách a rozdělení tras. Společnost žádá vyřazení tohoto e-mailu ze spisu s tvrzením, že jde o chráněnou komunikaci s advokátem. Jak rozhodnete?",
+      "competencyWeights": {
+        "comp_procedure_evidence": 0.7,
+        "comp_judicial_review": 0.3
+      },
+      "citations": [
+        "Nařízení Rady (ES) č. 1/2003",
+        "Čl. 101 odst. 1 SFEU"
+      ],
+      "legalExplanation": "V řízeních vedených Evropskou komisí podle nařízení č. 1/2003 je chráněna pouze důvěrná komunikace mezi podnikem a nezávislým externím advokátem. Interní e-maily zaměstnanců podniku takovou ochranu nepožívají a zůstávají důležitým důkazem ve spisu Komise.",
+      "hints": [
+        "Rozlišujte komunikaci s nezávislým externím advokátem od interních e-mailů zaměstnanců firmy.",
+        "Interní firemní komunikace není chráněna advokátní mlčenlivostí.",
+        "E-mail prokazující dohodu o cenách a rozdělení tras je klíčovým důkazem kartelu."
+      ],
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Námitku zamítnout a e-mail zařadit do vyšetřovacího spisu Komise, protože ochrana důvěrnosti se vztahuje jen na nezávislé externí advokáty, nikoli na interní e-maily zaměstnanců.",
+          "scoreMultiplier": 1.0,
+          "branchFlag": "ch2_lpp_decision",
+          "branchValue": "retained_inhouse_email",
+          "unlockDocs": ["EVID-05"],
+          "feedback": "Správné rozhodnutí. Interní e-mail zůstává ve spisu jako přímý důkaz kartelové koordinace."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "E-mail ze spisu vyřadit, protože Komise nesmí při vyšetřování kartelů používat žádné interní e-maily podniků.",
+          "scoreMultiplier": 0.2,
+          "branchFlag": "ch2_lpp_decision",
+          "branchValue": "excluded_inhouse_email",
+          "feedback": "Nesprávně. Nařízení č. 1/2003 opravňuje Komisi zajistit obchodní záznamy a interní korespondenci podniku."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "E-mail nezohlednit a věc odložit, protože důkazem kartelu může být jen notářsky ověřená smlouva.",
+          "scoreMultiplier": 0.5,
+          "branchFlag": "ch2_lpp_decision",
+          "branchValue": "excluded_inhouse_email",
+          "feedback": "Nesprávně. Kartelové dohody a jednání ve vzájemné shodě se běžně prokazují interními e-maily a zápisy."
+        }
+      ]
+    },
+    {
+      "id": "task_2_3",
+      "chapter": 2,
+      "code": "Úloha 2.3",
+      "title": "Vertikální dohody, pravidlo de minimis (10 % / 15 %) a tvrdé kartely",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Výrobce ValdoTrack a.s. (tržní podíl 12 %) uzavírá se svými odběrateli vertikální distribuční smlouvy, ve kterých jim pevně stanovuje minimální prodejní ceny a rozděluje mezi ně národní trhy. Firma se hájí tím, že spadá pod pravidlo de minimis, protože u vertikálních dohod je limit tržního podílu 15 %. Jak ujednání posoudíte?",
+      "competencyWeights": {
+        "comp_art101": 0.7,
+        "comp_proportionality_neutrality": 0.3
+      },
+      "citations": [
+        "Čl. 101 odst. 1 SFEU",
+        "Pravidlo de minimis (10 % horizontální / 15 % vertikální kartely)",
+        "Zákaz tvrdých kartelů"
+      ],
+      "legalExplanation": "Ačkoli se zákaz podle pravidla de minimis obecně nevztahuje na jednání se zanedbatelným dopadem na soutěž (tržní podíl do 10 % u horizontálních kartelů a do 15 % u vertikálních kartelů), tzv. „tvrdé kartely“ (jako je pevné určování prodejních cen a rozdělování trhů) jsou vždy zakázány bez ohledu na výši tržního podílu a jsou neplatné ex lege.",
+      "hints": [
+        "Jaké jsou hranice tržního podílu pro pravidlo de minimis? U horizontálních kartelů 10 %, u vertikálních 15 %.",
+        "Pozor ale na výjimku z prezentace: „tvrdé kartely“ jsou vždy zakázány!",
+        "Pevné určování prodejních cen a rozdělování trhů patří mezi zakázané tvrdé kartely."
+      ],
+      "correctOptionId": "opt_d",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Dohoda je zcela dovolená, protože u vertikálních kartelů stačí tržní podíl pod 15 % k povolení jakýchkoli cenových omezení.",
+          "feedback": "Nesprávně. Pravidlo de minimis se nevztahuje na tzv. tvrdé kartely (určování prodejních cen a rozdělování trhů), které jsou vždy zakázány."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Pravidlo de minimis se nepoužije jen proto, že pro vertikální dohody platí hranice 5 % tržního podílu.",
+          "feedback": "Nesprávně. Hranice pravidla de minimis činí 10 % pro horizontální kartely a 15 % pro vertikální kartely; důvodem zákazu je zde povaha tvrdého kartelu."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Vertikální dohody mezi dodavatelem a odběratelem pod čl. 101 SFEU vůbec nespadají, protože ten dopadá jen na konkurenty na stejné úrovni trhu.",
+          "feedback": "Nesprávně. Čl. 101 SFEU se vztahuje jak na horizontální, tak na vertikální kartely."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Pravidlo de minimis (15 % pro vertikální a 10 % pro horizontální kartely) se neuplatní, protože určování prodejních cen a rozdělování trhů představují tzv. tvrdé kartely, které jsou vždy zakázány a neplatné ex lege.",
+          "feedback": "Správně. Tvrdé kartely jsou zakázány vždy, bez ohledu na tržní podíl zúčastněných podniků."
+        }
+      ]
+    },
+    {
+      "id": "task_2_4",
+      "chapter": 2,
+      "code": "Úloha 2.4",
+      "title": "Výjimky ze zákazu kartelových dohod (blokové výjimky, de minimis a výjimky ex lege)",
+      "type": "type_c",
+      "maxPoints": 10,
+      "prompt": "Účastníci cenového kartelu v nákladní dopravě žádají, aby jejich dohoda o zvýšení cen o 14,5 % byla povolena na základě individuální výjimky (výjimky ex lege) podle čl. 101 odst. 3 SFEU. Dohoda však nepřináší žádný technologický pokrok ani přiměřený podíl spotřebitelů na výhodách. Jak o této žádosti rozhodnete?",
+      "competencyWeights": {
+        "comp_procedure_evidence": 0.6,
+        "comp_proportionality_neutrality": 0.4
+      },
+      "citations": [
+        "Čl. 101 odst. 3 SFEU (výjimky ex lege / individuální výjimky)",
+        "Blokové výjimky a pravidlo de minimis"
+      ],
+      "legalExplanation": "Výjimky ex lege (individuální výjimky) povolují pouze dohody, které přispívají ke zlepšení technologií nebo hospodářskému rozvoji, vyhrazují spotřebiteli přiměřený podíl na těchto výhodách a nevylučují hospodářskou soutěž na relevantním trhu. Cenový kartel tyto podmínky nesplňuje a jako tvrdý kartel je vždy zakázán.",
+      "hints": [
+        "Připomeňte si podmínky výjimky ex lege ze slajdu 6: zlepšení technologií/hospodářský rozvoj, přiměřený podíl spotřebitele na výhodách a nevyloučení soutěže na relevantním trhu.",
+        "Tvrdé cenové kartely jsou vždy zakázány a nesplňují podmínky výjimky.",
+        "Žádost je proto nutné zamítnout."
+      ],
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Žádost o výjimku zamítnout: dohoda je zakázaným tvrdým kartelem a navíc nesplňuje podmínky výjimky ex lege (nepřináší zlepšení technologií ani přiměřený podíl spotřebitelů na výhodách).",
+          "scoreMultiplier": 1.0,
+          "feedback": "Optimální rozhodnutí. Přesně jste aplikoval(a) podmínky výjimek ze zákazu kartelových dohod."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Výjimku udělit pod podmínkou, že dopravci omezí cenovou dohodu pouze na území jednoho členského státu.",
+          "scoreMultiplier": 0.2,
+          "feedback": "Nesprávně. Bez splnění podmínek zlepšení technologií a přiměřeného podílu spotřebitelů na výhodách nelze výjimku udělit."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Dohodu automaticky schválit na základě blokové výjimky Komise pro distribuci a servis automobilů.",
+          "scoreMultiplier": 0.0,
+          "feedback": "Nesprávně. Bloková výjimka pro distribuci a servis aut se nevztahuje na cenový kartel v nákladní dopravě."
+        }
+      ]
+    },
+    {
+      "id": "task_3_1",
+      "chapter": 3,
+      "code": "Úloha 3.1",
+      "title": "Pojem a kvantifikace dominantního postavení (čl. 102 SFEU, United Brands / La Roche)",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Společnost ValdoCloud SE drží 68 % relevantního trhu cloudových služeb v EU. Tvrdí, že není v dominantním postavení, protože nemá 100% monopol a samotný článek 102 SFEU žádnou definici dominantního postavení neobsahuje. Jak toto tvrzení posoudíte?",
+      "competencyWeights": {
+        "comp_market_analysis": 0.5,
+        "comp_art102": 0.5
+      },
+      "citations": [
+        "Čl. 102 SFEU",
+        "Judikatura ESD: případy La Roche a United Brands"
+      ],
+      "legalExplanation": "Definice dominantního postavení v SFEU sice chybí, ale Soudní dvůr (případy La Roche či United Brands) jej definoval jako takové postavení ekonomické síly podniku, které mu umožňuje chovat se ve značném rozsahu nezávisle na jeho konkurentech, zákaznících a nakonec i spotřebitelích a tím bránit efektivní soutěži. Pomůckou pro kvantifikaci je tržní podíl: pod 25 % zpravidla OK, 25–40 % při dalších okolnostech, nad 40 % zpravidla dominantní postavení a nad 75 % dominantní postavení.",
+      "hints": [
+        "V SFEU definice dominantního postavení skutečně chybí – vymezil ji až Soudní dvůr v případech La Roche a United Brands.",
+        "Připomeňte si orientační tabulku tržních podílů ze slajdu 7: < 25 % zpravidla OK, 25–40 % s dalšími okolnostmi, > 40 % zpravidla DP, > 75 % DP.",
+        "Podíl 68 % přesahuje hranici 40 %, a proto zpravidla zakládá dominantní postavení."
+      ],
+      "correctOptionId": "opt_b",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "ValdoCloud SE má pravdu: dokud podnik nedosáhne podílu alespoň 75 %, nemůže být nikdy v dominantním postavení.",
+          "feedback": "Nesprávně. Podíl nad 75 % znamená jisté dominantní postavení, ale již podíl nad 40 % zpravidla zakládá dominantní postavení (a 25–40 % při dalších okolnostech)."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Ačkoli definice v SFEU chybí, podle judikatury ESD (La Roche, United Brands) jde o ekonomickou sílu umožňující chovat se ve značném rozsahu nezávisle na konkurentech, zákaznících i spotřebitelích; podíl 68 % (> 40 %) zpravidla zakládá dominantní postavení.",
+          "feedback": "Správně. Přesně jste uplatnil(a) definici ESD i orientační hranice tržního podílu."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Dominantní postavení je přímo v čl. 102 SFEU definováno jako jakýkoli tržní podíl nad 25 %.",
+          "feedback": "Nesprávně. Definice v SFEU chybí a podíl 25–40 % odůvodňuje dominantní postavení jen tehdy, jsou-li dány další okolnosti."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Protože definice v SFEU chybí, nelze článek 102 SFEU v praxi vůbec použít.",
+          "feedback": "Nesprávně. Pojem dominantního postavení vyjasnila ustálená judikatura Soudního dvora (La Roche, United Brands)."
+        }
+      ]
+    },
+    {
+      "id": "task_3_2",
+      "chapter": 3,
+      "code": "Úloha 3.2",
+      "title": "Formy zneužití dominantního postavení podle čl. 102 SFEU",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Dominantní společnost ValdoCloud SE (68 % trhu) podmiňuje uzavření smlouvy na cloudové úložiště tím, že zákazník musí povinně odebrat i další nesouvisející software, a současně uplatňuje rozdílné podmínky vůči srovnatelným obchodním partnerům v různých členských státech. Jak toto jednání posoudíte podle čl. 102 SFEU?",
+      "competencyWeights": {
+        "comp_market_analysis": 0.4,
+        "comp_art102": 0.6
+      },
+      "citations": [
+        "Čl. 102 SFEU (formy zneužití dominantního postavení)"
+      ],
+      "legalExplanation": "Skutková podstata zneužití dominantního postavení vyžaduje tři prvky: existenci dominantního postavení na relevantním trhu, jeho zneužití a „unijní“ rozměr zneužití (vliv na obchod mezi členskými státy). Mezi typické formy zneužití patří podmiňování uzavření smluv tím, že druhá strana přijme další plnění, a uplatňování rozdílných podmínek vůči obchodním partnerům.",
+      "hints": [
+        "Zkontrolujte tři prvky skutkové podstaty zneužití dominantního postavení: (1) existence DP na relevantním trhu, (2) zneužití DP, (3) „unijní“ rozměr zneužití.",
+        "Připomeňte si čtyři formy zneužití ze slajdu 8: nepřiměřené ceny/podmínky, omezování výroby/odbytu, rozdílné podmínky vůči obchodním partnerům a podmiňování smluv přijetím dalšího plnění.",
+        "Jednání naplňuje obě poslední formy zneužití a má přeshraniční dopad."
+      ],
+      "correctOptionId": "opt_a",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Jde o zakázané zneužití dominantního postavení podle čl. 102 SFEU: jsou naplněny všechny prvky skutkové podstaty (existence DP, jeho zneužití vázáním dalšího plnění i rozdílnými podmínkami vůči partnerům a unijní rozměr).",
+          "feedback": "Správně. Všechny tři prvky skutkové podstaty i konkrétní formy zneužití podle čl. 102 SFEU jsou naplněny."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Nejde o zneužití dominantního postavení, protože čl. 102 SFEU zakazuje pouze nepřiměřeně vysoké ceny, nikoli vázání dalšího plnění.",
+          "feedback": "Nesprávně. Mezi formy zneužití podle čl. 102 SFEU patří i podmiňování uzavření smluv přijetím dalšího plnění a uplatňování rozdílných podmínek vůči obchodním partnerům."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Jednání je dovolené, protože dominantní podnik má právo libovolně zvýhodňovat některé obchodní partnery na úkor jiných.",
+          "feedback": "Nesprávně. Uplatňování rozdílných podmínek vůči obchodním partnerům je výslovně zakázanou formou zneužití dominantního postavení."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Podmiňování smlouvy dalším plněním se posuzuje výlučně podle nařízení o regulaci fúzí č. 139/2004/ES.",
+          "feedback": "Nesprávně. Nařízení č. 139/2004/ES upravuje spojování podniků (fúze), nikoli jednostranné zneužití dominantního postavení."
+        }
+      ]
+    },
+    {
+      "id": "task_3_3",
+      "chapter": 3,
+      "code": "Úloha 3.3",
+      "title": "Existence dominantního postavení vs. jeho zneužití (čl. 102 SFEU)",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Konkurent BorealHost s.r.o. žádá Evropskou komisi, aby pokutovala společnost ValdoCloud SE jen za to, že díky svým inovacím získala 68% podíl na relevantním trhu, přestože v této oblasti nevynucuje nepřiměřené ceny, neomezuje odbyt ani neklade nerovné podmínky. Jak tento požadavek posoudíte?",
+      "competencyWeights": {
+        "comp_art102": 0.5,
+        "comp_proportionality_neutrality": 0.5
+      },
+      "citations": [
+        "Čl. 102 SFEU (prvky skutkové podstaty zneužití dominantního postavení)"
+      ],
+      "legalExplanation": "Článek 102 SFEU nezakazuje samotnou existenci dominantního postavení (ani vysoký tržní podíl dosažený výkonem a inovacemi), nýbrž až zneužití tohoto dominantního postavení s unijním rozměrem. Bez naplnění znaku zneužití nelze podnik sankcionovat.",
+      "hints": [
+        "Zopakujte si prvky skutkové podstaty podle čl. 102 SFEU: (1) existence DP na relevantním trhu, (2) zneužití DP, (3) „unijní“ rozměr zneužití.",
+        "Chybí-li prvek zneužití (nepřiměřené ceny, omezování výroby/odbytu, rozdílné podmínky či vázání plnění), není jednání podle čl. 102 SFEU zakázané.",
+        "Samotné dominantní postavení zakázané není."
+      ],
+      "correctOptionId": "opt_c",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Požadavku je nutné vyhovět, protože každé překročení tržního podílu 40 % je automaticky zakázáno jako zneužití dominantního postavení.",
+          "feedback": "Nesprávně. Podíl nad 40 % pouze indikuje existenci dominantního postavení; samotné dominantní postavení však zakázané není."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Požadavek je důvodný, protože soutěžní právo EU chrání jednotlivé menší konkurenty před jakýmkoli růstem velkého podniku.",
+          "feedback": "Nesprávně. Cílem soutěžního práva je ochrana funkční struktury trhu a efektivní soutěže, nikoli ochrana méně úspěšných konkurentů před poctivou soutěží."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Požadavek je nutné zamítnout: čl. 102 SFEU nezakazuje samotnou existenci dominantního postavení, ale až jeho zneužití (např. nepřiměřené ceny, omezování odbytu, nerovné podmínky či vázání dalších plnění).",
+          "feedback": "Správně. Bez zneužití dominantního postavení není skutková podstata čl. 102 SFEU naplněna."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Vysoký tržní podíl musí být řešen podle pravidel o státních podporách (čl. 107 SFEU), i když podnik nedostal žádné veřejné prostředky.",
+          "feedback": "Nesprávně. Státní podpory se týkají pomoci z veřejných zdrojů poskytované členským státem."
+        }
+      ]
+    },
+    {
+      "id": "task_3_4",
+      "chapter": 3,
+      "code": "Úloha 3.4",
+      "title": "Postup Komise při zneužití dominantního postavení (čl. 102 SFEU a nařízení č. 1/2003)",
+      "type": "type_c",
+      "maxPoints": 10,
+      "prompt": "Na základě zjištění z Úloh 3.1 až 3.3 navrhněte rozhodnutí Evropské komise podle čl. 102 SFEU a nařízení (ES) č. 1/2003 ve věci ValdoCloud SE.",
+      "competencyWeights": {
+        "comp_judicial_review": 0.5,
+        "comp_proportionality_neutrality": 0.5
+      },
+      "citations": [
+        "Čl. 102 SFEU",
+        "Nařízení Rady (ES) č. 1/2003"
+      ],
+      "legalExplanation": "Komise podle čl. 102 SFEU a nařízení č. 1/2003 zakáže pouze prokázané zneužívající praktiky (podmiňování smluv dalším plněním a uplatňování rozdílných podmínek vůči obchodním partnerům) a uloží za ně sankci, avšak nepostihuje samotné držení dominantního postavení.",
+      "hints": [
+        "Oddělte zakázané formy zneužití (vázání dalšího plnění a rozdílné podmínky) od dovolené existence dominantního postavení.",
+        "Právním základem postihu zneužití dominantního postavení je čl. 102 SFEU + nařízení č. 1/2003.",
+        "Rozhodnutí musí postihnout jen skutečné zneužití."
+      ],
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Konstatovat porušení čl. 102 SFEU spočívající v podmiňování smluv dalším plněním a uplatňování rozdílných podmínek vůči obchodním partnerům, nařídit jejich ukončení a uložit pokutu podle nařízení č. 1/2003, ale nepostihovat samotné držení 68% podílu.",
+          "scoreMultiplier": 1.0,
+          "branchFlag": "ch3_remedy_choice",
+          "branchValue": "targeted_cease_fine",
+          "feedback": "Optimální rozhodnutí. Přesně rozlišuje zakázané zneužití od dovolené existence dominantního postavení."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Zakázat společnosti ValdoCloud SE samotné držení tržního podílu nad 40 % a nařídit jí povinné rozdělení podniku i tam, kde ke zneužití nedošlo.",
+          "scoreMultiplier": 0.3,
+          "branchFlag": "ch3_remedy_choice",
+          "branchValue": "overbroad_access",
+          "feedback": "Nesprávný postup. Samotná existence dominantního postavení není podle čl. 102 SFEU zakázána."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Řízení zastavit s tím, že článek 102 SFEU neobsahuje definici dominantního postavení, a proto je nepoužitelný.",
+          "scoreMultiplier": 0.0,
+          "branchFlag": "ch3_remedy_choice",
+          "branchValue": "overbroad_access",
+          "feedback": "Nesprávný závěr. Judikatura ESD (La Roche, United Brands) pojem dominantního postavení vymezila a čl. 102 SFEU se plně aplikuje."
+        }
+      ]
+    },
+    {
+      "id": "task_4_1",
+      "chapter": 4,
+      "code": "Úloha 4.1",
+      "title": "Regulace fúzí: Komunitární dimenze podle nařízení č. 139/2004/ES (1. sada kritérií)",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Ověřte, zda má akvizice společnosti HelionGrid Renewables a.s. (celosvětový obrat 640 mil. EUR; obrat v EU 610 mil. EUR, z toho 61 % ve Valdorii, 24 % v Nordmarku, 15 % v Borealii) společností NordWind Energy ASA (celosvětový obrat 4 650 mil. EUR; obrat v EU 3 820 mil. EUR, z toho 52 % v Nordmarku, 28 % ve Valdorii, 20 % jinde v EU) komunitární dimenzi podle nařízení č. 139/2004/ES.",
+      "competencyWeights": {
+        "comp_mergers": 0.8,
+        "comp_procedure_evidence": 0.2
+      },
+      "citations": [
+        "Nařízení Rady (ES) č. 139/2004 (komunitární dimenze – 1. sada kritérií)"
+      ],
+      "legalExplanation": "Právní úprava fúzí v SFEU chybí a jejím základem je nařízení č. 139/2004/ES. Podle první sady kritérií má koncentrace komunitární dimenzi, pokud: (1) celosvětový obrat všech podniků přesahuje 5 mld. EUR (zde 4 650 + 640 = 5 290 mil. EUR > 5 000 mil. EUR), (2) alespoň 2 podniky mají obrat v EU nad 250 mil. EUR (3 820 a 610 mil. EUR) a (3) ani jeden z nich nedosahuje více než 2/3 (66,67 %) svého obratu jen v jednom členském státě. Koncentrace tak podléhá povinné notifikaci a povolení Komisí.",
+      "hints": [
+        "Sečtěte celosvětový obrat obou podniků (4 650 + 640 mil. EUR) a porovnejte s hranicí 5 mld. EUR.",
+        "Zkontrolujte, zda alespoň 2 podniky mají obrat v EU nad 250 mil. EUR.",
+        "Ověřte, zda žádný z podniků nedosahuje více než 2/3 (66,67 %) svého unijního obratu v jediném členském státě."
+      ],
+      "correctOptionId": "opt_b",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Transakce nemá komunitární dimenzi, protože nabývaný podnik HelionGrid nedosahuje sám o sobě celosvětového obratu 5 mld. EUR.",
+          "feedback": "Nesprávně. Hranice 5 mld. EUR se posuzuje za celosvětový obrat všech spojujících se podniků dohromady (5 290 mil. EUR)."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Ano, transakce má komunitární dimenzi podle nařízení č. 139/2004/ES (celosvětový obrat všech podniků > 5 mld. EUR, obrat 2 podniků v EU > 250 mil. EUR, žádný nedosahuje > 2/3 v 1 státě) a vyžaduje notifikaci a povolení Komise.",
+          "feedback": "Správně. Všechna tři kritéria komunitární dimenze jsou splněna a notifikace Komisi je nutná."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Transakce nemá komunitární dimenzi, protože HelionGrid dosahuje 61 % svého obratu v EU v jednom členském státě (Valdorii).",
+          "feedback": "Nesprávně. Hranice 2/3 odpovídá 66,67 %, takže 61 % tuto výjimku nenaplňuje."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Fúze se vůbec neoznamují Komisi, protože regulace fúzí je upravena přímo v SFEU bez nutnosti povolení.",
+          "feedback": "Nesprávně. Právní úprava fúzí v SFEU chybí, vychází z nařízení č. 139/2004/ES a notifikace Komisi je nutná."
+        }
+      ]
+    },
+    {
+      "id": "task_4_2",
+      "chapter": 4,
+      "code": "Úloha 4.2",
+      "title": "Formy koncentrace a alternativní kritéria komunitární dimenze (nařízení č. 139/2004/ES)",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Energetické společnosti NordWind a HelionGrid zakládají společný podnik (joint venture). Jejich celkový celosvětový obrat činí 2 800 mil. EUR, ve třech členských státech přesahuje jejich společný obrat 100 mil. EUR a každý z nich tam má obrat nad 25 mil. EUR, obrat každého z nich v EU přesahuje 100 mil. EUR a žádný z nich nedosahuje více než 2/3 svého obratu jen v jednom členském státě. Jak transakci posoudíte?",
+      "competencyWeights": {
+        "comp_mergers": 0.6,
+        "comp_market_analysis": 0.4
+      },
+      "citations": [
+        "Nařízení Rady (ES) č. 139/2004 (formy koncentrace a 2. sada kritérií komunitární dimenze)"
+      ],
+      "legalExplanation": "Za koncentraci podle nařízení č. 139/2004/ES se považuje splynutí dvou nebo několika dříve samostatných podniků, zisk přímé kontroly či vlivu v jiném podniku i založení společného podniku (joint venture). Transakce zároveň splňuje druhou (alternativní) sadu obratových prahů komunitární dimenze (celosvětový obrat > 2 500 mil. EUR, ve 3 státech celkem > 100 mil. EUR a min. 25 mil. EUR na podnik, v EU min. 100 mil. EUR pro min. 2 podniky a méně než 2/3 v 1 státě), takže podléhá notifikaci Komisi.",
+      "hints": [
+        "Připomeňte si tři formy koncentrace ze slajdu 9: splynutí, zisk přímé kontroly či vlivu v jiném podniku a založení joint venture.",
+        "Porovnejte čísla v zadání s druhou sadou kritérií komunitární dimenze: celosvětový obrat > 2 500 mil. EUR, ve 3 státech > 100 mil. EUR a min. 25 mil. EUR, v EU min. 100 mil. EUR u min. 2 podniků, ne > 2/3 v 1 státě.",
+        "Všechny podmínky jsou splněny, takže je nutná notifikace Komisi."
+      ],
+      "correctOptionId": "opt_a",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Založení joint venture je koncentrací podle nařízení č. 139/2004/ES, splňuje alternativní kritéria komunitární dimenze (celosvětový obrat > 2 500 mil. EUR atd.) a vyžaduje notifikaci a povolení Komise.",
+          "feedback": "Správně. Založení joint venture spadá pod regulaci fúzí a splňuje druhou sadu prahů komunitární dimenze."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Založení joint venture není koncentrací – regulace fúzí dopadá výhradně na úplné splynutí dvou podniků do jedné právnické osoby.",
+          "feedback": "Nesprávně. Koncentrací je splynutí, zisk přímé kontroly či vlivu v jiném podniku i založení joint venture."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Transakce nesplňuje komunitární dimenzi, protože celosvětový obrat podniků nepřesahuje 5 mld. EUR.",
+          "feedback": "Nesprávně. Vedle hranice 5 mld. EUR existuje v nařízení č. 139/2004/ES i druhá sada kritérií se spodní hranicí celosvětového obratu 2 500 mil. EUR."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Notifikace Komisi je dobrovolná a podniky mohou joint venture spustit i bez souhlasu Komise.",
+          "feedback": "Nesprávně. U koncentrací s komunitární dimenzí je notifikace a povolení Komisí povinné."
+        }
+      ]
+    },
+    {
+      "id": "task_4_3",
+      "chapter": 4,
+      "code": "Úloha 4.3",
+      "title": "Rozhodování Komise o fúzi narušující soutěž (nařízení č. 139/2004/ES)",
+      "type": "type_c",
+      "maxPoints": 10,
+      "prompt": "Spojením společností NordWind a HelionGrid by na trhu vznikl subjekt s 61% tržním podílem, což by vytvořilo dominantní postavení a narušilo efektivní soutěž na trhu. Jak má Evropská komise v povolovacím řízení podle nařízení č. 139/2004/ES postupovat?",
+      "competencyWeights": {
+        "comp_mergers": 0.6,
+        "comp_proportionality_neutrality": 0.4
+      },
+      "citations": [
+        "Nařízení Rady (ES) č. 139/2004",
+        "Cíl soutěžního práva: ochrana funkční struktury trhu a efektivní soutěže"
+      ],
+      "legalExplanation": "Účelem regulace fúzí podle nařízení č. 139/2004/ES je zabránit fúzím narušujícím efektivní soutěž a funkční strukturu trhu. Komise proto nemůže fúzi vytvářející 61% podíl schválit bez podmínek, ale může její povolení podmínit prodejem části překrývajících se kapacit konkurentovi, aby zůstala zachována efektivní soutěž.",
+      "hints": [
+        "Cílem soutěžního práva je ochrana funkční struktury trhu a efektivní soutěže na něm.",
+        "Fúzi narušující soutěž nesmí Komise povolit bez odstranění soutěžního problému.",
+        "Odprodej části překrývajících se kapacit zachová funkční strukturu trhu."
+      ],
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Podmínit povolení fúze prodejem části překrývajících se výrobních kapacit nezávislému konkurentovi, aby byla zachována funkční struktura trhu a efektivní soutěž.",
+          "scoreMultiplier": 1.0,
+          "branchFlag": "ch4_merger_outcome",
+          "branchValue": "structural_divestiture",
+          "feedback": "Optimální rozhodnutí. Zachovává funkční strukturu trhu a brání narušení efektivní soutěže."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Fúzi povolit bez jakýchkoli podmínek pouze na základě obecného slibu, že nová společnost nebude zvyšovat ceny.",
+          "scoreMultiplier": 0.4,
+          "branchFlag": "ch4_merger_outcome",
+          "branchValue": "behavioral_only",
+          "feedback": "Nevhodný postup. Samotný slib nechrání funkční strukturu trhu při vzniku 61% tržního podílu."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Oznámení odmítnout s tím, že Komise fúze nepovoluje a podniky se mohou spojit bez omezení.",
+          "scoreMultiplier": 0.0,
+          "branchFlag": "ch4_merger_outcome",
+          "branchValue": "behavioral_only",
+          "feedback": "Nesprávně. Nařízení č. 139/2004/ES vyžaduje povolení Komisí a brání fúzím narušujícím soutěž."
+        }
+      ]
+    },
+    {
+      "id": "task_5_1",
+      "chapter": 5,
+      "code": "Úloha 5.1",
+      "title": "Znaky státní podpory (čl. 107 SFEU) a rozlišení slučitelných podpor",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Posuďte tři opatření státu: (1) přímá finanční dotace 18,5 mil. EUR z veřejných zdrojů pro jednoho ocelářského vývozce ValdoSteel, která mu dává neoprávněnou výhodu oproti konkurentům v EU, (2) drobná bagatelní podpora malého rozsahu a (3) podpora určená k náhradě škod způsobených rozsáhlou přírodní pohromou (povodněmi). Jak tyto tři případy kvalifikujete?",
+      "competencyWeights": {
+        "comp_state_aid": 0.7,
+        "comp_market_analysis": 0.3
+      },
+      "citations": [
+        "Čl. 107 odst. 1, 2 a 3 SFEU (znaky státní podpory, bagatelní a obligatorně slučitelné podpory)"
+      ],
+      "legalExplanation": "Opatření (1) naplňuje všechny znaky zakázané státní podpory podle čl. 107 odst. 1 SFEU (poskytována členským státem z veřejných zdrojů, neoprávněné zvýhodnění jednoho soutěžitele oproti konkurentům, narušení soutěže a ovlivnění obchodu mezi členskými státy). Opatření (2) je dovolenou bagatelní podporou a opatření (3) spadá mezi obligatorně slučitelné podpory (podpory určené k náhradě škod způsobených přírodními pohromami nebo jinými mimořádnými událostmi).",
+      "hints": [
+        "Připomeňte si znaky státní podpory ze slajdu 10: poskytována státem z veřejných zdrojů, neoprávněné zvýhodnění příjemce, narušení soutěže a vliv na obchod mezi členskými státy.",
+        "Ze slajdu 11 víte, že mezi slučitelné podpory patří bagatelní podpory a obligatorně slučitelné podpory (sociální povahy spotřebitelům, náhrada škod po přírodních pohromách, rozdělení Německa).",
+        "Neoprávněná provozní dotace pro ocelárnu je zakázanou státní podporou."
+      ],
+      "correctOptionId": "opt_c",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Všechna tři opatření jsou zakázanou státní podporou podle čl. 107 odst. 1 SFEU bez jakýchkoli výjimek.",
+          "feedback": "Nesprávně. Bagatelní podpory i podpory na náhradu škod způsobených přírodními pohromami jsou slučitelné s vnitřním trhem."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Žádné z opatření není státní podporou, protože státní podporou je pouze nefinanční pomoc poskytnutá obcí, nikoli finanční dotace ze státního rozpočtu.",
+          "feedback": "Nesprávně. Státní podpora je pomoc státních nebo samosprávných orgánů finančního i nefinančního charakteru (široké chápání státu)."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Opatření (1) je zakázanou státní podporou podle čl. 107 odst. 1 SFEU, opatření (2) je dovolenou bagatelní podporou a opatření (3) je obligatorně slučitelnou podporou (náhrada škod po přírodních pohromách).",
+          "feedback": "Správně. Přesně jste rozlišil(a) zakázanou podporu od bagatelní a obligatorně slučitelné podpory."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Opatření (3) je zakázané, ale dotace 18,5 mil. EUR pro ocelárnu ValdoSteel je obligatorně slučitelnou podporou sociální povahy.",
+          "feedback": "Nesprávně. Podpory sociální povahy se poskytují individuálním spotřebitelům bez diskriminace původu výrobků, nikoli jako dotace průmyslovému podniku."
+        }
+      ]
+    },
+    {
+      "id": "task_5_2",
+      "chapter": 5,
+      "code": "Úloha 5.2",
+      "title": "Oznamovací povinnost Komisi a důsledky neoprávněné státní podpory (čl. 107 a 108 SFEU)",
+      "type": "type_c",
+      "maxPoints": 10,
+      "prompt": "Stát vyplatil společnosti ValdoSteel dotaci 18,5 mil. EUR bez předchozího oznámení Evropské komisi a dotace nesplňuje podmínky pro bagatelní, obligatorně ani fakultativně slučitelnou podporu. Jaký postup Komise zvolí podle čl. 107 a 108 SFEU?",
+      "competencyWeights": {
+        "comp_state_aid": 0.6,
+        "comp_procedure_evidence": 0.4
+      },
+      "citations": [
+        "Čl. 107 a 108 SFEU (oznamovací povinnost Komisi a vrácení neslučitelné podpory)"
+      ],
+      "legalExplanation": "Jedním ze základních pravidel režimu státních podpor podle čl. 107 a 108 SFEU je povinnost oznámit podporu Evropské komisi. Pokud členský stát poskytl podporu bez oznámení a tato podpora je neslučitelná s vnitřním trhem, Komise uloží státu, aby podporu od příjemce vymohl zpět.",
+      "hints": [
+        "Státní podpora podléhá povinnosti oznámení Komisi (čl. 108 SFEU).",
+        "Neoznámená a neslučitelná podpora musí být příjemcem vrácena členskému státu.",
+        "Adresátem rozhodnutí Komise je členský stát, nikoli uložení kartelové pokuty příjemci."
+      ],
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Prohlásit podporu za neslučitelnou s vnitřním trhem a uložit členskému státu, aby od společnosti ValdoSteel vymohl její vrácení, protože byla poskytnuta bez oznámení a schválení Komisí.",
+          "scoreMultiplier": 1.0,
+          "branchFlag": "ch5_state_aid_action",
+          "branchValue": "recovery_order",
+          "feedback": "Správné rozhodnutí. Odstraní se tak neoprávněné zvýhodnění příjemce oproti konkurentům."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Uložit společnosti ValdoSteel pokutu jako za kartelovou dohodu a dotaci 18,5 mil. EUR jí ponechat.",
+          "scoreMultiplier": 0.0,
+          "branchFlag": "ch5_state_aid_action",
+          "branchValue": "lenient_state_aid",
+          "feedback": "Nesprávně. Cílem je odstranit neoprávněnou výhodu navrácením dotace státu, nikoli ponechat ji příjemci."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Zařadit dotaci mezi fakultativně slučitelné podpory na ochranu kulturního dědictví, i když jde o výrobu oceli.",
+          "scoreMultiplier": 0.2,
+          "branchFlag": "ch5_state_aid_action",
+          "branchValue": "lenient_state_aid",
+          "feedback": "Nesprávně. Provozní dotace ocelárně nesouvisí s kulturou ani se zachováním kulturního dědictví."
+        }
+      ]
+    },
+    {
+      "id": "task_6_1",
+      "chapter": 6,
+      "code": "Úloha 6.1",
+      "title": "Závěrečné opakování I: Roztřídění případů do čtyř pilířů soutěžního práva EU",
+      "type": "sorting",
+      "maxPoints": 15,
+      "prompt": "Roztřiďte následujících šest situací do čtyř správných oblastí soutěžního práva Evropské unie podle úvodní prezentace.",
+      "competencyWeights": {
+        "comp_procedure_evidence": 0.7,
+        "comp_market_analysis": 0.3
+      },
+      "citations": [
+        "Čl. 101 SFEU (kartely)",
+        "Čl. 102 SFEU (zneužití dominantního postavení)",
+        "Nařízení (ES) č. 139/2004 (regulace fúzí)",
+        "Čl. 107 a 108 SFEU (státní podpory)"
+      ],
+      "legalExplanation": "Soutěžní právo EU stojí na čtyřech hlavních pilířích: zákazu kartelových dohod (čl. 101 SFEU), zákazu zneužití dominantního postavení (čl. 102 SFEU), regulaci fúzí (nařízení č. 139/2004/ES) a zákazu státních podpor (čl. 107 a 108 SFEU).",
+      "modelSolutionSummary": "Položka 1 a 4 = Kartelové dohody (čl. 101 SFEU); Položka 2 = Zneužití dominantního postavení (čl. 102 SFEU); Položka 3 = Regulace fúzí (nařízení č. 139/2004/ES); Položka 5 a 6 = Státní podpory (čl. 107 a 108 SFEU).",
+      "hints": [
+        "Dohody mezi podniky a jednání ve vzájemné shodě spadají pod čl. 101 SFEU.",
+        "Jednostranné jednání podniku s podílem nad 40 % / 75 % spadá pod čl. 102 SFEU.",
+        "Splynutí podniků a joint venture upravuje nařízení č. 139/2004/ES; pomoc z veřejných zdrojů upravují čl. 107 a 108 SFEU."
+      ],
+      "categories": [
+        {
+          "id": "cat_direct",
+          "label": "Kartelové dohody a jednání ve vzájemné shodě (čl. 101 SFEU)"
+        },
+        {
+          "id": "cat_economic",
+          "label": "Zneužití dominantního postavení (čl. 102 SFEU)"
+        },
+        {
+          "id": "cat_excluded_lpp",
+          "label": "Regulace fúzí / koncentrací (nařízení č. 139/2004/ES)"
+        },
+        {
+          "id": "cat_circumstantial",
+          "label": "Státní podpory (čl. 107 a 108 SFEU)"
+        }
+      ],
+      "items": [
+        {
+          "id": "ev_1",
+          "code": "Případ P-01",
+          "text": "Tajné jednání tří konkurenčních dodavatelů ve vzájemné shodě o pevných prodejních cenách a rozdělení zákazníků.",
+          "correctCategory": "cat_direct"
+        },
+        {
+          "id": "ev_2",
+          "code": "Případ P-02",
+          "text": "Podnik s 71% tržním podílem vynucuje nepřiměřené prodejní ceny a podmiňuje uzavření smluv přijetím dalšího plnění.",
+          "correctCategory": "cat_economic"
+        },
+        {
+          "id": "ev_3",
+          "code": "Případ P-03",
+          "text": "Splynutí dvou dříve samostatných energetických podniků se společným celosvětovým obratem 5,4 mld. EUR oznámené Komisi.",
+          "correctCategory": "cat_excluded_lpp"
+        },
+        {
+          "id": "ev_4",
+          "code": "Případ P-04",
+          "text": "Rozhodnutí sdružení podniků, kterým profesní svaz doporučuje svým členům jednotný ceník služeb v několika členských státech.",
+          "correctCategory": "cat_direct"
+        },
+        {
+          "id": "ev_5",
+          "code": "Případ P-05",
+          "text": "Poskytnutí neoznámené dotace z veřejných zdrojů jedinému výrobci, která jej neoprávněně zvýhodňuje oproti konkurentům.",
+          "correctCategory": "cat_circumstantial"
+        },
+        {
+          "id": "ev_6",
+          "code": "Případ P-06",
+          "text": "Obligatorně slučitelná pomoc státu určená k náhradě škod způsobených přírodními pohromami.",
+          "correctCategory": "cat_circumstantial"
+        }
+      ]
+    },
+    {
+      "id": "task_6_2",
+      "chapter": 6,
+      "code": "Úloha 6.2",
+      "title": "Závěrečné opakování II: Právní kvalifikace čtyř případů ze spisu",
+      "type": "matching",
+      "maxPoints": 15,
+      "prompt": "Přiřaďte správnou právní kvalifikaci ke každé ze čtyř skutkových situací podle pravidel soutěžního práva EU.",
+      "competencyWeights": {
+        "comp_art101": 0.25,
+        "comp_art102": 0.25,
+        "comp_mergers": 0.25,
+        "comp_state_aid": 0.25
+      },
+      "citations": [
+        "Čl. 101, 102, 107 a 108 SFEU",
+        "Nařízení Rady (ES) č. 139/2004"
+      ],
+      "legalExplanation": "Správné rozlišení mezi zneužitím dominantního postavení (čl. 102 SFEU), zakázanou kartelovou dohodou (čl. 101 SFEU), neslučitelnou státní podporou (čl. 107 a 108 SFEU) a koncentrací s komunitární dimenzí (nařízení č. 139/2004/ES) tvoří základ aplikace soutěžního práva EU.",
+      "modelSolutionSummary": "Linie I = Zneužití dominantního postavení (čl. 102 SFEU); Linie II = Zakázaná kartelová dohoda – tvrdý kartel (čl. 101 odst. 1 SFEU); Linie III = Neslučitelná státní podpora (čl. 107 a 108 SFEU); Linie IV = Koncentrace s komunitární dimenzí (nařízení č. 139/2004/ES).",
+      "hints": [
+        "Podíl 71 % na trhu + vázání dalšího plnění = zneužití dominantního postavení (čl. 102 SFEU).",
+        "Dohoda konkurentů o cenách a rozdělení trhů = tvrdý kartel (čl. 101 odst. 1 SFEU).",
+        "Neoznámená veřejná dotace jednomu podniku = státní podpora (čl. 107 a 108 SFEU); splynutí s obratem > 5 mld. EUR = koncentrace (nařízení č. 139/2004/ES)."
+      ],
+      "choices": [
+        {
+          "id": "qual_101",
+          "label": "Zakázaná kartelová dohoda – tvrdý kartel (čl. 101 odst. 1 SFEU)"
+        },
+        {
+          "id": "qual_102",
+          "label": "Zneužití dominantního postavení vázáním dalšího plnění (čl. 102 SFEU)"
+        },
+        {
+          "id": "qual_107",
+          "label": "Neslučitelná státní podpora podléhající oznámení a vrácení (čl. 107 a 108 SFEU)"
+        },
+        {
+          "id": "qual_22_inadmissible",
+          "label": "Koncentrace s komunitární dimenzí vyžadující notifikaci Komisi (nařízení č. 139/2004/ES)"
+        }
+      ],
+      "lines": [
+        {
+          "id": "line_1",
+          "title": "Případ I (AurelVolt Mobility SE – 71 % trhu)",
+          "description": "Podnik s dominantním postavením podmiňuje uzavření smlouvy na dodávku baterií tím, že odběratel přijme i další nesouvisející plnění.",
+          "correctOption": "qual_102"
+        },
+        {
+          "id": "line_2",
+          "title": "Případ II (ValdoCathode a NordChem)",
+          "description": "Konkurenti uzavřeli dohodu o určování prodejních cen a rozdělení trhů mezi Valdorii a Aurelií.",
+          "correctOption": "qual_101"
+        },
+        {
+          "id": "line_3",
+          "title": "Případ III (Neoznámená dotace 22 mil. EUR pro ValdoCathode)",
+          "description": "Pomoc z veřejných zdrojů poskytnutá členským státem bez oznámení Komisi, která zvýhodňuje jednoho soutěžitele na trhu EU.",
+          "correctOption": "qual_107"
+        },
+        {
+          "id": "line_4",
+          "title": "Případ IV (Splynutí podniků s celosvětovým obratem 5,4 mld. EUR)",
+          "description": "Splynutí dvou samostatných podniků, z nichž každý dosahuje v EU obratu přes 250 mil. EUR a žádný nedosahuje více než 2/3 obratu v jediném členském státě.",
+          "correctOption": "qual_22_inadmissible"
+        }
+      ]
+    },
+    {
+      "id": "task_6_3",
+      "chapter": 6,
+      "code": "Úloha 6.3",
+      "title": "Závěrečné opakování III: Sestavení 11blokového souhrnného stanoviska",
+      "type": "opinion_builder",
+      "maxPoints": 20,
+      "prompt": "Z níže uvedených 14 odstavců vyberte přesně 11 právně správných bloků odpovídajících učivu prezentace, vylučte 3 chybné bloky a seřaďte vybrané bloky do logického pořadí od I do XI.",
+      "competencyWeights": {
+        "comp_judicial_review": 0.5,
+        "comp_market_analysis": 0.2,
+        "comp_proportionality_neutrality": 0.3
+      },
+      "citations": [
+        "Čl. 101, 102, 107 a 108 SFEU",
+        "Nařízení (ES) č. 1/2003 a nařízení (ES) č. 139/2004"
+      ],
+      "legalExplanation": "Logická struktura postupuje od cíle soutěžního práva a orgánů EU (bloky I–II), přes základní pojmy podniku, relevantního trhu a principu účinku (bloky III–IV), zákaz kartelových dohod a výjimky z něj (bloky V–VI), zákaz zneužití dominantního postavení (bloky VII–VIII), regulaci fúzí (blok IX) až po státní podpory a jejich slučitelnost (bloky X–XI). Tři chybné bloky jsou v přímém rozporu se základními pravidly z prezentace.",
+      "modelSolutionSummary": "Správných 11 bloků v pořadí I až XI (bez tří chybných bloků).",
+      "hints": [
+        "Nejprve vyřaďte 3 chybné bloky: jeden tvrdí, že tvrdé kartely jsou dovolené pod 15 %, druhý tvrdí, že fúze upravuje přímo SFEU bez notifikace, a třetí popírá podporu po přírodních pohromách.",
+        "Zbývajících 11 bloků je očíslováno římskými číslicemi I až XI – seřaďte je postupně od I do XI.",
+        "K přesnému seřazení použijte tlačítka ↑ a ↓."
+      ],
+      "blocks": [
+        {
+          "id": "blk_01",
+          "order": 1,
+          "required": true,
+          "text": "I. Cíl soutěžního práva EU: Cílem soutěžního práva je ochrana funkční struktury trhu a efektivní soutěže na jednotném vnitřním trhu."
+        },
+        {
+          "id": "blk_02",
+          "order": 2,
+          "required": true,
+          "text": "II. Orgány vykonávající soutěžní politiku EU: Soutěžní politiku EU vykonává Evropská komise společně s národními soutěžními orgány podle SFEU a nařízení č. 1/2003."
+        },
+        {
+          "id": "blk_03",
+          "order": 3,
+          "required": true,
+          "text": "III. Pojem podniku a princip účinku: Podnikem je každá jednotka vykonávající hospodářskou činnost bez ohledu na formu a financování; díky principu účinku dopadá právo EU i na jednání v cizině s účinky na trhu EU."
+        },
+        {
+          "id": "blk_04",
+          "order": 4,
+          "required": true,
+          "text": "IV. Vymezení relevantního trhu: Relevantní trh je prostor realizace soutěžního jednání a vymezuje se z hlediska výrobkového a geografického (případ United Brands)."
+        },
+        {
+          "id": "blk_05",
+          "order": 5,
+          "required": true,
+          "text": "V. Zákaz kartelových dohod (čl. 101 odst. 1 SFEU): Zakázané a neplatné ex lege jsou dohody mezi podniky, rozhodnutí sdružení podniků a jednání ve vzájemné shodě narušující soutěž a ovlivňující obchod mezi členskými státy."
+        },
+        {
+          "id": "blk_06",
+          "order": 6,
+          "required": true,
+          "text": "VI. Výjimky a tvrdé kartely: Vedle blokových výjimek, výjimek ex lege a pravidla de minimis (10 % horizontální, 15 % vertikální kartely) platí, že tvrdé kartely (ceny, rozdělení trhů) jsou vždy zakázány."
+        },
+        {
+          "id": "blk_07",
+          "order": 7,
+          "required": true,
+          "text": "VII. Dominantní postavení (čl. 102 SFEU): Podle judikatury ESD (La Roche, United Brands) jde o ekonomickou sílu umožňující chovat se nezávisle na konkurentech, zákaznících i spotřebitelích; podíl nad 40 % zpravidla zakládá dominantní postavení."
+        },
+        {
+          "id": "blk_08",
+          "order": 8,
+          "required": true,
+          "text": "VIII. Formy zneužití dominantního postavení: Zakázáno není samotné dominantní postavení, ale jeho zneužití – např. nepřiměřené ceny, omezování odbytu, nerovné podmínky vůči partnerům či vázání dalších plnění."
+        },
+        {
+          "id": "blk_09",
+          "order": 9,
+          "required": true,
+          "text": "IX. Regulace fúzí (nařízení č. 139/2004/ES): Koncentrace (splynutí, zisk kontroly, joint venture) splňující kritéria komunitární dimenze (např. celosvětový obrat > 5 mld. EUR a obrat 2 podniků v EU > 250 mil. EUR) vyžadují notifikaci a povolení Komise."
+        },
+        {
+          "id": "blk_10",
+          "order": 10,
+          "required": true,
+          "text": "X. Zákaz státních podpor (čl. 107 a 108 SFEU): Finanční i nefinanční pomoc státu z veřejných zdrojů zvýhodňující určitého soutěžitele na trhu EU je neslučitelná s vnitřním trhem a podléhá oznámení Komisi."
+        },
+        {
+          "id": "blk_11",
+          "order": 11,
+          "required": true,
+          "text": "XI. Slučitelné státní podpory: Přípustné jsou bagatelní podpory, obligatorně slučitelné podpory (např. náhrada škod po přírodních pohromách) a fakultativně slučitelné podpory (např. rozvoj znevýhodněných regionů či ochrana kultury)."
+        },
+        {
+          "id": "blk_d1",
+          "order": 99,
+          "required": false,
+          "text": "Tvrdé kartely určující prodejní ceny nebo rozdělující trhy jsou dovolené vždy, pokud tržní podíl podniků nepřesáhne 15 %."
+        },
+        {
+          "id": "blk_d2",
+          "order": 99,
+          "required": false,
+          "text": "Regulace fúzí je podrobně upravena přímo v SFEU a spojení podniků s obratem nad 5 mld. EUR nevyžaduje notifikaci Komisi."
+        },
+        {
+          "id": "blk_d3",
+          "order": 99,
+          "required": false,
+          "text": "Státní podpory určené k náhradě škod způsobených přírodními pohromami jsou vždy zakázané a nikdy nemohou být slučitelné s vnitřním trhem."
+        }
+      ]
+    },
+    {
+      "id": "task_6_4",
+      "chapter": 6,
+      "code": "Úloha 6.4",
+      "title": "Závěrečné opakování IV: Souhrnný přehled právních následků v soutěžním právu EU",
+      "type": "type_a",
+      "maxPoints": 10,
+      "prompt": "Na závěr shrňte tři klíčové zásady soutěžního práva EU z celé kampaně: (1) jaký je právní následek zakázané kartelové dohody podle čl. 101 SFEU, (2) zda je zakázáno samotné získání dominantního postavení podle čl. 102 SFEU a (3) kdo vykonává soutěžní politiku Evropské unie?",
+      "competencyWeights": {
+        "comp_judicial_review": 0.8,
+        "comp_proportionality_neutrality": 0.2
+      },
+      "citations": [
+        "Čl. 101 a 102 SFEU",
+        "Nařízení Rady (ES) č. 1/2003"
+      ],
+      "legalExplanation": "Zakázaná kartelová dohoda je podle čl. 101 SFEU neplatná přímo ze zákona (neplatnost ex lege). Podle čl. 102 SFEU není zakázáno samotné dominantní postavení, ale až jeho zneužití. Soutěžní politiku EU pak vykonává Evropská komise společně s národními soutěžními orgány.",
+      "hints": [
+        "Právní následek kartelové dohody: neplatnost ex lege.",
+        "Čl. 102 SFEU zakazuje až zneužití dominantního postavení, nikoli jeho samotnou existenci.",
+        "Orgány vykonávající soutěžní politiku EU: Evropská komise a národní soutěžní orgány."
+      ],
+      "correctOptionId": "opt_b",
+      "options": [
+        {
+          "id": "opt_a",
+          "key": "A",
+          "text": "Kartelová dohoda je platná až do rozhodnutí soudu, samotné dominantní postavení nad 40 % je vždy zakázané a soutěžní právo EU vykonává výlučně Evropský parlament.",
+          "feedback": "Nesprávně. Kartelová dohoda je neplatná ex lege, zakázáno je až zneužití dominantního postavení a soutěžní politiku EU vykonává Komise spolu s národními soutěžními orgány."
+        },
+        {
+          "id": "opt_b",
+          "key": "B",
+          "text": "Zakázaná kartelová dohoda je neplatná přímo ze zákona (ex lege), zakázáno není samotné dominantní postavení ale až jeho zneužití, a soutěžní politiku EU vykonává Evropská komise společně s národními soutěžními orgány.",
+          "feedback": "Správně. Úspěšně jste shrnul(a) základní pravidla soutěžního práva Evropské unie."
+        },
+        {
+          "id": "opt_c",
+          "key": "C",
+          "text": "Kartelové dohody jsou neplatné jen tehdy, přesáhnou-li obrat 5 mld. EUR, a národní soutěžní orgány v členských státech neexistují.",
+          "feedback": "Nesprávně. Hranice 5 mld. EUR patří k regulaci fúzí (nařízení č. 139/2004/ES) a v členských státech působí národní soutěžní orgány i národní soutěžní práva."
+        },
+        {
+          "id": "opt_d",
+          "key": "D",
+          "text": "Všechny státní podpory jsou bez výjimky zakázány a Komise nikdy nerozhoduje o slučitelnosti podpor ani o povolování fúzí.",
+          "feedback": "Nesprávně. Existují bagatelní, obligatorně i fakultativně slučitelné podpory a Komise rozhoduje jak o státních podporách, tak o povolování fúzí s komunitární dimenzí."
+        }
+      ]
+    }
+  ]
+}
